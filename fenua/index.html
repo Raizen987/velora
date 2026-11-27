@@ -14,7 +14,7 @@ cv.width=W*DPR;cv.height=H*DPR;cx.scale(DPR,DPR);cv.style.width='min(100vw,'+W+'
 var ISL=["Tahiti","Moorea","Tetiaroa","Maiao","Meetia","Bora Bora","Huahine","Raiatea","Taha'a","Tupai","Maupiti","Mopelia","Scilly","Motu One","Rurutu","Tubuai","Raivavae","Rimatara","Rapa","Maria Est","Nuku Hiva","Hiva Oa","Tahuata","Fatu Hiva","Ua Pou","Ua Huka","Eiao","Hatutu","Fatu Huku","Motu One","Motu Nao","Rangiroa","Tikehau","Mataiva","Arutua","Apataki","Kaukura","Toau","Fakarava","Aratika","Tikei","Takapoto","Takaroa","Manihi","Ahe","Makatea","Tepoto Sud","Matureivavao","Tenararo","Tenarunga","Vahanga","Marokau","Ravahere","Napuka","Puka Puka","Tepoto Nord","Ahunui","Akiaki","Amanu","Anaa","Faaite","Fakahina","Fangatau","Fangataufa","Hao","Haraiki","Hikueru","Katiu","Kauehi","Makemo","Manuhangi","Maria","Marutea Nord","Marutea Sud","Morane","Moruroa","Motutunga","Nengo Nengo","Niau","Nihiru","Nukutavake","Paraoa","Pinaki","Pukarua","Raraka","Raroia","Rekareka","Reao","Reitoru","Taenga","Tahanea","Taiaro","Takume","Tatakoto","Tauere","Tekokota","Tematangi","Tureia","Vahitahi","Vairaatea","Vanavana","Anuanuraro","Anuanurunga","Nukutepipi","Hereheretue","Mangareva","Taravai","Akamaru","Aukena","Kouaku","Makaroa","Manui","Mekiro","Totegegie","Tekava","Tepapuri","Temoe","Hawaï","Aotearoa","Rapa Nui"],ARCH=["Société · Vent","Société · Vent","Société · Vent","Société · Vent","Société · Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Australes","Australes","Australes","Australes","Australes","Australes","Marquises","Marquises","Marquises","Marquises","Marquises","Marquises","Marquises","Marquises","Marquises","Marquises","Marquises","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Bonus · Pacifique Nord","Bonus · Aotearoa","Bonus · Rapa Nui"],NL=ISL.length,NB=3;
 var PR=JSON.parse(localStorage.getItem('fenua_tortue_v4')||'{"max":1,"st":{}}');if(!PR.st)PR.st={};
 var LV=1,lives=3,got=0,goal=8,invuln=0,state='menu',score=0,best=+(localStorage.getItem('fenua_best2')||0);
-var t=0,y=340,vy=0,rot=0,obs=[],flo=[],spk=[],fish=[],gentle=false,shake=0,pop=0,clouds=[];
+var t=0,y=340,vy=0,rot=0,obs=[],flo=[],spk=[],fish=[],gentle=false,shake=0,pop=0,clouds=[],banner=0;
 for(var i=0;i<46;i++)spk.push({x:Math.random()*W,y:H*0.35+Math.random()*H*0.6,r:0.8+Math.random()*1.6,ph:Math.random()*7,sp:0.6+Math.random()});
 for(var i=0;i<4;i++)fish.push({x:Math.random()*W,y:120+Math.random()*(H-300),s:13+Math.random()*11,v:10+Math.random()*12,ph:Math.random()*7});
 for(var i=0;i<3;i++)clouds.push({x:Math.random()*W,y:Math.random()*H*0.7,r:90+Math.random()*70,v:3+Math.random()*4});
@@ -22,8 +22,8 @@ var FILT=['none','none','none','hue-rotate(14deg) saturate(1.18) brightness(1.05
 function isBonus(){return LV>NL-NB}
 function bgKey(){if(isBonus()){var b=LV-(NL-NB);return b===2?'s2':'s0'}var a=ARCH[LV-1];if(a.indexOf('Tuamotu')>=0||a.indexOf('Gambier')>=0)return 's1';if(a.indexOf('Marquises')>=0||a.indexOf('Australes')>=0)return 's2';return 's0'}
 function savePR(){localStorage.setItem('fenua_tortue_v4',JSON.stringify(PR))}
-function goalFor(l){return Math.min(18,4+Math.round(l*0.55))}
-function reset(g,lv){gentle=!!g;LV=lv||LV;goal=goalFor(LV);lives=3;got=0;invuln=0;score=0;y=340;vy=0;rot=0;obs=[];flo=[];t=0;state='play';ui.style.display='none'}
+function goalFor(l){return Math.min(40,12+Math.round(l*0.75))}
+function reset(g,lv){gentle=!!g;LV=lv||LV;goal=goalFor(LV);lives=3;got=0;invuln=0;score=0;y=340;vy=0;rot=0;obs=[];flo=[];t=0;state='play';ui.style.display='none';banner=2800}
 function tap(){if(state!=='play')return;vy=-6.2-gentle*0.4}
 window.addEventListener('keydown',function(e){if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();tap()}});
 cv.addEventListener('pointerdown',function(e){e.preventDefault();tap()},{passive:false});
@@ -66,6 +66,8 @@ function hud(){cx.save();
  cx.fillStyle='#5BE0B3';cxp(W-118,44,Math.max(4,88*(got/goal)),7,4);cx.fill();
  cx.fillStyle='#eaf6ff';cx.font='700 11px system-ui';cx.fillText(got+' / '+goal+' tiare',W-30,37);
  cx.font='700 13px system-ui';cx.fillStyle='#FF6B57';cx.fillText('♥'.repeat(Math.max(0,lives))+'♡'.repeat(Math.max(0,3-lives)),W-30,66);
+ cx.textAlign='center';cx.font='700 15px system-ui';
+ for(var si=0;si<3;si++){cx.fillStyle=(si<lives?'#ffd166':'rgba(255,255,255,.20)');cx.fillText('★',W/2-16+si*16,68)}
  cx.restore()}
 function cxp(x0,y0,w,hh,r){cx.beginPath();cx.moveTo(x0+r,y0);cx.arcTo(x0+w,y0,x0+w,y0+hh,r);cx.arcTo(x0+w,y0+hh,x0,y0+hh,r);cx.arcTo(x0,y0+hh,x0,y0,r);cx.arcTo(x0,y0,x0+w,y0,r);cx.closePath()}
 function loop(ts){var dt=Math.min(40,ts-(loop.last||ts));loop.last=ts;var k=dt/16.667;t+=dt;
@@ -103,6 +105,15 @@ function loop(ts){var dt=Math.min(40,ts-(loop.last||ts));loop.last=ts;var k=dt/1
   cx.restore()}
  if(pop>0){cx.save();cx.globalAlpha=pop*0.55;cx.strokeStyle='#ffd166';cx.lineWidth=3;cx.beginPath();cx.arc(104,y,(1-pop)*54+8,0,7);cx.stroke();cx.restore()}
  vign();hud();
+ if(banner>0){banner-=dt;var al=Math.min(1,banner/600);
+  cx.save();cx.globalAlpha=al;cx.fillStyle='rgba(3,25,35,.72)';cxp(34,H*0.30,W-68,104,20);cx.fill();
+  cx.textAlign='center';cx.fillStyle='#9fd8ec';cx.font='700 11px system-ui';
+  cx.fillText('OBJECTIF DE L\'ÎLE',W/2,H*0.30+30);
+  cx.fillStyle='#ffffff';cx.font='800 26px system-ui';
+  cx.fillText(got+' / '+goal+' tiare',W/2,H*0.30+62);
+  cx.fillStyle='#ffd166';cx.font='600 12px system-ui';
+  cx.fillText('3 cœurs = 3 étoiles · 1 cœur perdu = 1 étoile',W/2,H*0.30+86);
+  cx.restore()}
  if(invuln>0&&state==='play'){cx.fillStyle='rgba(255,107,87,'+(0.08+0.05*Math.sin(t*0.02))+')';cx.fillRect(0,0,W,H)}
  cx.restore();
  requestAnimationFrame(loop)}
@@ -114,7 +125,7 @@ function win(){if(state!=='play')return;state='win';var s=Math.max(1,lives);
  ui.style.display='flex';
  ui.innerHTML='<div class="card"><div style="font-size:40px;letter-spacing:8px;color:#ffd166;filter:drop-shadow(0 6px 18px rgba(255,209,102,.45))">'+'★'.repeat(s)+'☆'.repeat(3-s)+'</div>'+
  '<h1>'+ISL[LV-1]+'<span>île franchie</span></h1>'+
- '<p style="opacity:.85">'+got+' tiare attrapés · '+ARCH[LV-1]+'</p>'+
+ '<p style="opacity:.85">'+got+' / '+goal+' tiare · '+lives+' cœur'+(lives>1?'s':'')+' gardé'+(lives>1?'s':'')+'<br>'+ARCH[LV-1]+'</p>'+
  (LV<NL?'<button class="main" onclick="next()">Étape suivante : '+ISL[LV]+'</button>':'<p><b>Les '+NL+' étapes sont franchies.</b></p>')+
  '<button onclick="again()">Rejouer cette étape</button>'+
  '<button onclick="menu()">Menu</button></div>'}
