@@ -140,4 +140,51 @@ function mapDraw(){
 var _oldStart=window.start;
 window.start=function(){_oldStart();mapDraw()};
 setTimeout(mapDraw,60);
+</script><script>
+var TRI=[
+ ["🥤","Bouteille d'eau en plastique","jaune","Plastique : bac jaune, ou point d'apport de ta commune."],
+ ["🥫","Canette en aluminium","jaune","Metal : bac jaune, recyclable a l'infini."],
+ ["🍾","Bouteille en verre","verre","Verre : bac a verre, jamais avec le plastique."],
+ ["📰","Journal et carton","jaune","Papier et carton : bac jaune, a plat et sec."],
+ ["🍌","Epluchures et fanines","organique","Dechets verts : compost ou collecte vegetale."],
+ ["🥚","Coquilles d'oeufs","organique","Coquilles : compost, elles nourrissent la terre."],
+ ["🔋","Pile usee","decheterie","Pile : jamais dans le bac, point de collecte obligatoire."],
+ ["🛢️","Huile de vidange","decheterie","Huile : decheterie, un litre pollue une enorme quantite d'eau."],
+ ["🚬","Megot de cigarette","decheterie","Megot : dechet ultime, jamais sur le sable."],
+ ["🛍️","Sachet plastique usage","decheterie","Sachet souple : dechet ultime, il ne se recycle pas ici."]
+];
+var BINS=[["jaune","♻️ Jaune"],["organique","🌱 Vegetal"],["verre","🫙 Verre"],["decheterie","🏭 Decheterie"]];
+var triList=[],triScore=0,triQ=0;
+function openTri(){
+ var o=document.createElement('div');o.id='tri';o.style.cssText='position:fixed;inset:0;background:rgba(3,18,26,.96);display:flex;align-items:center;justify-content:center;padding:18px;z-index:99';
+ o.innerHTML='<div style="width:100%;max-width:380px;background:#0d3346;border:1px solid #1f6584;border-radius:18px;padding:18px;text-align:center;color:#eaf6ff"><div style="font-size:12px;color:#9fd8ec;letter-spacing:1px">MINI-JEU · PROTEGER LE FENUA</div><h2 style="margin:8px 0 2px;font-size:20px">Le tri des dechets</h2><p style="font-size:13px;color:#a8c9dc;margin:4px 0 12px">Six objets, quatre bacs. Les consignes varient selon ta commune.</p><div id="triq"></div></div>';
+ document.body.appendChild(o);triList=TRI.slice().sort(function(){return Math.random()-0.5}).slice(0,6);triScore=0;triQ=0;nextTri();
+}
+function nextTri(){
+ var q=document.getElementById('triq');if(!q)return;
+ if(triQ>=triList.length){
+  var gain=triScore>=5?1:0;
+  if(gain){P.hammers++;localStorage.setItem('fenua_m3',JSON.stringify(P));var hm=document.getElementById('hm');if(hm)hm.textContent=P.hammers}
+  q.innerHTML='<div style="font-size:40px">'+(triScore>=5?'🌊':'♻️')+'</div><p style="font-size:15px;color:#eaf6ff">'+triScore+' / '+triList.length+' bien tries.</p><p style="font-size:13px">'+(gain?'Un marteau gagne.':'Presque : cinq bonnes reponses donnent un marteau.')+'</p><button style="width:100%;margin-top:10px;padding:14px;border:0;border-radius:12px;background:#5BE0B3;color:#04211a;font-weight:800;font-size:15px" onclick="document.getElementById('tri').remove()">Fermer</button>';
+  return;
+ }
+ var it=triList[triQ];
+ var html='<div style="font-size:52px;line-height:1">'+it[0]+'</div><div style="font-size:15px;font-weight:700;margin:6px 0 12px">'+it[1]+'</div>';
+ BINS.forEach(function(b){html+='<button style="width:100%;margin-top:7px;padding:13px;border:0;border-radius:12px;background:#12374d;color:#eaf6ff;font-size:15px;font-weight:700;border:1px solid #1e5d7a" onclick="triAnswer(\''+b[0]+'\')">'+b[1]+'</button>'});
+ html+='<div id="tfb" style="font-size:12.5px;color:#9fd8ec;margin-top:10px;min-height:34px"></div>';
+ q.innerHTML=html;
+}
+function triAnswer(bin){
+ var it=triList[triQ];var fb=document.getElementById('tfb');
+ var good=bin===it[2];
+ if(good)triScore++;
+ fb.innerHTML=(good?'<span style="color:#5BE0B3">Bien vu.</span> ':'<span style="color:#ffb4a6">Non, '+it[2]+'.</span> ')+it[3];
+ triQ++;
+ setTimeout(nextTri,1400);
+}
+window.openTri=openTri;window.triAnswer=triAnswer;
+setTimeout(function(){
+  var b=document.getElementById('boost');
+  if(b){var bt=document.createElement('button');bt.textContent='♻️ Tri';bt.onclick=openTri;b.appendChild(bt)}
+},80);
 </script></body></html>
