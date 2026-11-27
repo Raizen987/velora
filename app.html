@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sillage — noter, prédire, vérifier</title>
+<title>Velora — noter, prédire, vérifier</title>
 <style>
   :root{--bg:#0B0D12;--panel:#141821;--line:#232A38;--txt:#EDF1F7;--mut:#8E99AC;--acc:#5BE0B3;--warn:#FFB020;--bad:#FF6B57}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -51,7 +51,7 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="logo">Sil<i>lage</i></div>
+    <div class="logo">Vel<i>ora</i></div>
     <div class="pill">v1 · hors ligne</div>
   </header>
 
@@ -161,8 +161,8 @@
 <script>
 const $ = id => document.getElementById(id);
 const store = {
-  get(k, d){ try{ return JSON.parse(localStorage.getItem('sillage_'+k)) ?? d; }catch(e){ return d; } },
-  set(k, v){ localStorage.setItem('sillage_'+k, JSON.stringify(v)); }
+  get(k, d){ try{ return JSON.parse(localStorage.getItem('velora_'+k)) ?? d; }catch(e){ return d; } },
+  set(k, v){ localStorage.setItem('velora_'+k, JSON.stringify(v)); }
 };
 
 const BASE = { tiktok:{anime:900,histoire:1400,voyage:1100,humour:1600,business:700,cuisine:900,sport:1200},
