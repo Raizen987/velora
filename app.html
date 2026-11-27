@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sillage — noter, prédire, vérifier</title>
+<style>
+  :root{--bg:#0B0D12;--panel:#141821;--line:#232A38;--txt:#EDF1F7;--mut:#8E99AC;--acc:#5BE0B3;--warn:#FFB020;--bad:#FF6B57}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+  .wrap{max-width:640px;margin:0 auto;padding:18px 16px 90px}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .logo{font-weight:800;font-size:19px;letter-spacing:-.3px}
+  .logo i{font-style:normal;color:var(--acc)}
+  .pill{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:4px 9px}
+  h1{font-size:26px;line-height:1.1;letter-spacing:-.8px;margin:6px 0 6px}
+  .sub{color:var(--mut);font-size:14px;margin:0 0 18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+  label{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 5px;letter-spacing:.3px}
+  input,select,textarea{width:100%;background:#0F131A;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px 12px;font-size:15px;font-family:inherit}
+  textarea{min-height:74px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  button{width:100%;margin-top:16px;padding:14px;border:0;border-radius:12px;background:var(--acc);color:#04231A;font-weight:800;font-size:15.5px}
+  .score{font-size:56px;font-weight:800;letter-spacing:-2px;line-height:1}
+  .score small{font-size:16px;color:var(--mut);font-weight:600}
+  .grade{font-size:13px;color:var(--mut);margin-top:4px}
+  .bar{height:8px;background:#0F131A;border-radius:99px;overflow:hidden;margin:12px 0}
+  .bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
+  .reason{display:flex;gap:9px;font-size:13.5px;padding:7px 0;border-bottom:1px solid var(--line);color:#C6CEDA}
+  .reason:last-child{border:0}
+  .reason b{color:var(--txt);min-width:16px}
+  .neg b{color:var(--bad)}
+  .pos b{color:var(--acc)}
+  .pred{font-size:32px;font-weight:800;letter-spacing:-1px}
+  .pred small{font-size:13px;color:var(--mut);font-weight:600;letter-spacing:0}
+  .hint{font-size:12.5px;color:var(--mut);margin-top:6px}
+  .hooks li{margin-bottom:9px;font-size:14px;color:#D6DDE8}
+  h2{font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:var(--acc);margin:26px 0 10px}
+  .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;text-align:center}
+  .kpi div{background:#0F131A;border:1px solid var(--line);border-radius:12px;padding:10px 6px}
+  .kpi b{display:block;font-size:19px}
+  .kpi span{font-size:10.5px;color:var(--mut)}
+  .tabs{display:flex;gap:8px;margin-bottom:14px}
+  .tab{flex:1;text-align:center;font-size:13px;padding:9px;border-radius:10px;border:1px solid var(--line);color:var(--mut)}
+  .tab.on{background:var(--panel);color:var(--txt);border-color:var(--acc)}
+  .hide{display:none}
+  ol{padding-left:20px;color:#C6CEDA;font-size:13.5px}
+  ol li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Sil<i>lage</i></div>
+    <div class="pill">v1 · hors ligne</div>
+  </header>
+
+  <div class="tabs">
+    <div class="tab on" data-t="score">Analyser</div>
+    <div class="tab" data-t="calib">Fiabilité</div>
+    <div class="tab" data-t="plan">Plan</div>
+  </div>
+
+  <section id="score">
+    <h1>Note ton contenu avant de le publier.</h1>
+    <p class="sub">Douze critères, un score, une prédiction avec sa marge d'erreur.</p>
+
+    <div class="card">
+      <div class="row">
+        <div><label>Plateforme</label>
+          <select id="platform">
+            <option value="tiktok">TikTok</option>
+            <option value="insta">Instagram</option>
+            <option value="youtube">YouTube</option>
+            <option value="facebook">Facebook</option>
+          </select>
+        </div>
+        <div><label>Niche</label>
+          <select id="niche">
+            <option value="anime">Anime / edit</option>
+            <option value="histoire">Histoire</option>
+            <option value="voyage">Voyage</option>
+            <option value="humour">Humour</option>
+            <option value="business">Business</option>
+            <option value="cuisine">Cuisine</option>
+            <option value="sport">Sport</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Accroche (première phrase, celle qu'on entend)</label>
+      <input id="hook" placeholder="Ex : Personne ne sait pourquoi cette pirogue est vide" value="Personne ne sait pourquoi cette pirogue est vide">
+
+      <label>Titre ou description</label>
+      <input id="title" placeholder="Ex : Le mystère de la pirogue de Raiatea" value="Le mystère de la pirogue de Raiatea">
+
+      <div class="row">
+        <div><label>Durée (secondes)</label><input id="dur" type="number" value="21" min="3" max="600"></div>
+        <div><label>Format</label>
+          <select id="format">
+            <option value="face">Visage</option>
+            <option value="anime" selected>Images animées</option>
+            <option value="voix">Voix off + plans</option>
+            <option value="diapo">Diaporama</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div><label>Heure de publication</label><input id="hour" type="number" value="18" min="0" max="23"></div>
+        <div><label>Force du sujet (0-5)</label><input id="trend" type="number" value="3" min="0" max="5"></div>
+      </div>
+
+      <label>Légende</label>
+      <textarea id="caption">Une histoire que ma grand-mère racontait.</textarea>
+
+      <button id="go">Analyser</button>
+    </div>
+
+    <div id="out" class="hide">
+      <div class="card">
+        <div class="score"><span id="s">0</span><small>/100</small></div>
+        <div class="grade" id="g"></div>
+        <div class="bar"><i id="b"></i></div>
+        <div class="pred"><span id="pv">0</span> <small>vues médianes estimées</small></div>
+        <div class="hint" id="pr"></div>
+      </div>
+      <div class="card" id="reasons"></div>
+      <h2>Accroches à tester</h2>
+      <div class="card"><ul class="hooks" id="hooks"></ul></div>
+    </div>
+  </section>
+
+  <section id="calib" class="hide">
+    <h1>La fiabilité, pas la promesse.</h1>
+    <p class="sub">Chaque prédiction est enregistrée, puis comparée aux vues réelles. C'est ce que les autres ne montrent jamais.</p>
+    <div class="card">
+      <label>Dernière prédiction (vues)</label>
+      <input id="pvIn" type="number" placeholder="0">
+      <label>Vues réelles constatées</label>
+      <input id="avIn" type="number" placeholder="0">
+      <button id="addCal">Enregistrer le résultat</button>
+    </div>
+    <div class="card">
+      <div class="kpi">
+        <div><b id="kN">0</b><span>mesures</span></div>
+        <div><b id="kErr">—</b><span>erreur moyenne</span></div>
+        <div><b id="kQ">—</b><span>fiabilité</span></div>
+      </div>
+      <div class="hint" id="calNote">Aucune mesure. Trois suffisent pour une première indication.</div>
+    </div>
+  </section>
+
+  <section id="plan" class="hide">
+    <h1>Quatorze jours, un rythme.</h1>
+    <p class="sub">Un plan qui alterne accroche, preuve et appel à l'action.</p>
+    <div class="card"><ol id="planList"></ol></div>
+  </section>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try{ return JSON.parse(localStorage.getItem('sillage_'+k)) ?? d; }catch(e){ return d; } },
+  set(k, v){ localStorage.setItem('sillage_'+k, JSON.stringify(v)); }
+};
+
+const BASE = { tiktok:{anime:900,histoire:1400,voyage:1100,humour:1600,business:700,cuisine:900,sport:1200},
+               insta:{anime:600,histoire:800,voyage:900,humour:1000,business:500,cuisine:800,sport:800},
+               youtube:{anime:400,histoire:1200,voyage:900,humour:900,business:600,cuisine:700,sport:900},
+               facebook:{anime:300,histoire:600,voyage:700,humour:800,business:400,cuisine:600,sport:600} };
+const BEST_HOURS = { tiktok:[18,19,20,21], insta:[12,13,18,19], youtube:[17,18,19], facebook:[8,9,12,18] };
+const POWER = ['personne','jamais','secret','erreur','pourquoi','comment','interdit','vrai','faux','mystère','attention','stop','regarde'];
+
+function analyse(){
+  const p=$('platform').value, n=$('niche').value;
+  const hook=$('hook').value.trim(), title=$('title').value.trim();
+  const dur=+$('dur').value, fmt=$('format').value, hour=+$('hour').value;
+  const trend=+$('trend').value, cap=$('caption').value.trim();
+
+  let score=0; const r=[];
+  const add=(pts,label,pos)=>{ score+=pts; r.push({pts,label,pos}); };
+
+  const hl=hook.split(/\s+/).filter(Boolean).length;
+  if(hl<=9) add(14,'Accroche courte, lisible en une seconde'); else if(hl<=14) add(8,'Accroche un peu longue'); else add(-8,'Accroche trop longue : la première seconde se perd');
+
+  const hasPower=POWER.some(w=>hook.toLowerCase().includes(w));
+  hasPower ? add(10,'Mot qui retient l\'attention dans l\'accroche') : add(-6,'Aucun mot d\'arrêt dans l\'accroche');
+
+  /\?/.test(hook) ? add(6,'Question ouverte : le spectateur veut la réponse') : add(0,'Pas de question, ni gêne ni bonus');
+
+  const tl=title.length;
+  if(tl>=20&&tl<=70) add(8,'Titre dans la bonne longueur'); else add(-4,'Titre trop court ou trop long pour l\'aperçu');
+
+  const ideal = p==='tiktok'?[15,34]:p==='insta'?[15,45]:p==='youtube'?[30,120]:[20,60];
+  if(dur>=ideal[0]&&dur<=ideal[1]) add(12,'Durée adaptée à la plateforme'); else add(-7,'Durée à corriger pour cette plateforme');
+
+  fmt==='diapo' ? add(-14,'Diaporama : les plateformes le pénalisent') : add(9,'Format qui bouge à l\'écran');
+
+  BEST_HOURS[p].includes(hour) ? add(8,'Heure dans le créneau fort') : add(-3,'Heure hors créneau : portée réduite');
+
+  add(trend*4,'Force du sujet : +'+(trend*4)+' points');
+
+  if(cap.length>=40&&cap.length<=180) add(7,'Légende utile, sans surcharge'); else add(-3,'Légende trop courte ou trop longue');
+
+  const tags=(cap.match(/#/g)||[]).length;
+  if(tags>=3&&tags<=6) add(5,'Nombre de hashtags juste'); else if(tags===0) add(-4,'Aucun hashtag'); else add(-2,'Trop de hashtags');
+
+  const calls=['commente','partage','envoie','abonne','dis-moi','tu','vous'];
+  calls.some(c=>cap.toLowerCase().includes(c)) ? add(6,'Appel à l\'action présent') : add(-3,'Aucun appel à l\'action');
+
+  score=Math.max(0,Math.min(100,score));
+
+  const base=BASE[p][n];
+  const factor=0.35+score/100*1.9;
+  const pred=Math.round(base*factor/10)*10;
+  const lo=Math.round(pred*0.55/10)*10, hi=Math.round(pred*1.8/10)*10;
+
+  $('s').textContent=score;
+  $('b').style.width=score+'%';
+  $('g').textContent = score>=80?'Prêt à publier':score>=60?'Publiable, une correction rapporte gros':score>=40?'À retravailler avant publication':'Ne pas publier en l\'état';
+  $('pv').textContent=pred.toLocaleString('fr-FR');
+  $('pr').textContent='Fourchette probable : '+lo.toLocaleString('fr-FR')+' à '+hi.toLocaleString('fr-FR')+' vues · '+p+' · '+n;
+  $('reasons').innerHTML=r.sort((a,b)=>b.pts-a.pts).map(x=>'<div class="reason '+(x.pts>=0?'pos':'neg')+'"><b>'+(x.pts>0?'+':'')+x.pts+'</b><span>'+x.label+'</span></div>').join('');
+
+  const hooks=[
+    'Pourquoi '+n+' ne parle jamais de ça',
+    'J\'ai testé pendant 30 jours, voilà ce qui arrive',
+    'Tout le monde se trompe sur '+n,
+    'Ce détail change tout, et personne ne le voit',
+    'Si tu fais ça, arrête tout de suite',
+    'La vérité sur '+n+' en 20 secondes',
+    'Regarde ce qui se passe à la 8e seconde',
+    'On m\'a dit que c\'était impossible'
+  ];
+  $('hooks').innerHTML=hooks.map(h=>'<li>« '+h+' »</li>').join('');
+  $('out').classList.remove('hide');
+  $('pvIn').value=pred;
+  $('out').scrollIntoView({behavior:'smooth'});
+}
+
+$('go').addEventListener('click', analyse);
+
+// Fiabilité
+function renderCal(){
+  const d=store.get('cal',[]);
+  $('kN').textContent=d.length;
+  if(!d.length){ $('kErr').textContent='—'; $('kQ').textContent='—'; $('calNote').textContent='Aucune mesure. Trois suffisent pour une première indication.'; return; }
+  const errs=d.map(x=>Math.abs(x.pred-x.real)/Math.max(1,x.real)*100);
+  const m=errs.reduce((a,b)=>a+b,0)/errs.length;
+  $('kErr').textContent=Math.round(m)+' %';
+  $('kQ').textContent = m<=25?'élevée':m<=50?'moyenne':'faible';
+  $('calNote').textContent = d.length<3 ? 'Encore peu de mesures : la fiabilité bougera.' :
+    (m<=25?'Les estimations collent à la réalité sur ce compte.':m<=50?'Écart notable : la niche ou le format fausse l\'estimation.':'Écart fort : recalibrer la base de la niche.');
+}
+$('addCal').addEventListener('click', ()=>{
+  const pred=+$('pvIn').value, real=+$('avIn').value;
+  if(!pred||!real) return;
+  const d=store.get('cal',[]); d.push({pred,real,at:Date.now()});
+  store.set('cal',d); $('avIn').value=''; renderCal();
+});
+
+// Plan
+const PLAN=['Jour 1 · Accroche : un contenu court qui pose une question sans y répondre.',
+'Jour 2 · Preuve : montre le résultat avant la méthode.',
+'Jour 3 · Histoire : un récit en trois phrases, pas plus.',
+'Jour 4 · Contre-pied : affirme l\'inverse de ce que tout le monde dit.',
+'Jour 5 · Liste : trois erreurs, une par plan.',
+'Jour 6 · Coulisses : ce que personne ne filme.',
+'Jour 7 · Reprise du contenu le plus vu, angle différent.',
+'Jour 8 · Question directe au public, réponse en commentaire.',
+'Jour 9 · Comparaison avant / après.',
+'Jour 10 · Erreur assumée : ce que tu as raté et pourquoi.',
+'Jour 11 · Témoignage ou message reçu, anonymisé.',
+'Jour 12 · Démonstration en 15 secondes chrono.',
+'Jour 13 · Série annoncée : rendez-vous demain.',
+'Jour 14 · Bilan chiffré, sans promesse.'];
+$('planList').innerHTML=PLAN.map(p=>'<li>'+p+'</li>').join('');
+
+// Onglets
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  t.classList.add('on');
+  ['score','calib','plan'].forEach(s=>$(s).classList.add('hide'));
+  $(t.dataset.t).classList.remove('hide');
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+
+renderCal();
+</script>
+</body>
+</html>
