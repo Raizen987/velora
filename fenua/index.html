@@ -31,7 +31,11 @@ var PR=JSON.parse(localStorage.getItem('fenua_tortue_v4')||'{"max":1,"st":{}}');
 var LV=1,lives=3,got=0,goal=8,invuln=0,state='menu',score=0,best=+(localStorage.getItem('fenua_best2')||0);
 var itms=[],shieldT=0,magnetT=0,OBJ=JSON.parse(localStorage.getItem('fenua_objets')||'{"c":0,"b":0,"m":0}');
 var STO={"Tahiti":"Tahiti, reine des Îles du Vent : c'est de sa rade que partaient les flottes de pirogues vers Raiatea et les Marquises.","Moorea":"Moorea doit son nom au lézard jaune, mo'o rea : sa montagne dessine la silhouette d'un saurien posé sur le lagon.","Tetiaroa":"Tetiaroa, l'atoll des marae, fut la résidence de la famille Pomare avant de devenir un motu protégé.","Maiao":"Maiao vit de la pêche et du taro, dans un lagon fermé que peu de visiteurs atteignent.","Meetia":"Meetia, haute île sacrée des anciens, veille sur la passe de Tahiti ; on y montait observer le ciel.","Bora Bora":"Bora Bora veut dire « première née » : la tradition la dit sortie des eaux avant les autres îles.","Huahine":"Huahine, « la femme », abrite les marae de Maeva, au bord du lac Fauna Nui.","Raiatea":"Raiatea, « la claire », garde Taputapuātea, d'où les pirogues partaient peupler tout le triangle polynésien.","Taha'a":"Taha'a, l'île Vanille, cultive la gousse sous les arbres, à l'abri du soleil.","Tupai":"Tupai, petit anneau de corail, servait de repère aux navigateurs entrant dans les eaux de Bora Bora.","Maupiti":"Maupiti, la « petite Bora », garde un marae au sommet de son mont, face à la passe.","Mopelia":"Mopelia fut le refuge d'un voilier naufragé au début du XXe siècle ; l'atoll est aujourd'hui inhabité.","Scilly":"Scilly, minuscule atoll, n'a ni route ni village : quelques familles y viennent pour le coprah.","Motu One":"Motu One, « l'île de sable », n'est qu'un banc de sable et un lagon, au nord-ouest de la Société.","Rurutu":"Rurutu a donné au monde la statue d'A'a, figure du dieu créateur, aujourd'hui conservée à Londres.","Tubuai":"Tubuai, au climat plus frais, fut le refuge des mutins du Bounty en 1789.","Raivavae":"Raivavae, « sous les nuages », passe pour l'une des plus belles îles du Pacifique, avec ses motu et son lagon.","Rimatara":"Rimatara abrite le kura, petit perroquet rouge que l'on ne trouve nulle part ailleurs.","Rapa":"Rapa Iti garde des forteresses de pierre, les pa, bâties sur ses crêtes par les anciens.","Maria Est":"Maria Est, île australe isolée, abrite une flore rare ; elle est aujourd'hui presque inhabitée.","Nuku Hiva":"Nuku Hiva, la plus vaste des Marquises, vit dans la baie de Taiohae ; ses vallées gardent tatouages et sculptures.","Hiva Oa":"Hiva Oa, « la grande terre », a vu passer Gauguin et Brel, et garde les grands tiki de Puamau.","Tahuata":"Tahuata, « le jour qui se lève », a donné son nom au tatouage marquisien.","Fatu Hiva":"Fatu Hiva, « les neuf rochers », est réputée pour son tapa battu à la main.","Ua Pou":"Ua Pou, « les piliers », dresse ses colonnes de basalte au-dessus de la mer.","Ua Huka":"Ua Huka, « le rocher », abrite les chevaux sauvages et les plus anciens sites des Marquises.","Eiao":"Eiao, aujourd'hui inhabitée, servait de carrière de basalte et de pâturage.","Hatutu":"Hatutu, réserve naturelle, accueille l'une des plus grandes colonies d'oiseaux marins des Marquises.","Fatu Huku":"Fatu Huku, rocher nu posé sur la mer, aurait été puni par les dieux pour avoir refusé de nourrir les hommes.","Mangareva":"Mangareva, cœur des Gambier, garde sa cathédrale et des marae enfouis sous la végétation.","Rangiroa":"Rangiroa, « le vaste lagon », est le plus grand atoll de Polynésie ; sa passe de Tiputa est célèbre.","Fakarava":"Fakarava, réserve de biosphère, aligne ses motu sur un lagon aux eaux vertes.","Makatea":"Makatea, falaise de phosphate, a vu partir des milliers de tonnes de minerai au XXe siècle.","Anaa":"Anaa, « la grande terre » des Tuamotu, fut un royaume redouté pour ses guerriers.","Hao":"Hao abrite une base militaire ; son lagon servit d'escale aux avions du Pacifique.","Tikehau":"Tikehau, « la paix », doit sa réputation à la densité de poissons de son lagon.","Hawaï":"Hawaï, au nord du triangle, est la terre d'origine chantée dans les généalogies : Hawaiki.","Aotearoa":"Aotearoa, « le pays du long nuage blanc », est l'autre extrémité de ce triangle navigué à la pirogue.","Rapa Nui":"Rapa Nui, la plus isolée, a dressé ses moai tournés vers l'intérieur, gardiens des villages."},FALL={"Société · Vent":"Dans la tradition de la Société, chaque vallée avait son marae et son chef ; la pirogue reliait les îles comme une seule famille.","Société · Sous-le-Vent":"Sous le Vent, les marae de Raiatea ont essaimé les chefs et les navigateurs vers toutes les îles du triangle.","Australes":"Aux Australes, la tradition dit les ancêtres venus de Raiatea ; le pandanus se tresse de mère en fille.","Marquises":"Aux Marquises, chaque vallée se raconte par ses tatouages, ses tiki et ses chants ; la terre y est plus ancienne que la mémoire.","Tuamotu":"Aux Tuamotu, les familles ont appris à lire le ciel et les courants ; le motu est petit, la mer est immense.","Gambier":"Aux Gambier, la foi catholique a recouvert les anciens marae, mais les noms des ancêtres sont toujours sus.","Bonus":"Au-delà du Fenua, le triangle polynésien s'étend jusqu'à Hawaï, Aotearoa et Rapa Nui, tous nés des mêmes pirogues."};
-var MAP={t:0,dur:1700,to:1,list:[]};
+var MAP={t:0,dur:1700,to:1,list:[]},voixOn=true;
+function dire(txt){try{if(!window.speechSynthesis)return;window.speechSynthesis.cancel();
+ var u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=0.92;u.pitch=1.02;
+ var vs=window.speechSynthesis.getVoices()||[];for(var i=0;i<vs.length;i++){if(vs[i].lang&&vs[i].lang.indexOf('fr')===0){u.voice=vs[i];break}}
+ window.speechSynthesis.speak(u)}catch(e){}}
 var total=0,bonusLives=0,MINI={type:0,items:[],round:0,ok:0,time:0,bins:[],spot:[],best:+(localStorage.getItem('fenua_defi')||0)};
 var t=0,y=340,ry=340,vy=0,rot=0,obs=[],flo=[],spk=[],fish=[],gentle=false,shake=0,pop=0,clouds=[],banner=0;
 for(var i=0;i<46;i++)spk.push({x:Math.random()*W,y:H*0.35+Math.random()*H*0.6,r:0.8+Math.random()*1.6,ph:Math.random()*7,sp:0.6+Math.random()});
@@ -48,7 +52,8 @@ function tap(){if(state!=='play')return;lift=true;setTimeout(function(){lift=fal
 window.addEventListener('keydown',function(e){if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();lift=true}});
 window.addEventListener('keyup',function(e){if(e.code==='Space'||e.code==='ArrowUp')lift=false});
 cv.addEventListener('pointerdown',function(e){e.preventDefault();
- if(state==='map'){if(MAP.t>500&&MAP.dur<99999){MAP.dur=999999;reset(gentle,MAP.to)}return}
+ if(state==='map'){if(MAP.t>400&&my>H-70){voixOn=true;dire(storyFor(MAP.to));return}
+  if(MAP.t>500&&MAP.dur<99999){MAP.dur=999999;try{window.speechSynthesis.cancel()}catch(e){};reset(gentle,MAP.to)}return}
  var r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*W/r.width,my=(e.clientY-r.top)*H/r.height;
  if(state==='mini'){miniTap(mx,my);return}
  lift=true},{passive:false});
@@ -199,7 +204,7 @@ function hud(){cx.save();
  cx.textAlign='left';cx.fillStyle='#cfe9f5';cx.font='700 12px system-ui';
  cx.fillText('♥ '+OBJ.c+'   ⬢ '+OBJ.b+'   ✦ '+OBJ.m,30,102);
  cx.restore()}
-function cxp(x0,y0,w,hh,r){cx.beginPath();cx.moveTo(x0+r,y0);cx.arcTo(x0+w,y0,x0+w,y0+hh,r);cx.arcTo(x0+w,y0+hh,x0,y0+hh,r);cx.arcTo(x0,y0+hh,x0,y0,r);cx.arcTo(x0,y0,x0+w,y0,r);cx.closePath()}
+function cxx(x0,y0,w,hh,r){cxp(x0,y0,w,hh,r)}function cxp(x0,y0,w,hh,r){cx.beginPath();cx.moveTo(x0+r,y0);cx.arcTo(x0+w,y0,x0+w,y0+hh,r);cx.arcTo(x0+w,y0+hh,x0,y0+hh,r);cx.arcTo(x0,y0+hh,x0,y0,r);cx.arcTo(x0,y0,x0+w,y0,r);cx.closePath()}
 function loop(ts){var dt=Math.min(40,ts-(loop.last||ts));loop.last=ts;var k=dt/16.667;t+=dt;
  try{
  if(invuln>0)invuln-=dt;if(shieldT>0)shieldT-=dt;if(magnetT>0)magnetT-=dt;
@@ -362,6 +367,7 @@ function archCol(a){if(a.indexOf('Gambier')>=0)return '#b58cff';if(a.indexOf('Tu
  if(a.indexOf('Marquises')>=0)return '#ff8f7d';if(a.indexOf('Australes')>=0)return '#ffd166';
  if(a.indexOf('Bonus')>=0)return '#ff7ab8';return '#5BE0B3'}
 function showMap(to){state='map';MAP.to=to;MAP.t=0;MAP.from=Math.max(1,to-1);MAP.list=[];
+ if(voixOn)setTimeout(function(){if(state==='map')dire(storyFor(MAP.to))},450);
  for(var i=to-2;i<=to+3;i++){if(i>=1&&i<=NL)MAP.list.push(i)}
  ui.style.display='none'}
 function ease(x){return x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
@@ -385,7 +391,7 @@ function mapFrame(dt){MAP.t+=dt;var p=Math.min(1,MAP.t/MAP.dur),e=ease(p);
  cx.strokeStyle='rgba(255,255,255,.95)';cx.lineWidth=1.6;cxp(14,14,W-28,H-28,26);cx.stroke();
  cx.textAlign='center';cx.fillStyle='#3d7b8a';cx.font='700 10px system-ui';
  cx.fillText('VOYAGE ENTRE LES ÎLES · '+LV+' / '+NL,W/2,52);
- cx.fillStyle='#0b4a58';cx.font='800 25px system-ui';
+ cx.fillStyle='#0b4a58';cx.font='800 27px system-ui';
  cx.fillText(ISL[MAP.to-1],W/2,88);
  cx.fillStyle=archCol(ARCH[MAP.to-1]);cx.font='700 11px system-ui';
  cx.fillText(ARCH[MAP.to-1].toUpperCase(),W/2,110);
@@ -400,20 +406,20 @@ function mapFrame(dt){MAP.t+=dt;var p=Math.min(1,MAP.t/MAP.dur),e=ease(p);
  gr.addColorStop(0,'rgba(2,18,26,0)');gr.addColorStop(1,'rgba(2,18,26,.72)');
  cx.fillStyle=gr;cx.fillRect(px,py+ph*0.52,pw,ph*0.48);
  cx.textAlign='left';cx.fillStyle='#ffffff';cx.font='800 22px system-ui';
- cx.fillText(ISL[MAP.to-1],px+16,py+ph-34);
- cx.fillStyle='rgba(255,255,255,.75)';cx.font='600 11px system-ui';
+ cx.fillText(ISL[MAP.to-1],px+16,py+ph-36);
+ cx.fillStyle='rgba(255,255,255,.9)';cx.font='700 13px system-ui';
  cx.fillText('Objectif : '+goalFor(MAP.to)+' tiare · 3 étoiles si 3 cœurs',px+16,py+ph-14);
  cx.restore();
  cx.strokeStyle='rgba(255,255,255,.95)';cx.lineWidth=2.4;cxp(px,py,pw,ph,20);cx.stroke();
  cx.save();cx.textAlign='left';
  var pul=0.65+0.35*Math.sin(t*0.0045);
- cx.globalAlpha=pul;cx.fillStyle='#c2761b';cx.font='700 10px system-ui';
- cx.fillText("RÉCIT DE L'ÎLE",px,py+ph+26);
+ cx.globalAlpha=pul;cx.fillStyle='#c2761b';cx.font='800 13px system-ui';
+ cx.fillText("RÉCIT DE L'ÎLE",px,py+ph+28);
  cx.globalAlpha=0.9;
- cx.fillStyle='rgba(194,118,27,.35)';cx.fillRect(px,py+ph+32,Math.min(pw,90*(0.6+0.4*Math.sin(t*0.0045))),1.5);
- cx.font='500 12.5px system-ui';cx.fillStyle='#164a56';
- var full=storyFor(MAP.to),shown=Math.min(full.length,Math.max(0,Math.floor((MAP.t-420)/11)));
- wrap(full.slice(0,shown),px,py+ph+50,pw,17);
+ cx.fillStyle='rgba(194,118,27,.35)';cx.fillRect(px,py+ph+35,Math.min(pw,90*(0.6+0.4*Math.sin(t*0.0045))),1.5);
+ cx.font='600 16px system-ui';cx.fillStyle='#164a56';
+ var full=storyFor(MAP.to),shown=Math.min(full.length,Math.max(0,Math.floor((MAP.t-380)/14)));
+ wrap(full.slice(0,shown),px,py+ph+54,pw,22);
  cx.restore();
  var n=MAP.list.length,pad=40,step=(W-pad*2)/Math.max(1,n-1),y0=H*0.82;
  cx.strokeStyle='rgba(11,74,88,.28)';cx.lineWidth=2;cx.setLineDash([4,7]);
@@ -433,8 +439,13 @@ function mapFrame(dt){MAP.t+=dt;var p=Math.min(1,MAP.t/MAP.dur),e=ease(p);
  for(var i=0;i<spk.length;i+=3){var s=spk[i],a=0.1+0.15*Math.sin(t*0.003+s.ph);
   cx.globalAlpha=Math.max(0,a);cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x,s.y*0.9,s.r,0,7);cx.fill()}
  cx.globalAlpha=1;
- cx.textAlign='center';cx.fillStyle='rgba(22,74,86,.62)';cx.font='600 11px system-ui';
- cx.fillText('Étape '+MAP.from+' → '+MAP.to+' · appuie pour passer',W/2,H-52);
+ cx.textAlign='center';cx.fillStyle='rgba(22,74,86,.55)';cx.font='600 12px system-ui';
+ cx.fillText('Étape '+MAP.from+' → '+MAP.to,W/2,H-78);
+ cx.fillStyle=voixOn?'#0f8f7a':'#8aa5ad';cxx(px,H-62,pw,34,17);cx.fill();
+ cx.fillStyle='#ffffff';cx.font='800 14px system-ui';
+ cx.fillText(voixOn?'🔊  Écouter le récit':'🔇  Voix coupée',W/2,H-40);
+ cx.fillStyle='rgba(22,74,86,.5)';cx.font='600 11px system-ui';
+ cx.fillText('appuie ailleurs pour passer',W/2,H-16);
  cx.restore();
  if(MAP.t>MAP.dur+2200){MAP.dur=999999;reset(gentle,MAP.to)}}
 function next(){showMap(Math.min(NL,LV+1))}
