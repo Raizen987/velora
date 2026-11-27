@@ -14,6 +14,7 @@ cv.width=W*DPR;cv.height=H*DPR;cx.scale(DPR,DPR);cv.style.width='min(100vw,'+W+'
 var ISL=["Tahiti","Moorea","Tetiaroa","Maiao","Meetia","Bora Bora","Huahine","Raiatea","Taha'a","Tupai","Maupiti","Mopelia","Scilly","Motu One","Rurutu","Tubuai","Raivavae","Rimatara","Rapa","Maria Est","Nuku Hiva","Hiva Oa","Tahuata","Fatu Hiva","Ua Pou","Ua Huka","Eiao","Hatutu","Fatu Huku","Motu One","Motu Nao","Rangiroa","Tikehau","Mataiva","Arutua","Apataki","Kaukura","Toau","Fakarava","Aratika","Tikei","Takapoto","Takaroa","Manihi","Ahe","Makatea","Tepoto Sud","Matureivavao","Tenararo","Tenarunga","Vahanga","Marokau","Ravahere","Napuka","Puka Puka","Tepoto Nord","Ahunui","Akiaki","Amanu","Anaa","Faaite","Fakahina","Fangatau","Fangataufa","Hao","Haraiki","Hikueru","Katiu","Kauehi","Makemo","Manuhangi","Maria","Marutea Nord","Marutea Sud","Morane","Moruroa","Motutunga","Nengo Nengo","Niau","Nihiru","Nukutavake","Paraoa","Pinaki","Pukarua","Raraka","Raroia","Rekareka","Reao","Reitoru","Taenga","Tahanea","Taiaro","Takume","Tatakoto","Tauere","Tekokota","Tematangi","Tureia","Vahitahi","Vairaatea","Vanavana","Anuanuraro","Anuanurunga","Nukutepipi","Hereheretue","Mangareva","Taravai","Akamaru","Aukena","Kouaku","Makaroa","Manui","Mekiro","Totegegie","Tekava","Tepapuri","Temoe","Hawaï","Aotearoa","Rapa Nui"],ARCH=["Société · Vent","Société · Vent","Société · Vent","Société · Vent","Société · Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Australes","Australes","Australes","Australes","Australes","Australes","Marquises","Marquises","Marquises","Marquises","Marquises","Marquises","Marquises","Marquises","Marquises","Marquises","Marquises","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Bonus · Pacifique Nord","Bonus · Aotearoa","Bonus · Rapa Nui"],NL=ISL.length,NB=3;
 var PR=JSON.parse(localStorage.getItem('fenua_tortue_v4')||'{"max":1,"st":{}}');if(!PR.st)PR.st={};
 var LV=1,lives=3,got=0,goal=8,invuln=0,state='menu',score=0,best=+(localStorage.getItem('fenua_best2')||0);
+var total=0,bonusLives=0,MINI={type:0,items:[],round:0,ok:0,time:0,bins:[],spot:[],best:+(localStorage.getItem('fenua_defi')||0)};
 var t=0,y=340,ry=340,vy=0,rot=0,obs=[],flo=[],spk=[],fish=[],gentle=false,shake=0,pop=0,clouds=[],banner=0;
 for(var i=0;i<46;i++)spk.push({x:Math.random()*W,y:H*0.35+Math.random()*H*0.6,r:0.8+Math.random()*1.6,ph:Math.random()*7,sp:0.6+Math.random()});
 for(var i=0;i<4;i++)fish.push({x:Math.random()*W,y:120+Math.random()*(H-300),s:13+Math.random()*11,v:10+Math.random()*12,ph:Math.random()*7});
@@ -23,12 +24,15 @@ function isBonus(){return LV>NL-NB}
 function bgKey(){if(isBonus()){var b=LV-(NL-NB);return b===2?'s2':'s0'}var a=ARCH[LV-1];if(a.indexOf('Tuamotu')>=0||a.indexOf('Gambier')>=0)return 's1';if(a.indexOf('Marquises')>=0||a.indexOf('Australes')>=0)return 's2';return 's0'}
 function savePR(){localStorage.setItem('fenua_tortue_v4',JSON.stringify(PR))}
 function goalFor(l){return Math.min(40,12+Math.round(l*0.75))}
-function reset(g,lv){gentle=!!g;LV=lv||LV;goal=goalFor(LV);lives=3;got=0;invuln=0;score=0;y=340;ry=340;vy=0;rot=0;obs=[];flo=[];t=0;buildBG();state='play';ui.style.display='none';banner=2800}
+function reset(g,lv){gentle=!!g;LV=lv||LV;goal=goalFor(LV);lives=3+bonusLives;bonusLives=0;got=0;invuln=0;score=0;y=340;ry=340;vy=0;rot=0;obs=[];flo=[];t=0;buildBG();state='play';ui.style.display='none';banner=2800}
 var lift=false;
 function tap(){if(state!=='play')return;lift=true;setTimeout(function(){lift=false},110)}
 window.addEventListener('keydown',function(e){if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();lift=true}});
 window.addEventListener('keyup',function(e){if(e.code==='Space'||e.code==='ArrowUp')lift=false});
-cv.addEventListener('pointerdown',function(e){e.preventDefault();lift=true},{passive:false});
+cv.addEventListener('pointerdown',function(e){e.preventDefault();
+ var r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*W/r.width,my=(e.clientY-r.top)*H/r.height;
+ if(state==='mini'){miniTap(mx,my);return}
+ lift=true},{passive:false});
 window.addEventListener('pointerup',function(){lift=false});
 window.addEventListener('pointercancel',function(){lift=false});
 window.addEventListener('blur',function(){lift=false});
@@ -106,6 +110,7 @@ function hud(){cx.save();
 function cxp(x0,y0,w,hh,r){cx.beginPath();cx.moveTo(x0+r,y0);cx.arcTo(x0+w,y0,x0+w,y0+hh,r);cx.arcTo(x0+w,y0+hh,x0,y0+hh,r);cx.arcTo(x0,y0+hh,x0,y0,r);cx.arcTo(x0,y0,x0+w,y0,r);cx.closePath()}
 function loop(ts){var dt=Math.min(40,ts-(loop.last||ts));loop.last=ts;var k=dt/16.667;t+=dt;
  if(invuln>0)invuln-=dt;if(pop>0)pop-=dt*0.005;
+ if(state==='mini'){miniFrame(dt,k);requestAnimationFrame(loop);return}
  var sp=(gentle?1.9:2.7)*(1+Math.min(0.45,LV*0.005));
  if(state==='play'){
   vy+=(lift?(-0.62-gentle*0.06):0.34)*k;
@@ -156,16 +161,77 @@ function loop(ts){var dt=Math.min(40,ts-(loop.last||ts));loop.last=ts;var k=dt/1
  if(invuln>0&&state==='play'){cx.fillStyle='rgba(255,107,87,'+(0.08+0.05*Math.sin(t*0.02))+')';cx.fillRect(0,0,W,H)}
  cx.restore();
  requestAnimationFrame(loop)}
+
+function startMini(n){state='mini';MINI={type:n%3,items:[],round:0,ok:0,time:n%3===0?0:30,bins:[],spot:[]};
+ if(MINI.type===0){newTri()}
+ else if(MINI.type===1){for(var i=0;i<8;i++)MINI.items.push({x:40+Math.random()*(W-80),y:150+Math.random()*(H-330),r:16+Math.random()*8,ph:Math.random()*7,kind:i%3,dead:false})}
+ else {for(var j=0;j<6;j++)MINI.spot.push({x:52+Math.random()*(W-104),y:200+Math.random()*(H-380),on:false})}
+ ui.style.display='none'}
+function newTri(){MINI.cat=Math.floor(Math.random()*3);MINI.round++}
+function miniTap(mx,my){
+ if(MINI.type===0){var hit=-1;for(var i=0;i<3;i++){var bx=W/2-150+i*100;if(mx>bx&&mx<bx+92&&my>H-150&&my<H-70)hit=i}
+  if(hit<0)return;if(hit===MINI.cat)MINI.ok++;if(MINI.round>=5){endMini(MINI.ok>=4)}else newTri()}
+ else if(MINI.type===1){MINI.items.forEach(function(o){if(!o.dead&&Math.hypot(o.x-mx,o.y-my)<o.r+16){o.dead=true;MINI.ok++}});
+  if(MINI.items.length&&MINI.items.every(function(o){return o.dead}))endMini(true)}
+ else {MINI.spot.forEach(function(s2){if(!s2.on&&Math.hypot(s2.x-mx,s2.y-my)<26){s2.on=true;MINI.ok++}});
+  if(MINI.spot.every(function(s2){return s2.on}))endMini(true)}}
+function endMini(ok){if(ok){total+=50;bonusLives=1}
+ ui.style.display='flex';
+ ui.innerHTML='<div class="card"><div style="font-size:40px;color:#ffd166">'+(ok?'★':'☆')+'</div>'+
+ '<h1>Mini-jeu<span>environnement</span></h1>'+
+ '<p style="opacity:.85">'+(ok?'Bien joué : +50 points et un cœur bonus pour la prochaine île.':'Raté de peu, on retente à la prochaine étape.')+'</p>'+
+ '<button class="main" onclick="goNext()">Continuer</button></div>'}
+function goNext(){if(LV<NL)reset(gentle,LV+1);else {state='over';menu()}}
+function miniFrame(dt,k){
+ t+=0;
+ if(MINI.type!==0){MINI.time-=dt/1000;if(MINI.time<=0){endMini(false);return}}
+ bg();veil();
+ cx.save();
+ cx.fillStyle='rgba(3,25,35,.62)';cxp(16,16,W-32,58,18);cx.fill();
+ cx.textAlign='center';cx.fillStyle='#eaf6ff';cx.font='700 15px system-ui';
+ var titres=['TRI DES DÉCHETS','NETTOYAGE DU LAGON','PLANTATION DE CORAIL'];
+ cx.fillText(titres[MINI.type],W/2,38);
+ cx.fillStyle='#9fd8ec';cx.font='600 12px system-ui';
+ if(MINI.type===0)cx.fillText('Touche la bonne poubelle · '+MINI.round+'/5',W/2,58);
+ else cx.fillText(MINI.ok+' / '+(MINI.type===1?8:6)+' · '+Math.max(0,Math.ceil(MINI.time))+' s',W/2,58);
+ if(MINI.type===0){
+  var cols=['#2f9e6f','#8a6b3f','#5a7fb5'],noms=['PLASTIQUE','NATUREL','MÉTAL'];
+  for(var i=0;i<3;i++){var bx=W/2-150+i*100;
+   cx.fillStyle=cols[i];cxp(bx,H-150,92,80,14);cx.fill();
+   cx.fillStyle='#fff';cx.font='700 10px system-ui';cx.textAlign='center';
+   cx.fillText(noms[i],bx+46,H-105)}
+  var sy=H*0.33+Math.sin(t*0.003)*4;
+  cx.fillStyle='rgba(255,255,255,.92)';cxp(W/2-46,sy-46,92,92,46);cx.fill();
+  cx.fillStyle='#113';cx.font='800 34px system-ui';cx.textAlign='center';
+  cx.fillText(['🥤','🍃','🥫'][MINI.cat],W/2,sy+12);
+  cx.fillStyle='#fff';cx.font='700 13px system-ui';
+  cx.fillText(['bouteille','feuille de palmier','boîte'][MINI.cat],W/2,sy+70)}
+ else if(MINI.type===1){
+  MINI.items.forEach(function(o){if(o.dead)return;var yy=o.y+Math.sin(t*0.002+o.ph)*5;
+   cx.save();cx.fillStyle=['#e8e2cf','#cfd8dc','#d8c9a3'][o.kind];
+   cxp(o.x-16,yy-10,32,20,6);cx.fill();
+   cx.strokeStyle='rgba(0,0,0,.25)';cx.lineWidth=1.5;cx.stroke();cx.restore()});
+  cx.fillStyle='#9fd8ec';cx.font='600 12px system-ui';cx.textAlign='center';
+  cx.fillText('Touche les déchets flottants',W/2,H-40)}
+ else {
+  MINI.spot.forEach(function(s2){
+   if(s2.on){cx.fillStyle='#ff8f7d';for(var a=0;a<5;a++){var an=a/5*6.283;
+     cx.beginPath();cx.arc(s2.x+Math.cos(an)*9,s2.y+Math.sin(an)*9,5,0,7);cx.fill()}}
+   else{cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=2;cx.setLineDash([4,5]);
+     cx.beginPath();cx.arc(s2.x,s2.y,14,0,7);cx.stroke();cx.setLineDash([])}});
+  cx.fillStyle='#9fd8ec';cx.font='600 12px system-ui';cx.textAlign='center';
+  cx.fillText('Touche les cercles pour planter',W/2,H-40)}
+ cx.restore()}
 function loseLife(){if(gentle)return;lives--;invuln=1000;shake=9;if(lives<=0)end()}
 function win(){if(state!=='play')return;state='win';var s=Math.max(1,lives);
  if(!PR.st[LV]||PR.st[LV]<s)PR.st[LV]=s;
  if(LV+1>PR.max&&LV<NL)PR.max=LV+1;savePR();
- if(score>best){best=score;localStorage.setItem('fenua_best2',score)}
+ total+=score;if(total>best){best=total;localStorage.setItem('fenua_best2',total)}
  ui.style.display='flex';
  ui.innerHTML='<div class="card"><div style="font-size:40px;letter-spacing:8px;color:#ffd166;filter:drop-shadow(0 6px 18px rgba(255,209,102,.45))">'+'★'.repeat(s)+'☆'.repeat(3-s)+'</div>'+
  '<h1>'+ISL[LV-1]+'<span>île franchie</span></h1>'+
  '<p style="opacity:.85">'+got+' / '+goal+' tiare · '+lives+' cœur'+(lives>1?'s':'')+' gardé'+(lives>1?'s':'')+'<br>'+ARCH[LV-1]+'</p>'+
- (LV<NL?'<button class="main" onclick="next()">Étape suivante : '+ISL[LV]+'</button>':'<p><b>Les '+NL+' étapes sont franchies.</b></p>')+
+ (LV<NL?(LV%5===0?'<button class="main" onclick="startMini(Math.floor(LV/5))">Mini-jeu environnement</button>':'<button class="main" onclick="next()">Étape suivante : '+ISL[LV]+'</button>'):'<p><b>Les '+NL+' étapes sont franchies.</b></p>')+
  '<button onclick="again()">Rejouer cette étape</button>'+
  '<button onclick="menu()">Menu</button></div>'}
 function end(){state='over';ui.style.display='flex';
@@ -181,9 +247,16 @@ function menu(){state='menu';ui.style.display='flex';var s=0;for(var kk in PR.st
  '<p style="opacity:.85">Un doigt, aucune règle à lire.<br>'+(NL-NB)+' îles, puis 3 étapes bonus.</p>'+
  '<button class="main" onclick="cont()">'+(PR.max>1?'Continuer · '+ISL[PR.max-1]+' ('+PR.max+'/'+NL+')':'Jouer')+'</button>'+
  (PR.max>1?'<button onclick="start(false)">Reprendre depuis l\'étape 1</button>':'')+
+ '<p style="opacity:.9">Score total : <b>'+total+'</b> · record : '+best+'</p>'+
+ '<button onclick="defi()">Défier un ami</button>'+
  '<div class="hint">'+s+' étoile'+(s>1?'s':'')+' gagnée'+(s>1?'s':'')+' · Touche pour monter, relâche pour descendre.<br>Attrape les tiare, évite les patates de corail : trois cœurs par étape.</div></div>'}
 function cont(){reset(false,PR.max)}
-window.next=next;window.again=again;window.soft=soft;window.menu=menu;window.cont=cont;window.start=function(g){reset(g,1)};
+function defi(){var u=location.origin+location.pathname+'#defi='+total;
+ try{navigator.clipboard.writeText('Je suis à '+total+' points sur FENUA, la tortue et les îles : '+u)}catch(e){}
+ var d=document.createElement('textarea');d.value=u;document.body.appendChild(d);d.select();
+ try{document.execCommand('copy')}catch(e){}document.body.removeChild(d);
+ alert('Lien copié : envoie-le par message à un ami.')}
+window.defi=defi;window.goNext=goNext;window.startMini=startMini;window.next=next;window.again=again;window.soft=soft;window.menu=menu;window.cont=cont;window.start=function(g){reset(g,1)};
 menu();
 window.addEventListener('error',function(e){try{var d=document.createElement('div');d.style.cssText='position:fixed;left:10px;bottom:10px;right:10px;color:#fff;font:12px system-ui;background:rgba(0,0,0,.72);padding:10px;border-radius:10px;z-index:99';d.textContent='Erreur : '+(e.message||'inconnue');document.body.appendChild(d)}catch(x){}});
 requestAnimationFrame(loop);
