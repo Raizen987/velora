@@ -22,6 +22,7 @@ var ISL=["Tahiti","Moorea","Tetiaroa","Maiao","Meetia","Bora Bora","Huahine","Ra
 var PR=JSON.parse(localStorage.getItem('fenua_tortue_v4')||'{"max":1,"st":{}}');if(!PR.st)PR.st={};
 var LV=1,lives=3,got=0,goal=8,invuln=0,state='menu',score=0,best=+(localStorage.getItem('fenua_best2')||0);
 var itms=[],shieldT=0,magnetT=0,OBJ=JSON.parse(localStorage.getItem('fenua_objets')||'{"c":0,"b":0,"m":0}');
+var STO={"Tahiti":"Tahiti, reine des Îles du Vent : c'est de sa rade que partaient les flottes de pirogues vers Raiatea et les Marquises.","Moorea":"Moorea doit son nom au lézard jaune, mo'o rea : sa montagne dessine la silhouette d'un saurien posé sur le lagon.","Tetiaroa":"Tetiaroa, l'atoll des marae, fut la résidence de la famille Pomare avant de devenir un motu protégé.","Maiao":"Maiao vit de la pêche et du taro, dans un lagon fermé que peu de visiteurs atteignent.","Meetia":"Meetia, haute île sacrée des anciens, veille sur la passe de Tahiti ; on y montait observer le ciel.","Bora Bora":"Bora Bora veut dire « première née » : la tradition la dit sortie des eaux avant les autres îles.","Huahine":"Huahine, « la femme », abrite les marae de Maeva, au bord du lac Fauna Nui.","Raiatea":"Raiatea, « la claire », garde Taputapuātea, d'où les pirogues partaient peupler tout le triangle polynésien.","Taha'a":"Taha'a, l'île Vanille, cultive la gousse sous les arbres, à l'abri du soleil.","Tupai":"Tupai, petit anneau de corail, servait de repère aux navigateurs entrant dans les eaux de Bora Bora.","Maupiti":"Maupiti, la « petite Bora », garde un marae au sommet de son mont, face à la passe.","Mopelia":"Mopelia fut le refuge d'un voilier naufragé au début du XXe siècle ; l'atoll est aujourd'hui inhabité.","Scilly":"Scilly, minuscule atoll, n'a ni route ni village : quelques familles y viennent pour le coprah.","Motu One":"Motu One, « l'île de sable », n'est qu'un banc de sable et un lagon, au nord-ouest de la Société.","Rurutu":"Rurutu a donné au monde la statue d'A'a, figure du dieu créateur, aujourd'hui conservée à Londres.","Tubuai":"Tubuai, au climat plus frais, fut le refuge des mutins du Bounty en 1789.","Raivavae":"Raivavae, « sous les nuages », passe pour l'une des plus belles îles du Pacifique, avec ses motu et son lagon.","Rimatara":"Rimatara abrite le kura, petit perroquet rouge que l'on ne trouve nulle part ailleurs.","Rapa":"Rapa Iti garde des forteresses de pierre, les pa, bâties sur ses crêtes par les anciens.","Maria Est":"Maria Est, île australe isolée, abrite une flore rare ; elle est aujourd'hui presque inhabitée.","Nuku Hiva":"Nuku Hiva, la plus vaste des Marquises, vit dans la baie de Taiohae ; ses vallées gardent tatouages et sculptures.","Hiva Oa":"Hiva Oa, « la grande terre », a vu passer Gauguin et Brel, et garde les grands tiki de Puamau.","Tahuata":"Tahuata, « le jour qui se lève », a donné son nom au tatouage marquisien.","Fatu Hiva":"Fatu Hiva, « les neuf rochers », est réputée pour son tapa battu à la main.","Ua Pou":"Ua Pou, « les piliers », dresse ses colonnes de basalte au-dessus de la mer.","Ua Huka":"Ua Huka, « le rocher », abrite les chevaux sauvages et les plus anciens sites des Marquises.","Eiao":"Eiao, aujourd'hui inhabitée, servait de carrière de basalte et de pâturage.","Hatutu":"Hatutu, réserve naturelle, accueille l'une des plus grandes colonies d'oiseaux marins des Marquises.","Fatu Huku":"Fatu Huku, rocher nu posé sur la mer, aurait été puni par les dieux pour avoir refusé de nourrir les hommes.","Mangareva":"Mangareva, cœur des Gambier, garde sa cathédrale et des marae enfouis sous la végétation.","Rangiroa":"Rangiroa, « le vaste lagon », est le plus grand atoll de Polynésie ; sa passe de Tiputa est célèbre.","Fakarava":"Fakarava, réserve de biosphère, aligne ses motu sur un lagon aux eaux vertes.","Makatea":"Makatea, falaise de phosphate, a vu partir des milliers de tonnes de minerai au XXe siècle.","Anaa":"Anaa, « la grande terre » des Tuamotu, fut un royaume redouté pour ses guerriers.","Hao":"Hao abrite une base militaire ; son lagon servit d'escale aux avions du Pacifique.","Tikehau":"Tikehau, « la paix », doit sa réputation à la densité de poissons de son lagon.","Hawaï":"Hawaï, au nord du triangle, est la terre d'origine chantée dans les généalogies : Hawaiki.","Aotearoa":"Aotearoa, « le pays du long nuage blanc », est l'autre extrémité de ce triangle navigué à la pirogue.","Rapa Nui":"Rapa Nui, la plus isolée, a dressé ses moai tournés vers l'intérieur, gardiens des villages."},FALL={"Société · Vent":"Dans la tradition de la Société, chaque vallée avait son marae et son chef ; la pirogue reliait les îles comme une seule famille.","Société · Sous-le-Vent":"Sous le Vent, les marae de Raiatea ont essaimé les chefs et les navigateurs vers toutes les îles du triangle.","Australes":"Aux Australes, la tradition dit les ancêtres venus de Raiatea ; le pandanus se tresse de mère en fille.","Marquises":"Aux Marquises, chaque vallée se raconte par ses tatouages, ses tiki et ses chants ; la terre y est plus ancienne que la mémoire.","Tuamotu":"Aux Tuamotu, les familles ont appris à lire le ciel et les courants ; le motu est petit, la mer est immense.","Gambier":"Aux Gambier, la foi catholique a recouvert les anciens marae, mais les noms des ancêtres sont toujours sus.","Bonus":"Au-delà du Fenua, le triangle polynésien s'étend jusqu'à Hawaï, Aotearoa et Rapa Nui, tous nés des mêmes pirogues."};
 var MAP={t:0,dur:1700,to:1,list:[]};
 var total=0,bonusLives=0,MINI={type:0,items:[],round:0,ok:0,time:0,bins:[],spot:[],best:+(localStorage.getItem('fenua_defi')||0)};
 var t=0,y=340,ry=340,vy=0,rot=0,obs=[],flo=[],spk=[],fish=[],gentle=false,shake=0,pop=0,clouds=[],banner=0;
@@ -347,6 +348,11 @@ function showMap(to){state='map';MAP.to=to;MAP.t=0;MAP.list=[];
  ui.style.display='none'}
 function ease(x){return x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
 
+function storyFor(lv){if(STO[ISL[lv-1]])return STO[ISL[lv-1]];var a=ARCH[lv-1];return FALL[a]||FALL['Société · Vent']}
+function wrap(txt,x,y,maxw,lh){var words=txt.split(' '),line='',yy=y;
+ for(var i=0;i<words.length;i++){var test=line?line+' '+words[i]:words[i];
+  if(cx.measureText(test).width>maxw&&line){cx.fillText(line,x,yy);yy+=lh;line=words[i]}else line=test}
+ cx.fillText(line,x,yy);return yy}
 function decoFor(lv){var a=ARCH[lv-1];
  if(a.indexOf('Bonus')>=0){var b=lv-(NL-NB);return b===2?'s2':'s0'}
  if(a.indexOf('Tuamotu')>=0||a.indexOf('Gambier')>=0)return 's1';
@@ -363,7 +369,7 @@ function mapFrame(dt){MAP.t+=dt;var p=Math.min(1,MAP.t/MAP.dur),e=ease(p);
  cx.fillText(ISL[MAP.to-1],W/2,88);
  cx.fillStyle=archCol(ARCH[MAP.to-1]);cx.font='700 11px system-ui';
  cx.fillText(ARCH[MAP.to-1].toUpperCase(),W/2,110);
- var px=34,py=126,pw=W-68,ph=H*0.40;
+ var px=34,py=120,pw=W-68,ph=H*0.30;
  cx.save();cxp(px,py,pw,ph,20);cx.clip();
  var im=img[decoFor(MAP.to)];
  if(im&&im.width){var z=1.05+0.07*p,sc=Math.max(pw/im.width,ph/im.height)*z,w=im.width*sc,hh=im.height*sc;
@@ -379,7 +385,13 @@ function mapFrame(dt){MAP.t+=dt;var p=Math.min(1,MAP.t/MAP.dur),e=ease(p);
  cx.fillText('Objectif : '+goalFor(MAP.to)+' tiare · 3 étoiles si 3 cœurs',px+16,py+ph-14);
  cx.restore();
  cx.strokeStyle='rgba(255,255,255,.5)';cx.lineWidth=1.4;cxp(px,py,pw,ph,20);cx.stroke();
- var n=MAP.list.length,pad=40,step=(W-pad*2)/Math.max(1,n-1),y0=H*0.75;
+ cx.save();cx.textAlign='left';cx.fillStyle='#ffd166';cx.font='700 10px system-ui';
+ cx.fillText('RÉCIT DE L\'ÎLE',px,py+ph+28);
+ cx.fillStyle='rgba(255,255,255,.88)';cx.font='500 12px system-ui';
+ cx.globalAlpha=Math.min(1,p*2.2);
+ wrap(storyFor(MAP.to),px,py+ph+48,pw,17);
+ cx.restore();
+ var n=MAP.list.length,pad=40,step=(W-pad*2)/Math.max(1,n-1),y0=H*0.82;
  cx.strokeStyle='rgba(255,255,255,.22)';cx.lineWidth=2;cx.setLineDash([4,7]);
  cx.beginPath();cx.moveTo(pad,y0);cx.lineTo(W-pad,y0);cx.stroke();cx.setLineDash([]);
  var fromX=null,toX=null;
