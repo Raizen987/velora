@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sillage — note, prédit, et prouve-le</title>
+<style>
+  :root{--bg:#0B0D12;--panel:#141821;--line:#232A38;--txt:#EDF1F7;--mut:#8E99AC;--acc:#5BE0B3;--coral:#FF6B57}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+  .wrap{max-width:980px;margin:0 auto;padding:26px 20px 70px}
+  header{display:flex;align-items:center;justify-content:space-between}
+  .logo{font-weight:800;font-size:20px}
+  .logo i{font-style:normal;color:var(--acc)}
+  nav a{color:var(--mut);text-decoration:none;font-size:13.5px;margin-left:18px}
+  h1{font-size:clamp(34px,6.6vw,58px);line-height:1.02;letter-spacing:-1.8px;margin:60px 0 14px;font-weight:800}
+  h1 em{font-style:normal;color:var(--acc)}
+  .lede{font-size:clamp(16px,2.4vw,20px);color:#C3CBD8;max-width:640px;margin:0 0 26px}
+  .cta{display:inline-block;padding:15px 26px;border-radius:12px;background:var(--acc);color:#04231A;font-weight:800;text-decoration:none;font-size:15.5px}
+  .cta.ghost{background:transparent;color:var(--txt);border:1px solid var(--line);margin-left:8px}
+  .hint{font-size:12.5px;color:var(--mut);margin-top:12px}
+  section{margin-top:66px}
+  h2{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--acc);margin:0 0 16px;font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .card h3{margin:0 0 6px;font-size:16px}
+  .card p{margin:0;color:#B9C2D0;font-size:14px}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .col{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .col h3{margin:0 0 12px;font-size:14px;letter-spacing:.4px}
+  .col.old h3{color:var(--mut)}
+  .col.new{border-color:var(--acc)}
+  .col.new h3{color:var(--acc)}
+  ul{padding-left:18px;margin:0;color:#B9C2D0;font-size:14px}
+  li{margin-bottom:8px}
+  .price{font-size:32px;font-weight:800;letter-spacing:-1px;margin:6px 0 2px}
+  .price small{font-size:13px;font-weight:600;color:var(--mut);letter-spacing:0}
+  .tier{font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut)}
+  .best{border-color:var(--acc)}
+  .btn{margin-top:18px;display:block;text-align:center;text-decoration:none;padding:12px;border-radius:11px;border:1px solid var(--line);color:var(--txt);font-weight:700;font-size:14px}
+  .btn.primary{background:var(--acc);color:#04231A;border-color:var(--acc)}
+  footer{margin-top:70px;border-top:1px solid var(--line);padding-top:18px;font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">Sil<i>lage</i></div>
+    <nav><a href="#app">L'outil</a><a href="#prix">Tarifs</a></nav>
+  </header>
+
+  <h1>Note avant de publier.<br>Prédit. <em>Puis vérifie.</em></h1>
+  <p class="lede">Sillage note un contenu sur douze critères, estime ses vues avec une marge d'erreur, puis compare chaque prédiction au résultat réel. La seule chose que les autres ne montrent jamais.</p>
+
+  <a class="cta" href="app.html">Ouvrir l'outil</a>
+  <a class="cta ghost" href="#prix">Voir les tarifs</a>
+  <div class="hint">Essai libre, sans compte, sans carte.</div>
+
+  <section id="app">
+    <h2>Ce qu'il fait</h2>
+    <div class="grid">
+      <div class="card"><h3>Score expliqué</h3><p>Douze critères, chaque point gagné ou perdu justifié en une ligne. Pas un chiffre tombé du ciel.</p></div>
+      <div class="card"><h3>Prédiction honnête</h3><p>Une fourchette de vues, jamais une promesse, ajustée à ta plateforme et à ta niche.</p></div>
+      <div class="card"><h3>Fiabilité mesurée</h3><p>Tu saisis les vues réelles : l'outil affiche son erreur moyenne et se recalibre.</p></div>
+      <div class="card"><h3>Plan de 14 jours</h3><p>Un rythme prêt à suivre, qui alterne accroche, preuve et appel à l'action.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>La différence</h2>
+    <div class="compare">
+      <div class="col old">
+        <h3>Les applications de score</h3>
+        <ul>
+          <li>Une note, sans explication</li>
+          <li>Des vues annoncées comme certaines</li>
+          <li>Aucun suivi de leurs erreurs</li>
+          <li>Abonnement qui se renouvelle seul</li>
+        </ul>
+      </div>
+      <div class="col new">
+        <h3>Sillage</h3>
+        <ul>
+          <li>Chaque point justifié</li>
+          <li>Une fourchette, pas une promesse</li>
+          <li>Erreur moyenne affichée, mise à jour à chaque vidéo</li>
+          <li>Fonctionne hors ligne, données gardées sur l'appareil</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="prix">
+    <h2>Tarifs</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="tier">Essai</div>
+        <div class="price">0 €</div>
+        <ul><li>14 jours</li><li>Outil complet</li><li>Sans compte</li></ul>
+        <a class="btn primary" href="app.html">Ouvrir</a>
+      </div>
+      <div class="card best">
+        <div class="tier">Créateur</div>
+        <div class="price">29 € <small>/ mois</small></div>
+        <ul><li>Score et prédiction illimités</li><li>Calibration sur ton compte</li><li>Plan de 14 jours</li></ul>
+        <a class="btn" href="mailto:jtemake@gmail.com?subject=Sillage%20%E2%80%94%20Créateur%20(29%20€%2Fmois)">Commander</a>
+      </div>
+      <div class="card">
+        <div class="tier">Studio</div>
+        <div class="price">199 € <small>/ an</small></div>
+        <ul><li>Tout Créateur</li><li>Deux mois offerts</li><li>Comparaison de plusieurs comptes</li></ul>
+        <a class="btn" href="mailto:jtemake@gmail.com?subject=Sillage%20%E2%80%94%20Studio%20(199%20€%2Fan)">Commander</a>
+      </div>
+      <div class="card">
+        <div class="tier">Agence</div>
+        <div class="price">490 € <small>/ an</small></div>
+        <ul><li>Tout Studio</li><li>Cinq comptes clients</li><li>Export des rapports</li></ul>
+        <a class="btn" href="mailto:jtemake@gmail.com?subject=Sillage%20%E2%80%94%20Agence%20(490%20€%2Fan)">Commander</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>Sillage · Raizen Tmk, Pirae, Tahiti · Aucune promesse de vues. Les estimations sont des fourchettes, vérifiées par l'usage.</footer>
+</div>
+</body>
+</html>
