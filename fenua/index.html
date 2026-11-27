@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1,user-scalable=no'><title>FENUA — La tortue et le lagon</title><style>html,body{margin:0;height:100%;background:#03202e;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}#w{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}canvas{display:block;max-width:100%;max-height:100%}#ui{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(180deg,rgba(3,32,46,.92),rgba(3,32,46,.98))}.card{width:100%;max-width:380px;text-align:center;color:#eaf6ff}h1{font-size:30px;margin:0 0 2px;letter-spacing:1px}h1 span{color:#5BE0B3}p{color:#9fc0d4;font-size:15px;line-height:1.5;margin:8px 0 18px}button{width:100%;margin-top:9px;padding:16px;border:0;border-radius:14px;font-size:17px;font-weight:700;background:#0e3346;color:#eaf6ff;border:1px solid #1b4a63}button.main{background:#5BE0B3;color:#04211a}.hint{font-size:12px;color:#6f8b9c;margin-top:16px}</style></head><body><div id='w'><canvas id='c'></canvas></div><div id='ui'></div><script>
+var cv=document.getElementById('c'),cx=cv.getContext('2d'),ui=document.getElementById('ui');
+var W=420,H=680,DPR=Math.min(2,window.devicePixelRatio||1);
+cv.width=W*DPR;cv.height=H*DPR;cx.scale(DPR,DPR);cv.style.width='min(100vw,'+(W)+'px)';cv.style.height='auto';
+var state='menu',speed=1,score=0,best=+(localStorage.getItem('fenua_best')||0),t=0,parts=[],obs=[],coins=[],y=340,vy=0,dead=false,gentle=false;
+var waves=[[0,0.35],[0,0.6],[0,0.9]];
+function reset(gentil){gentle=gentil;score=0;y=340;vy=0;obs=[];coins=[];parts=[];dead=false;t=0;state='play'}
+function tap(){if(state!=='play')return;vy=-6.1-gentle*0.4}
+window.addEventListener('keydown',function(e){if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();tap()}});
+cv.addEventListener('pointerdown',function(e){e.preventDefault();tap()},{passive:false});
+function circle(x0,y0,r,col){cx.beginPath();cx.arc(x0,y0,r,0,7);cx.fillStyle=col;cx.fill()}
+function drawTurtle(px,py,rot){
+  cx.save();cx.translate(px,py);cx.rotate(rot);
+  cx.beginPath();cx.ellipse(0,0,26,19,0,0,7);cx.fillStyle='#2f8f6b';cx.fill();
+  cx.beginPath();cx.ellipse(0,0,19,13,0,0,7);cx.fillStyle='#3fae83';cx.fill();
+  cx.beginPath();cx.ellipse(-24,2,9,7,0,0,7);cx.fillStyle='#2f8f6b';cx.fill();
+  circle(-27,-2,2.2,'#04211a');
+  cx.beginPath();cx.moveTo(-6,-17);cx.lineTo(2,-25);cx.lineTo(8,-15);cx.closePath();cx.fillStyle='#2f8f6b';cx.fill();
+  cx.beginPath();cx.moveTo(6,16);cx.lineTo(14,23);cx.lineTo(0,19);cx.closePath();cx.fillStyle='#2f8f6b';cx.fill();
+  cx.restore();
+}
+function loop(ts){
+  var dt=Math.min(34,ts-(loop.last||ts));loop.last=ts;t+=dt;
+  if(state==='play'){
+    vy+=0.30;y+=vy*dt/16;
+    if(y<40){y=40;vy=0}
+    if(y>H-40){y=H-40;vy=0;if(!gentle)end()}
+    var sp=(gentle?1.7:2.5)*speed;
+    if(Math.random()<0.016)obs.push({x:W+40,y:80+Math.random()*(H-200),r:16+Math.random()*14});
+    if(Math.random()<0.02)coins.push({x:W+40,y:70+Math.random()*(H-180),r:9});
+    obs.forEach(function(o){o.x-=sp*dt/16});
+    coins.forEach(function(c){c.x-=sp*dt/16});
+    obs=obs.filter(function(o){
+      if(Math.hypot(o.x-90,o.y-y)<o.r+20){if(!gentle){end();return false}else{score=Math.max(0,score-1)}}
+      return o.x>-60});
+    coins=coins.filter(function(c){
+      if(Math.hypot(c.x-90,c.y-y)<c.r+22){score+=3;for(var i=0;i<7;i++)parts.push({x:c.x,y:c.y,vx:(Math.random()-0.5)*3,vy:(Math.random()-0.5)*3,l:1,c:'#ffd166'});return false}
+      return c.x>-40});
+    parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.l-=0.03});
+    parts=parts.filter(function(p){return p.l>0});
+    score+=dt*0.004*(gentle?0.5:1);
+  }
+  // sky + sea
+  var g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0a3b57');g.addColorStop(.55,'#0d5b7a');g.addColorStop(1,'#062f45');
+  cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  circle(340,100,46,'rgba(255,209,102,.85)');
+  for(var i=0;i<waves.length;i++){
+    var wv=waves[i],off=((t*0.02*wv[1]*(state==='play'?1.6:1))%W);
+    cx.beginPath();cx.moveTo(-off,H*(0.45+i*0.16));
+    for(var x2=0;x2<=W+40;x2+=20){cx.lineTo(x2,MAt(x2+off,i))}
+    cx.lineTo(W,H);cx.lineTo(0,H);cx.closePath();
+    cx.fillStyle=['rgba(91,224,179,.07)','rgba(91,224,179,.09)','rgba(4,33,26,.45)'][i];cx.fill();
+  }
+  function MAt(x3,i){return H*(0.45+i*0.16)+Math.sin((x3*0.02)+(t*0.0015+i))*10}
+  obs.forEach(function(o){circle(o.x,o.y,o.r,'#2a4152');circle(o.x-o.r*0.3,o.y-o.r*0.3,o.r*0.4,'#334f63')});
+  coins.forEach(function(c){cx.save();cx.translate(c.x,c.y);for(var k=0;k<5;k++){cx.rotate(Math.PI*2/5);cx.beginPath();cx.ellipse(0,-6,4,6,0,0,7);cx.fillStyle='#fff6f0';cx.fill()}circle(0,0,3,'#ffd166');cx.restore()});
+  parts.forEach(function(p){cx.globalAlpha=Math.max(0,p.l);circle(p.x,p.y,2.4,p.c);cx.globalAlpha=1});
+  drawTurtle(90,y,Math.max(-0.5,Math.min(0.5,vy*0.06)));
+  cx.fillStyle='#eaf6ff';cx.font='800 26px system-ui';cx.textAlign='left';cx.fillText(Math.floor(score),22,46);
+  cx.font='600 12px system-ui';cx.fillStyle='#9fc0d4';cx.fillText('record '+Math.floor(best),22,66);
+  requestAnimationFrame(loop);
+}
+function end(){
+  state='over';dead=true;
+  var s=Math.floor(score);if(s>best){best=s;localStorage.setItem('fenua_best',s)}
+  var lien=location.origin+location.pathname+'#defi='+s;
+  ui.style.display='flex';
+  ui.innerHTML='<div class="card"><h1>'+s+' <span>tiare</span></h1><p>Record : '+best+'</p>'+
+  '<button class="main" onclick="start(false)">Rejouer</button>'+
+  '<button onclick="start(true)">Mode doux, sans game over</button>'+
+  '<button onclick="copier(\''+lien+'\')">Copier le defi pour un ami</button>'+
+  '<div class="hint" id="msg">Un seul doigt : touche l\'ecran pour monter, relache pour descendre.</div></div>';
+}
+function copier(u){var ta=document.createElement('textarea');ta.value=u;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);var m=document.getElementById('msg');if(m)m.textContent='Lien copie : envoie-le par message.'}
+function start(gentil){ui.style.display='none';reset(!!gentil)}
+window.start=start;window.copier=copier;
+ui.innerHTML='<div class="card"><h1>FENUA</h1><p>La tortue et le lagon.<br>Un seul doigt, aucune regle a lire.</p>'+
+'<button class="main" onclick="start(false)">Jouer</button>'+
+'<button onclick="start(true)">Mode doux, sans game over</button>'+
+'<div class="hint">Touche l\'ecran pour monter, relache pour descendre. Attrape les tiare, evite les recifs.</div></div>';
+requestAnimationFrame(loop);
+</script></body></html>
