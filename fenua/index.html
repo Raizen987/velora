@@ -11,14 +11,16 @@ var img={},keys=Object.keys(IMG);for(var i=0;i<keys.length;i++){(function(k){var
 var cv=document.getElementById('c'),cx=cv.getContext('2d'),ui=document.getElementById('ui');
 var W=420,H=680,DPR=Math.min(2,window.devicePixelRatio||1);
 cv.width=W*DPR;cv.height=H*DPR;cx.scale(DPR,DPR);cv.style.width='min(100vw,'+W+'px)';cv.style.height='auto';
-var ISL=["Tahiti","Moorea","Tetiaroa","Maiao","Meetia","Bora Bora","Huahine","Raiatea","Taha'a","Tupai","Maupiti","Mopelia","Scilly","Motu One","Rurutu","Tubuai","Raivavae","Rimatara","Rapa","Maria Est","Nuku Hiva","Hiva Oa","Tahuata","Fatu Hiva","Ua Pou","Ua Huka","Eiao","Hatutu","Fatu Huku","Motu One","Motu Nao","Rangiroa","Tikehau","Mataiva","Arutua","Apataki","Kaukura","Toau","Fakarava","Aratika","Tikei","Takapoto","Takaroa","Manihi","Ahe","Makatea","Tepoto Sud","Matureivavao","Tenararo","Tenarunga","Vahanga","Marokau","Ravahere","Napuka","Puka Puka","Tepoto Nord","Ahunui","Akiaki","Amanu","Anaa","Faaite","Fakahina","Fangatau","Fangataufa","Hao","Haraiki","Hikueru","Katiu","Kauehi","Makemo","Manuhangi","Maria","Marutea Nord","Marutea Sud","Morane","Moruroa","Motutunga","Nengo Nengo","Niau","Nihiru","Nukutavake","Paraoa","Pinaki","Pukarua","Raraka","Raroia","Rekareka","Reao","Reitoru","Taenga","Tahanea","Taiaro","Takume","Tatakoto","Tauere","Tekokota","Tematangi","Tureia","Vahitahi","Vairaatea","Vanavana","Anuanuraro","Anuanurunga","Nukutepipi","Hereheretue","Mangareva","Taravai","Akamaru","Aukena","Kouaku","Makaroa","Manui","Mekiro","Totegegie","Tekava","Tepapuri","Temoe"],ARCH=["Société · Vent","Société · Vent","Société · Vent","Société · Vent","Société · Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Australes","Australes","Australes","Australes","Australes","Australes","Marquises","Marquises","Marquises","Marquises","Marquises","Marquises","Marquises","Marquises","Marquises","Marquises","Marquises","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier"],NL=ISL.length;
+var ISL=["Tahiti","Moorea","Tetiaroa","Maiao","Meetia","Bora Bora","Huahine","Raiatea","Taha'a","Tupai","Maupiti","Mopelia","Scilly","Motu One","Rurutu","Tubuai","Raivavae","Rimatara","Rapa","Maria Est","Nuku Hiva","Hiva Oa","Tahuata","Fatu Hiva","Ua Pou","Ua Huka","Eiao","Hatutu","Fatu Huku","Motu One","Motu Nao","Rangiroa","Tikehau","Mataiva","Arutua","Apataki","Kaukura","Toau","Fakarava","Aratika","Tikei","Takapoto","Takaroa","Manihi","Ahe","Makatea","Tepoto Sud","Matureivavao","Tenararo","Tenarunga","Vahanga","Marokau","Ravahere","Napuka","Puka Puka","Tepoto Nord","Ahunui","Akiaki","Amanu","Anaa","Faaite","Fakahina","Fangatau","Fangataufa","Hao","Haraiki","Hikueru","Katiu","Kauehi","Makemo","Manuhangi","Maria","Marutea Nord","Marutea Sud","Morane","Moruroa","Motutunga","Nengo Nengo","Niau","Nihiru","Nukutavake","Paraoa","Pinaki","Pukarua","Raraka","Raroia","Rekareka","Reao","Reitoru","Taenga","Tahanea","Taiaro","Takume","Tatakoto","Tauere","Tekokota","Tematangi","Tureia","Vahitahi","Vairaatea","Vanavana","Anuanuraro","Anuanurunga","Nukutepipi","Hereheretue","Mangareva","Taravai","Akamaru","Aukena","Kouaku","Makaroa","Manui","Mekiro","Totegegie","Tekava","Tepapuri","Temoe","Hawaï","Aotearoa","Rapa Nui"],ARCH=["Société · Vent","Société · Vent","Société · Vent","Société · Vent","Société · Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Société · Sous-le-Vent","Australes","Australes","Australes","Australes","Australes","Australes","Marquises","Marquises","Marquises","Marquises","Marquises","Marquises","Marquises","Marquises","Marquises","Marquises","Marquises","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Tuamotu","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Gambier","Bonus · Pacifique Nord","Bonus · Aotearoa","Bonus · Rapa Nui"],NL=ISL.length,NB=3;
 var PR=JSON.parse(localStorage.getItem('fenua_tortue_v4')||'{"max":1,"st":{}}');if(!PR.st)PR.st={};
 var LV=1,lives=3,got=0,goal=8,invuln=0,state='menu',score=0,best=+(localStorage.getItem('fenua_best2')||0);
 var t=0,y=340,vy=0,rot=0,obs=[],flo=[],spk=[],fish=[],gentle=false,shake=0,pop=0,clouds=[];
 for(var i=0;i<46;i++)spk.push({x:Math.random()*W,y:H*0.35+Math.random()*H*0.6,r:0.8+Math.random()*1.6,ph:Math.random()*7,sp:0.6+Math.random()});
 for(var i=0;i<4;i++)fish.push({x:Math.random()*W,y:120+Math.random()*(H-300),s:13+Math.random()*11,v:10+Math.random()*12,ph:Math.random()*7});
 for(var i=0;i<3;i++)clouds.push({x:Math.random()*W,y:Math.random()*H*0.7,r:90+Math.random()*70,v:3+Math.random()*4});
-function bgKey(){var a=ARCH[LV-1];if(a.indexOf('Tuamotu')>=0||a.indexOf('Gambier')>=0)return 's1';if(a.indexOf('Marquises')>=0||a.indexOf('Australes')>=0)return 's2';return 's0'}
+var FILT=['none','none','none','hue-rotate(14deg) saturate(1.18) brightness(1.05)','hue-rotate(-16deg) saturate(1.06) brightness(1.03)','sepia(.16) hue-rotate(-28deg) saturate(1.12)'];
+function isBonus(){return LV>NL-NB}
+function bgKey(){if(isBonus()){var b=LV-(NL-NB);return b===2?'s2':'s0'}var a=ARCH[LV-1];if(a.indexOf('Tuamotu')>=0||a.indexOf('Gambier')>=0)return 's1';if(a.indexOf('Marquises')>=0||a.indexOf('Australes')>=0)return 's2';return 's0'}
 function savePR(){localStorage.setItem('fenua_tortue_v4',JSON.stringify(PR))}
 function goalFor(l){return Math.min(18,4+Math.round(l*0.55))}
 function reset(g,lv){gentle=!!g;LV=lv||LV;goal=goalFor(LV);lives=3;got=0;invuln=0;score=0;y=340;vy=0;rot=0;obs=[];flo=[];t=0;state='play';ui.style.display='none'}
@@ -31,7 +33,10 @@ function bg(){var k=bgKey(),im=img[k];
  if(!im||!im.width){cx.fillStyle='#0b6f86';cx.fillRect(0,0,W,H);return}
  var z=1.06+0.018*Math.sin(t*0.00028),dx=10*Math.sin(t*0.00022),dy=7*Math.sin(t*0.00018+1.1);
  var sc=Math.max(W/im.width,H/im.height)*z,w=im.width*sc,hh=im.height*sc;
- cx.drawImage(im,(W-w)/2+dx,(H-hh)/2+dy,w,hh)}
+ var f=FILT[isBonus()?(LV-(NL-NB))+2:0]||'none';
+ try{cx.filter=f}catch(e){}
+ cx.drawImage(im,(W-w)/2+dx,(H-hh)/2+dy,w,hh);
+ try{cx.filter='none'}catch(e){}}
 function veil(){var g=cx.createLinearGradient(0,H*0.15,0,H);
  g.addColorStop(0,'rgba(255,240,210,.10)');g.addColorStop(.45,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(2,40,55,.30)');
  cx.fillStyle=g;cx.fillRect(0,0,W,H)}
@@ -54,7 +59,7 @@ function hud(){cx.save();
  cx.fillStyle='rgba(4,22,32,.46)';cxp(14,14,W-28,72,22);cx.fill();
  cx.strokeStyle='rgba(255,255,255,.18)';cx.lineWidth=1;cxp(14,14,W-28,72,22);cx.stroke();
  cx.textAlign='left';cx.fillStyle='#bfe9f5';cx.font='700 10px system-ui';
- cx.fillText('ÉTAPE '+LV+' / '+NL+'   ·   '+ARCH[LV-1].toUpperCase(),30,36);
+ cx.fillText((isBonus()?'BONUS  ·  ':'ÉTAPE '+LV+' / '+NL+'   ·  ')+ARCH[LV-1].toUpperCase(),30,36);
  cx.fillStyle='#ffffff';cx.font='700 23px system-ui';cx.fillText(ISL[LV-1],30,63);
  cx.textAlign='right';
  cx.fillStyle='rgba(255,255,255,.20)';cxp(W-118,44,88,7,4);cx.fill();
@@ -123,7 +128,7 @@ function again(){reset(gentle,LV)}
 function soft(){reset(true,LV)}
 function menu(){state='menu';ui.style.display='flex';var s=0;for(var kk in PR.st)s+=PR.st[kk];
  ui.innerHTML='<div class="card"><h1>FENUA<span>la tortue et les îles</span></h1>'+
- '<p style="opacity:.85">Un doigt, aucune règle à lire.<br>'+NL+' étapes, une par île.</p>'+
+ '<p style="opacity:.85">Un doigt, aucune règle à lire.<br>'+(NL-NB)+' îles, puis 3 étapes bonus.</p>'+
  '<button class="main" onclick="cont()">'+(PR.max>1?'Continuer · '+ISL[PR.max-1]+' ('+PR.max+'/'+NL+')':'Jouer')+'</button>'+
  (PR.max>1?'<button onclick="start(false)">Reprendre depuis l\'étape 1</button>':'')+
  '<div class="hint">'+s+' étoile'+(s>1?'s':'')+' gagnée'+(s>1?'s':'')+' · Touche pour monter, relâche pour descendre.<br>Attrape les tiare, évite les patates de corail : trois cœurs par étape.</div></div>'}
