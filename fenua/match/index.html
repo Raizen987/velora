@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>FENUA Match</title><style>html,body{margin:0;background:#0b2233;color:#eaf6ff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-user-select:none;user-select:none;overflow-y:auto}#app{max-width:460px;margin:0 auto;padding:14px 14px 30px}header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}h1{font-size:19px;margin:0;letter-spacing:.5px}.sub{font-size:12px;color:#8fb8cf}.pill{background:#12374d;border:1px solid #1e5d7a;border-radius:12px;padding:6px 10px;font-size:13px;font-weight:700}#board{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;background:#08202e;border-radius:14px;padding:6px;touch-action:manipulation}.c{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:22px;background:#0e3446;border-radius:8px;transition:transform .12s,background .12s}.c.sel{background:#1d6f8f;transform:scale(.92)}.c.pop{background:#5BE0B3}#obj{display:flex;gap:8px;margin:10px 0;font-size:13px;flex-wrap:wrap}.tag{background:#12374d;border:1px solid #1e5d7a;border-radius:10px;padding:5px 9px}button{width:100%;margin-top:9px;padding:14px;border:0;border-radius:12px;font-size:15px;font-weight:700;background:#12374d;color:#eaf6ff;border:1px solid #1e5d7a}button.go{background:#5BE0B3;color:#04211a;border:0}#boost{display:flex;gap:8px;margin-top:10px}#boost button{margin:0;padding:12px;font-size:14px}.stars{font-size:26px;letter-spacing:4px;color:#ffd166}#over{position:fixed;inset:0;background:rgba(4,18,26,.94);display:none;align-items:center;justify-content:center;padding:22px}#over .box{width:100%;max-width:340px;text-align:center}h2{margin:6px 0 2px;font-size:22px}p{color:#a8c9dc;font-size:14px;line-height:1.5}.far{text-align:center;font-size:13px;color:#8fb8cf;margin-top:14px}</style></head><body><script>
 var SY=['🌺','🐢','🐠','🪸','🍍','🐚'];
 var N=8;
-var LV=[];for(var i=1;i<=15;i++){LV.push({target:520+i*260,moves:22-Math.min(6,Math.floor(i/3)),sym:SY[i%6],need:6+Math.min(14,i*2)})}
+var LV=[];for(var i=1;i<=118;i++){LV.push({target:520+i*130,moves:Math.max(16,24-Math.floor(i/12)),sym:SY[i%6],need:6+Math.min(20,Math.floor(i/5))})}
 var P=JSON.parse(localStorage.getItem('fenua_m3')||'{"level":1,"stars":{},"hammers":1}');
 var g=[],sel=-1,moves=0,score=0,collect=0,busy=false,hammerOn=false,lv=null;
 
@@ -274,4 +274,40 @@ setTimeout(function(){
   var b2=document.createElement('button');b2.textContent='🪸 Corail';b2.onclick=openCoral;b.appendChild(b2);
  }
 },120);
+</script><script>
+var ARCH=[["Société · Îles du Vent",["Tahiti","Moorea","Maiao","Tetiaroa","Mehetia"]],
+["Société · Sous-le-Vent",["Huahine","Raiatea","Taha'a","Bora Bora","Maupiti","Tupai","Manuae","Maupihaa","Motu One"]],
+["Australes",["Tubuai","Rurutu","Raivavae","Rimatara","Rapa","Îles Maria","Marotiri"]],
+["Marquises",["Nuku Hiva","Ua Pou","Ua Huka","Hiva Oa","Tahuata","Fatu Hiva","Eiao","Hatutu","Fatu Huku","Moho Tani","Motu One","Motu Nao"]],
+["Tuamotu",["Rangiroa","Tikehau","Mataiva","Arutua","Apataki","Kaukura","Toau","Fakarava","Aratika","Tikei","Takapoto","Takaroa","Manihi","Ahe","Makatea","Tepoto Sud","Matureivavao","Tenararo","Tenarunga","Vahanga","Marokau","Ravahere","Napuka","Puka Puka","Tepoto Nord","Ahunui","Akiaki","Amanu","Anaa","Faaite","Fakahina","Fangatau","Fangataufa","Hao","Haraiki","Hikueru","Katiu","Kauehi","Makemo","Manuhangi","Maria","Marutea Nord","Marutea Sud","Morane","Moruroa","Motutunga","Nengo Nengo","Niau","Nihiru","Nukutavake","Paraoa","Pinaki","Pukarua","Raraka","Raroia","Rekareka","Reao","Reitoru","Taenga","Tahanea","Taiaro","Takume","Tatakoto","Tauere","Tekokota","Tematangi","Tureia","Vahitahi","Vairaatea","Vanavana","Anuanuraro","Anuanurunga","Nukutepipi","Hereheretue"]],
+["Gambier",["Mangareva","Taravai","Akamaru","Aukena","Kouaku","Makaroa","Manui","Mekiro","Totegegie","Tekava","Tepapuri","Temoe"]]];
+var FACTS={"Tahiti":"La plus grande île du Pays, autour de Papeete et de sa rade.","Moorea":"Deux baies jumelles, Cook et Opunohu, creusées dans d'anciens volcans.","Raiatea":"Berceau de la navigation traditionnelle : le marae de Taputapuātea est au patrimoine mondial.","Bora Bora":"Son lagon et le mont Otemanu, visage du Pays dans le monde entier.","Maupiti":"Un lagon fermé par une seule passe.","Rangiroa":"Un anneau de corail immense dans les Tuamotu.","Fakarava":"Ses passes et ses requins, dans une réserve de biosphère reconnue par l'Unesco.","Nuku Hiva":"La plus grande des Marquises, vallées profondes et falaises noires.","Hiva Oa":"L'île où reposent Paul Gauguin et Jacques Brel.","Mangareva":"Aux Gambier, l'île des perles noires et de ses églises de pierre.","Tubuai":"Chef-lieu des Australes, au climat plus frais.","Rurutu":"Ses falaises calcaires et ses baleines en saison.","Raivavae":"Ses motu et son lagon, au sud."};
+var ISLES=[],SEG=[];
+ARCH.forEach(function(a,ai){a[1].forEach(function(n){ISLES.push([n,a[0],FACTS[n]||""]);SEG.push(ai)})});
+var N=NODESLEN=ISLES.length;
+var POS=[];
+(function(){var per=Math.ceil(N/5);for(var i=0;i<N;i++){var row=Math.floor(i/per),col=i%per;var x=26+col*(300/(per-1));if(row%2===1)x=326-x;POS.push([x,24+row*40])}})();
+function mapDraw(){
+  var lvl=(typeof P!=='undefined'?P.level:1);
+  var pos=Math.min(ISLES.length-1,Math.max(0,lvl-1));
+  var svg=document.getElementById('map');if(!svg)return;
+  var COL=['#5BE0B3','#7fd1ff','#ffd166','#ff9e7a','#b8f0a0'];
+  var s='<defs><linearGradient id="oc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d5c7d"/><stop offset="0.55" stop-color="#0a4a66"/><stop offset="1" stop-color="#073447"/></linearGradient></defs>';
+  s+='<rect width="340" height="210" fill="url(#oc)"/>';
+  for(var w=0;w<7;w++){s+='<path d="M0 '+(24+w*26)+' Q85 '+(16+w*26)+' 170 '+(24+w*26)+' T340 '+(24+w*26)+'" fill="none" stroke="#bfeaf7" stroke-opacity="0.05" stroke-width="2"/>'}
+  for(var i=1;i<N;i++){var a=POS[i-1],b=POS[i];var done=i<=pos;
+    s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+(done?COL[SEG[i]]:'#2b6a83')+'" stroke-opacity="'+(done?0.9:0.35)+'" stroke-width="'+(done?1.6:0.9)+'"/>'}
+  for(var k=0;k<N;k++){var p2=POS[k],vis=k<=pos,cur=k===pos;
+    s+='<circle cx="'+p2[0]+'" cy="'+p2[1]+'" r="'+(cur?6:(vis?3:2.4))+'" fill="'+(cur?'#ffffff':(vis?COL[SEG[k]]:'#2b6a83'))+'"'+(cur?' stroke="#ffd166" stroke-width="2"':'')+'/>'}
+  var pp=POS[pos];
+  s+='<text x="'+pp[0]+'" y="'+(pp[1]-10)+'" font-size="13" text-anchor="middle">🐢</text>';
+  s+='<text x="10" y="204" font-size="7.5" fill="#9fd8ec" opacity="0.75">'+ISLES[pos][0]+' — étape '+(pos+1)+' sur '+N+'</text>';
+  svg.innerHTML=s;
+  var st=document.getElementById('story');
+  if(st){var c=ISLES[pos];var stars=(P.stars&&P.stars[pos+1])||0;
+   st.innerHTML='<b style="color:#5BE0B3;font-size:14px">'+c[0]+'</b><span style="float:right;color:#9fd8ec;font-size:11px">'+(pos+1)+' / '+N+'</span><br><span style="font-size:11.5px;color:#9fd8ec">'+c[1]+'</span>'+(c[2]?'<br>'+c[2]:'')+(stars?'<div style="color:#ffd166;margin-top:3px">'+('★'.repeat(stars))+'</div>':'')}
+}
+var _s2=window.start;
+window.start=function(){_s2();mapDraw()};
+setTimeout(mapDraw,90);
 </script></body></html>
