@@ -1,7 +1,7 @@
-<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1,user-scalable=no'><title>FENUA — La tortue et le lagon</title><style>html,body{margin:0;height:100%;background:#03202e;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}#w{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}canvas{display:block;max-width:100%;max-height:100%;border-radius:0}#ui{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(2,16,24,.55);backdrop-filter:blur(6px)}.card{width:100%;max-width:380px;text-align:center;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}h1{font-size:34px;margin:0 0 4px;letter-spacing:1px;font-weight:800}h1 span{color:#5BE0B3}p{color:#dff2fb;font-size:15px;line-height:1.5;margin:8px 0 16px}button{width:100%;margin-top:9px;padding:16px;border:0;border-radius:16px;font-size:17px;font-weight:800;background:rgba(7,38,54,.85);color:#eaf6ff;border:1px solid rgba(91,224,179,.35)}button.main{background:#5BE0B3;color:#04211a;border:0;box-shadow:0 10px 30px rgba(91,224,179,.35)}.hint{font-size:12.5px;color:#bfe4f2;margin-top:14px;line-height:1.4}
-.card{background:rgba(6,26,36,.55);border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:26px 20px 20px;box-shadow:0 24px 60px rgba(0,0,0,.45);backdrop-filter:blur(14px)}
-h1{font-size:34px;letter-spacing:.5px;background:linear-gradient(180deg,#fff,#9fe6d8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-h1 span{-webkit-text-fill-color:#5BE0B3;font-size:18px;display:block;letter-spacing:2px;text-transform:uppercase}
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1,user-scalable=no'><title>FENUA — La tortue et le lagon</title><style>html,body{margin:0;height:100%;background:#03202e;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}#w{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}canvas{display:block;max-width:100%;max-height:100%;border-radius:0}#ui{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(180deg,rgba(3,18,26,.28),rgba(3,18,26,.44));backdrop-filter:blur(2px)}.card{width:100%;max-width:380px;text-align:center;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}h1{font-size:34px;margin:0 0 4px;letter-spacing:1px;font-weight:800}h1 span{color:#5BE0B3}p{color:#dff2fb;font-size:15px;line-height:1.5;margin:8px 0 16px}button{width:100%;margin-top:9px;padding:16px;border:0;border-radius:16px;font-size:17px;font-weight:800;background:rgba(7,38,54,.85);color:#eaf6ff;border:1px solid rgba(91,224,179,.35)}button.main{background:#5BE0B3;color:#04211a;border:0;box-shadow:0 10px 30px rgba(91,224,179,.35)}.hint{font-size:12.5px;color:#bfe4f2;margin-top:14px;line-height:1.4}
+ .card{background:linear-gradient(180deg,rgba(6,26,36,.80),rgba(4,20,30,.86));border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:26px 20px 20px;box-shadow:0 24px 60px rgba(0,0,0,.45);backdrop-filter:blur(14px)}
+h1{font-size:34px;letter-spacing:1px;color:#ffffff;text-shadow:0 2px 18px rgba(91,224,179,.45),0 1px 0 rgba(0,0,0,.5)}
+h1 span{color:#5BE0B3;-webkit-text-fill-color:#5BE0B3;font-size:15px;display:block;letter-spacing:3px;text-transform:uppercase;margin-top:2px}
 button{border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#eaf6ff;padding:13px;font-size:15px;font-weight:600}
 button.main{background:linear-gradient(180deg,#5BE0B3,#2fbf95);color:#04241b;border:none;box-shadow:0 10px 24px rgba(91,224,179,.28)}
 .hint{opacity:.65;font-size:12px;line-height:1.5;margin-top:10px}
@@ -139,10 +139,10 @@ function star5(x,yy,r){cx.beginPath();
   var px=x+Math.cos(a)*rr,py=yy+Math.sin(a)*rr;i?cx.lineTo(px,py):cx.moveTo(px,py)}
  cx.closePath()}
 function drawFlag(){
- var top=H*0.06,hgt=H*0.70,amp=7,spd=t*0.0011;
+ var top=H*0.02,hgt=H*0.80,amp=9,spd=t*0.0011;
  cx.save();
  for(var b=0;b<3;b++){
-  cx.globalAlpha=b===1?0.26:0.20;
+  cx.globalAlpha=b===1?0.40:0.30;
   cx.fillStyle=b===1?'#ffffff':'#d81e2b';
   var y0=top+hgt*b/3,y1=top+hgt*(b+1)/3;
   cx.beginPath();cx.moveTo(-12,y0);
@@ -150,7 +150,7 @@ function drawFlag(){
   for(var x2=W+12;x2>=-12;x2-=8)cx.lineTo(x2,y1+Math.sin(x2*0.011+spd+b*0.7)*amp);
   cx.closePath();cx.fill()}
  var ey=top+hgt/2,fl=Math.sin(spd*1.4);
- cx.globalAlpha=.55;
+ cx.globalAlpha=.75;
  cx.fillStyle='#d81e2b';cx.beginPath();
  cx.moveTo(W/2,ey-58);cx.lineTo(W/2+58,ey+10);cx.lineTo(W/2,ey+30);cx.closePath();cx.fill();
  cx.strokeStyle='#7a1220';cx.lineWidth=3;
@@ -427,7 +427,7 @@ function menu(){state='menu';ui.style.display='flex';var s=0;for(var kk in PR.st
  (PR.max>1?'<button onclick="start(false)">Reprendre depuis l\'étape 1</button>':'')+
  '<p style="opacity:.9">Score total : <b>'+total+'</b> · record : '+best+'</p>'+
  '<button onclick="defi()">Défier un ami</button>'+
- '<div class="hint">'+s+' étoile'+(s>1?'s':'')+' gagnée'+(s>1?'s':'')+' · Touche pour monter, relâche pour descendre.<br>Attrape les tiare, évite les patates de corail : trois cœurs par étape.</div></div>'}
+ '<div class="hint">'+s+' étoile'+(s>1?'s':'')+' gagnée'+(s>1?'s':'')+' · Touche pour monter, relâche pour descendre.<br>Attrape les tiare, évite bateaux, filets et hameçons : trois cœurs par étape.</div></div>'}
 function cont(){reset(false,PR.max)}
 function defi(){var u=location.origin+location.pathname+'#defi='+total;
  try{navigator.clipboard.writeText('Je suis à '+total+' points sur FENUA, la tortue et les îles : '+u)}catch(e){}
