@@ -187,4 +187,91 @@ setTimeout(function(){
   var b=document.getElementById('boost');
   if(b){var bt=document.createElement('button');bt.textContent='♻️ Tri';bt.onclick=openTri;b.appendChild(bt)}
 },80);
+</script><script>
+function overlay(inner){
+ var o=document.createElement('div');o.id='mini';o.style.cssText='position:fixed;inset:0;background:rgba(3,18,26,.97);display:flex;align-items:center;justify-content:center;padding:16px;z-index:99';
+ o.innerHTML='<div style="width:100%;max-width:400px;text-align:center;color:#eaf6ff">'+inner+'</div>';document.body.appendChild(o);return o;
+}
+function giveHammer(){P.hammers++;localStorage.setItem('fenua_m3',JSON.stringify(P));var hm=document.getElementById('hm');if(hm)hm.textContent=P.hammers}
+
+/* ---- 1. Nettoyage du lagon ---- */
+function openClean(){
+ overlay('<div style="font-size:12px;color:#9fd8ec;letter-spacing:1px">MINI-JEU · LAGON PROPRE</div><h2 style="margin:6px 0 4px;font-size:20px">Nettoyage du lagon</h2><p style="font-size:13px;color:#a8c9dc;margin:0 0 8px">Touche les dechets avant qu\'ils ne coulent.</p><canvas id="cc" width="360" height="440" style="width:100%;max-width:360px;border-radius:14px;background:#0a4a66;touch-action:manipulation"></canvas><div id="cs" style="font-size:15px;font-weight:700;margin-top:8px">0 / 12</div>');
+ var cv=document.getElementById('cc'),ct=cv.getContext('2d'),items=[],got=0,left=22,last=0,run=true;
+ var E=['🥤','🛍️','🥫','🍾','🚬','🛢️'];
+ function add(){items.push({x:30+Math.random()*300,y:-20,v:30+Math.random()*40,e:E[Math.floor(Math.random()*E.length)],r:18})}
+ for(var i=0;i<6;i++){setTimeout(add,i*260)}
+ cv.addEventListener('pointerdown',function(ev){
+  var r=cv.getBoundingClientRect();var x=(ev.clientX-r.left)*(360/r.width),y=(ev.clientY-r.top)*(440/r.height);
+  for(var k=items.length-1;k>=0;k--){if(Math.hypot(items[k].x-x,items[k].y-y)<34){items.splice(k,1);got++;add();break}}
+  document.getElementById('cs').textContent=got+' / 12';
+ });
+ function loop(ts){
+  if(!run)return;var dt=Math.min(40,ts-(last||ts));last=ts;left-=dt/1000;
+  ct.clearRect(0,0,360,440);
+  var g=ct.createLinearGradient(0,0,0,440);g.addColorStop(0,'#0d6a8c');g.addColorStop(1,'#062b3d');ct.fillStyle=g;ct.fillRect(0,0,360,440);
+  ct.font='32px system-ui';ct.textAlign='center';
+  items.forEach(function(o){o.y+=o.v*dt/1000;ct.fillText(o.e,o.x,o.y)});
+  items=items.filter(function(o){if(o.y>470){add();return false}return true});
+  ct.fillStyle='#eaf6ff';ct.textAlign='left';ct.font='700 16px system-ui';ct.fillText(Math.ceil(left)+' s',14,28);
+  if(got>=12||left<=0){
+   run=false;
+   var win=got>=12;
+   if(win)giveHammer();
+   var b=document.createElement('button');
+   b.textContent=win?'Lagon propre : un marteau gagne':'Fermer';
+   b.style.cssText='width:100%;margin-top:10px;padding:14px;border:0;border-radius:12px;background:#5BE0B3;color:#04211a;font-weight:800;font-size:15px';
+   b.onclick=function(){document.getElementById('mini').remove()};
+   document.getElementById('cs').textContent=(win?'12 / 12 · bravo':'')||got+' / 12';
+   document.getElementById('cs').appendChild(document.createElement('br'));document.getElementById('cs').appendChild(b);
+   return;
+  }
+  requestAnimationFrame(loop);
+ }
+ requestAnimationFrame(loop);
+}
+
+/* ---- 2. Plantation de corail ---- */
+function openCoral(){
+ var cells=[],i;
+ for(i=0;i<8;i++)cells.push('vide');
+ for(i=0;i<6;i++)cells.push('coral');
+ for(i=0;i<6;i++)cells.push('poisson');
+ cells=cells.sort(function(){return Math.random()-0.5});
+ var planted=0,target=8,mistakes=0;
+ function draw(){
+  var html='<div style="font-size:12px;color:#9fd8ec;letter-spacing:1px">MINI-JEU · RECIF VIVANT</div><h2 style="margin:6px 0 4px;font-size:20px">Planter le corail</h2><p style="font-size:13px;color:#a8c9dc;margin:0 0 10px">Touche les cases vides pour y planter un corail. Evite les poissons.</p><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">';
+  cells.forEach(function(c,idx){
+   var look=c==='planté'?'🪸':c==='coral'?'🪸':c==='poisson'?'🐠':'🟦';
+   var bg=c==='planté'?'#1f7a5c':c==='coral'?'#134b3a':c==='poisson'?'#0e3346':'#0b2c3d';
+   html+='<div onclick="coralTap('+idx+')" style="aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:24px;background:'+bg+';border-radius:10px;border:1px solid #1e5d7a">'+look+'</div>';
+  });
+  html+='</div><div id="cst" style="font-size:15px;font-weight:700;margin-top:10px">'+planted+' / '+target+' coraux plantes</div>';
+  var o=document.getElementById('mini');
+  if(o)o.innerHTML='<div style="width:100%;max-width:400px;text-align:center;color:#eaf6ff">'+html+'</div>';
+  else overlay(html);
+ }
+ window.coralTap=function(idx){
+  var c=cells[idx];
+  if(c==='vide'){cells[idx]='planté';planted++}
+  else if(c==='poisson'){mistakes++}
+  draw();
+  if(planted>=target){
+   giveHammer();
+   setTimeout(function(){
+    var st=document.getElementById('cst');
+    if(st){st.innerHTML='Recif replante : un marteau gagne.'+(mistakes?' Tu as derange '+mistakes+' poisson(s).':' Aucun poisson derange.')+'<br><button id="cclose" style="width:100%;margin-top:10px;padding:14px;border:0;border-radius:12px;background:#5BE0B3;color:#04211a;font-weight:800;font-size:15px">Fermer</button>';
+    document.getElementById('cclose').onclick=function(){document.getElementById('mini').remove()}}
+   },120);
+  }
+ };
+ openCoral();
+}
+setTimeout(function(){
+ var b=document.getElementById('boost');
+ if(b){
+  var b1=document.createElement('button');b1.textContent='🌊 Lagon';b1.onclick=openClean;b.appendChild(b1);
+  var b2=document.createElement('button');b2.textContent='🪸 Corail';b2.onclick=openCoral;b.appendChild(b2);
+ }
+},120);
 </script></body></html>
