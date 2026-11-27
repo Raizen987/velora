@@ -14,11 +14,8 @@ button.main{background:linear-gradient(180deg,#5BE0B3,#2fbf95);color:#04241b;bor
 #ui.home button.main{background:linear-gradient(180deg,#ff9b73,#ef5b3f);border:none;color:#fff;box-shadow:0 12px 26px rgba(239,91,63,.35)}
 #ui.home .hint{color:#41676f;opacity:.95}
 #ui.home{background:linear-gradient(180deg,rgba(255,226,190,.42),rgba(255,170,130,.22) 38%,rgba(0,80,100,.38))}
-#ui.home .flag{width:100%;max-width:212px;height:72px;margin:2px auto 12px;border-radius:9px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 22px rgba(11,74,88,.28);border:2px solid #fff}
-#ui.home .flag .band{flex:1}
-#ui.home .flag .red{background:#d81f2a}
-#ui.home .flag .wit{background:#ffffff;display:flex;align-items:center;justify-content:center;gap:10px}
-#ui.home .flag .wit span{color:#d81f2a;font-size:12px;line-height:1;animation:pulse 2.6s ease-in-out infinite}
+#ui.home #flagc{display:block;width:100%;max-width:216px;height:auto;margin:2px auto 12px;border-radius:9px;
+box-shadow:0 10px 22px rgba(11,74,88,.28);border:2px solid #fff;animation:pulse 5s ease-in-out infinite}
 #ui.home .kick{font-size:11px;letter-spacing:3px;color:#0f8f7a;font-weight:800;margin:0 0 6px}
 #ui.home .lead{font-size:14.5px;line-height:1.5;color:#0d4a55}
 #ui.home .chips{display:flex;gap:8px;justify-content:center;margin:12px 0 6px;flex-wrap:wrap}
@@ -480,9 +477,22 @@ function mapFrame(dt){MAP.t+=dt;var p=Math.min(1,MAP.t/MAP.dur),e=ease(p);
 function next(){showMap(Math.min(NL,LV+1))}
 function again(){reset(gentle,LV)}
 function soft(){reset(true,LV)}
+function drawFlagPF(){var c=document.getElementById('flagc');if(!c||!c.getContext)return;var g=c.getContext('2d'),w=c.width,ht=c.height;
+g.clearRect(0,0,w,ht);var b=ht/3,L=w/2;
+g.fillStyle='#cf1b2b';g.fillRect(0,0,w,b);g.fillRect(0,ht-b,w,b);
+g.fillStyle='#ffffff';g.fillRect(0,b,w,b);
+var st=44,sb=92,hf=36;
+g.fillStyle='#cf1b2b';g.beginPath();g.moveTo(L,st);g.lineTo(L-hf,sb);g.lineTo(L+hf,sb);g.closePath();g.fill();
+var stf=function(x,y,r){g.beginPath();for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rr=(i%2)?r*0.46:r,px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr;if(i)g.lineTo(px,py);else g.moveTo(px,py)}g.closePath();g.fill()};
+g.fillStyle='#ffffff';
+stf(L,st+11,7.2);stf(L-15,st+28,6.6);stf(L+15,st+28,6.6);stf(L-8,st+43,6.0);stf(L+8,st+43,6.0);
+g.strokeStyle='#1a1a1a';g.lineWidth=3.6;g.lineCap='round';
+g.beginPath();g.moveTo(L-60,95);g.quadraticCurveTo(L,85,L+60,95);g.stroke();
+g.strokeStyle='#2b6cb0';g.lineWidth=1.9;
+for(var k=0;k<2;k++){g.beginPath();for(var x=146;x<=294;x+=4){var y=(k?97.5:93.5)+Math.sin((x-146)/18+k*1.7)*1.8;if(x===146)g.moveTo(x,y);else g.lineTo(x,y)}g.stroke()}}
 function menu(){state='menu';ui.style.display='flex';ui.className='home';var s=0;for(var kk in PR.st)s+=PR.st[kk];
  ui.innerHTML='<div class="card">'+
-'<div class="flag"><div class="band red"></div><div class="band wit"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><div class="band red"></div></div>'+
+'<canvas id="flagc" width="440" height="150"></canvas>'+
 '<div class="kick">POLYNÉSIE FRANÇAISE</div>'+
 '<h1>FENUA<span>la tortue et les îles</span></h1>'+
 '<p class="lead">Un doigt, aucune règle à lire.<br>'+(NL-NB)+' îles, puis 3 étapes bonus.</p>'+
@@ -490,7 +500,8 @@ function menu(){state='menu';ui.style.display='flex';ui.className='home';var s=0
 (PR.max>1?'<button onclick="start(false)">Reprendre depuis l\'étape 1</button>':'')+
 '<div class="chips"><span class="chip">Score <b>'+total+'</b></span><span class="chip">Record <b>'+best+'</b></span><span class="chip">★ <b>'+s+'</b></span></div>'+
 '<button onclick="defi()">Défier un ami</button>'+
-'<div class="hint">Touche pour monter, relâche pour descendre.<br>Attrape les tiare, évite bateaux, filets et hameçons : trois cœurs par étape.</div></div>'}
+'<div class="hint">Touche pour monter, relâche pour descendre.<br>Attrape les tiare, évite bateaux, filets et hameçons : trois cœurs par étape.</div></div>';
+ drawFlagPF()}
 function cont(){reset(false,PR.max)}
 function defi(){var u=location.origin+location.pathname+'#defi='+total;
  try{navigator.clipboard.writeText('Je suis à '+total+' points sur FENUA, la tortue et les îles : '+u)}catch(e){}
