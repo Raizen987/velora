@@ -39,6 +39,7 @@ function tap(){if(state!=='play')return;lift=true;setTimeout(function(){lift=fal
 window.addEventListener('keydown',function(e){if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();lift=true}});
 window.addEventListener('keyup',function(e){if(e.code==='Space'||e.code==='ArrowUp')lift=false});
 cv.addEventListener('pointerdown',function(e){e.preventDefault();
+ if(state==='map'){if(MAP.t>500&&MAP.dur<99999){MAP.dur=999999;reset(gentle,MAP.to)}return}
  var r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*W/r.width,my=(e.clientY-r.top)*H/r.height;
  if(state==='mini'){miniTap(mx,my);return}
  lift=true},{passive:false});
@@ -345,35 +346,61 @@ function showMap(to){state='map';MAP.to=to;MAP.t=0;MAP.list=[];
  for(var i=to-2;i<=to+3;i++){if(i>=1&&i<=NL)MAP.list.push(i)}
  ui.style.display='none'}
 function ease(x){return x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
-function mapFrame(dt){MAP.t+=dt;bg();veil();
- var p=Math.min(1,MAP.t/MAP.dur);
+
+function decoFor(lv){var a=ARCH[lv-1];
+ if(a.indexOf('Bonus')>=0){var b=lv-(NL-NB);return b===2?'s2':'s0'}
+ if(a.indexOf('Tuamotu')>=0||a.indexOf('Gambier')>=0)return 's1';
+ if(a.indexOf('Marquises')>=0||a.indexOf('Australes')>=0)return 's2';
+ return 's0'}
+function mapFrame(dt){MAP.t+=dt;var p=Math.min(1,MAP.t/MAP.dur),e=ease(p);
+ bg();veil();
  cx.save();
- cx.fillStyle='rgba(3,20,30,.72)';cxp(16,16,W-32,H-32,24);cx.fill();
- cx.strokeStyle='rgba(255,255,255,.16)';cx.lineWidth=1;cxp(16,16,W-32,H-32,24);cx.stroke();
- cx.textAlign='center';cx.fillStyle='#9fd8ec';cx.font='700 11px system-ui';
- cx.fillText('VOYAGE ENTRE LES ÎLES',W/2,58);
- cx.fillStyle='#ffffff';cx.font='800 26px system-ui';cx.fillText('Cap sur '+ISL[MAP.to-1],W/2,94);
- cx.fillStyle='#ffd166';cx.font='600 12px system-ui';cx.fillText(ARCH[MAP.to-1],W/2,118);
- var n=MAP.list.length,pad=44,step=(W-pad*2)/Math.max(1,n-1),y0=H*0.46;
- cx.strokeStyle='rgba(255,255,255,.25)';cx.lineWidth=2;cx.setLineDash([5,7]);
+ cx.fillStyle='rgba(3,18,28,.80)';cxp(14,14,W-28,H-28,26);cx.fill();
+ cx.strokeStyle='rgba(255,255,255,.18)';cx.lineWidth=1.2;cxp(14,14,W-28,H-28,26);cx.stroke();
+ cx.textAlign='center';cx.fillStyle='#9fd8ec';cx.font='700 10px system-ui';
+ cx.fillText('VOYAGE ENTRE LES ÎLES · '+LV+' / '+NL,W/2,52);
+ cx.fillStyle='#ffffff';cx.font='800 25px system-ui';
+ cx.fillText(ISL[MAP.to-1],W/2,88);
+ cx.fillStyle=archCol(ARCH[MAP.to-1]);cx.font='700 11px system-ui';
+ cx.fillText(ARCH[MAP.to-1].toUpperCase(),W/2,110);
+ var px=34,py=126,pw=W-68,ph=H*0.40;
+ cx.save();cxp(px,py,pw,ph,20);cx.clip();
+ var im=img[decoFor(MAP.to)];
+ if(im&&im.width){var z=1.05+0.07*p,sc=Math.max(pw/im.width,ph/im.height)*z,w=im.width*sc,hh=im.height*sc;
+  cx.globalAlpha=Math.min(1,p*2.2);
+  cx.drawImage(im,px+(pw-w)/2,py+(ph-hh)/2,w,hh);cx.globalAlpha=1}
+ else{cx.fillStyle='#0b6f86';cx.fillRect(px,py,pw,ph)}
+ var gr=cx.createLinearGradient(0,py+ph*0.45,0,py+ph);
+ gr.addColorStop(0,'rgba(3,20,30,0)');gr.addColorStop(1,'rgba(3,20,30,.85)');
+ cx.fillStyle=gr;cx.fillRect(px,py+ph*0.45,pw,ph*0.55);
+ cx.textAlign='left';cx.fillStyle='#ffffff';cx.font='800 22px system-ui';
+ cx.fillText(ISL[MAP.to-1],px+16,py+ph-34);
+ cx.fillStyle='rgba(255,255,255,.75)';cx.font='600 11px system-ui';
+ cx.fillText('Objectif : '+goalFor(MAP.to)+' tiare · 3 étoiles si 3 cœurs',px+16,py+ph-14);
+ cx.restore();
+ cx.strokeStyle='rgba(255,255,255,.5)';cx.lineWidth=1.4;cxp(px,py,pw,ph,20);cx.stroke();
+ var n=MAP.list.length,pad=40,step=(W-pad*2)/Math.max(1,n-1),y0=H*0.75;
+ cx.strokeStyle='rgba(255,255,255,.22)';cx.lineWidth=2;cx.setLineDash([4,7]);
  cx.beginPath();cx.moveTo(pad,y0);cx.lineTo(W-pad,y0);cx.stroke();cx.setLineDash([]);
  var fromX=null,toX=null;
- MAP.list.forEach(function(lv,idx){var xx=pad+idx*step,col=archCol(ARCH[lv-1]);
-  var done=lv<MAP.to;cx.beginPath();cx.arc(xx,y0,done?7:5,0,7);
-  cx.fillStyle=done?col:'rgba(255,255,255,.25)';cx.fill();
-  if(lv===MAP.to){cx.globalAlpha=0.35+0.35*Math.sin(t*0.006);cx.beginPath();cx.arc(xx,y0,17,0,7);cx.fillStyle=col;cx.fill();cx.globalAlpha=1}
-  if(lv===MAP.from)fromX=xx;if(lv===MAP.to)toX=xx;
-  cx.fillStyle=lv===MAP.to?'#fff':'rgba(255,255,255,.55)';cx.font=(lv===MAP.to?'700 11px':'600 10px')+' system-ui';
+ MAP.list.forEach(function(lv,idx){var xx=pad+idx*step,col=archCol(ARCH[lv-1]),isTo=lv===MAP.to,done=lv<MAP.to;
+  cx.beginPath();cx.arc(xx,y0,isTo?9:6,0,7);
+  cx.fillStyle=isTo?col:(done?col:'rgba(255,255,255,.22)');cx.fill();
+  if(isTo){cx.globalAlpha=.25+.3*Math.sin(t*0.006);cx.beginPath();cx.arc(xx,y0,20,0,7);cx.fillStyle=col;cx.fill();cx.globalAlpha=1}
+  if(lv===MAP.from)fromX=xx;if(isTo)toX=xx;
+  cx.textAlign='center';cx.fillStyle=isTo?'#fff':'rgba(255,255,255,.5)';cx.font=(isTo?'700 10px':'600 9px')+' system-ui';
   var lab=ISL[lv-1];if(lab.length>9)lab=lab.slice(0,8)+'.';
-  cx.fillText(lab,xx,y0+34);
-  cx.fillStyle='rgba(255,255,255,.35)';cx.font='600 9px system-ui';cx.fillText(lv,xx,y0-16)});
- if(fromX===null)fromX=toX;
- var tx=fromX+(toX-fromX)*ease(p);
- var hop=Math.sin(p*Math.PI)*26;
- cx.globalAlpha=.85;spr('tortue',tx,y0-26-hop,54,0.95,Math.sin(p*Math.PI*2)*0.12);cx.globalAlpha=1;
- cx.fillStyle='rgba(255,255,255,.65)';cx.font='600 12px system-ui';cx.fillText('Étape '+(MAP.from)+' → '+MAP.to,W/2,H-72);
+  cx.fillText(lab,xx,y0+28)});
+ if(fromX===null)fromX=toX;if(toX===null)toX=fromX;
+ var tx=fromX+(toX-fromX)*e,hop=Math.sin(e*Math.PI)*30;
+ cx.save();cx.globalAlpha=Math.min(1,p*3);spr('tortue',tx,y0-28-hop,56,1,Math.sin(t*0.004)*0.1);cx.restore();
+ for(var i=0;i<spk.length;i+=3){var s=spk[i],a=0.1+0.15*Math.sin(t*0.003+s.ph);
+  cx.globalAlpha=Math.max(0,a);cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x,s.y*0.9,s.r,0,7);cx.fill()}
+ cx.globalAlpha=1;
+ cx.textAlign='center';cx.fillStyle='rgba(255,255,255,.6)';cx.font='600 11px system-ui';
+ cx.fillText('Étape '+MAP.from+' → '+MAP.to+' · appuie pour passer',W/2,H-52);
  cx.restore();
- if(p>=1&&MAP.dur>0){MAP.dur=0;setTimeout(function(){reset(gentle,MAP.to)},120)}}
+ if(MAP.t>MAP.dur+2200){MAP.dur=999999;reset(gentle,MAP.to)}}
 function next(){showMap(Math.min(NL,LV+1))}
 function again(){reset(gentle,LV)}
 function soft(){reset(true,LV)}
