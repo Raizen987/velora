@@ -87,32 +87,55 @@ window.start=start;window.hammer=hammer;window.shuffle=shuffle;
 document.body.innerHTML='<div id="app"><header><div><h1>FENUA <span style="color:#5BE0B3">Match</span></h1><div class="sub">Niveau <b id="lv">1</b> · trois etoiles pour avancer plus vite</div></div>'+
 '<div style="text-align:right"><div class="pill">Coups <span id="mv">0</span></div><div class="sub" style="margin-top:4px">Score <span id="sc">0</span></div></div></header>'+
 '<div id="obj" class="tag" style="display:inline-block">Objectif</div>'+
-'<div id="mapwrap" style="margin:12px 0 10px"><div id="story" style="font-size:13px;color:#a8c9dc;line-height:1.5;background:#0e2f42;border:1px solid #1c5673;border-radius:12px;padding:10px 12px;margin-bottom:8px"></div><svg id="map" viewBox="0 0 340 160" width="100%" style="display:block;background:#071c29;border-radius:12px;border:1px solid #14425a"></svg></div><div id="board"></div>'+
+'<div id="mapwrap" style="margin:12px 0 10px"><div id="story" style="font-size:13px;color:#cfe6f2;line-height:1.5;background:linear-gradient(180deg,#10394f,#0b2a3b);border:1px solid #1f6584;border-radius:14px;padding:11px 13px;margin-bottom:9px"></div><svg id="map" viewBox="0 0 340 210" width="100%" style="display:block;border-radius:14px;border:1px solid #1f6584;overflow:hidden"></svg></div><div id="board"></div>'+
 '<div id="boost"><button onclick="hammer()">🔨 <span id="hm">'+P.hammers+'</span></button><button onclick="shuffle()">🔀 Melanger</button></div>'+
 '<div class="far">Echange deux pieces voisines pour aligner trois symboles.<br>Chaque niveau reussi rapporte des etoiles, trois etoiles donnent un marteau.</div></div>'+
 '<div id="over"></div>';
 start();
 </script><script>
 var ISLES=[["Tahiti","La plus grande île du Pays, autour de Papeete et de sa rade. C'est de là que partent les pirogues."],["Moorea","Juste en face de Tahiti, deux baies jumelles, Cook et Opunohu, creusées dans d'anciens volcans."],["Huahine","L'île verdoyante, connue pour ses sites archéologiques de Maeva et ses lacs d'eau douce."],["Raiatea","Le berceau de la navigation traditionnelle : le marae de Taputapuātea est inscrit au patrimoine mondial."],["Taha'a","L'île de la vanille, posée dans le même lagon que Raiatea."],["Bora Bora","Son lagon et le mont Otemanu, devenus le visage du Pays dans le monde entier."],["Maupiti","La plus discrète des Îles Sous-le-Vent, un lagon fermé par une seule passe."],["Rangiroa","Un anneau de corail immense dans les Tuamotu, où le lagon ressemble à une mer intérieure."],["Fakarava","Ses passes et ses requins, dans une réserve de biosphère reconnue par l'Unesco."],["Nuku Hiva","La plus grande des Marquises, vallées profondes et falaises noires."],["Hiva Oa","L'île où reposent le peintre Paul Gauguin et le chanteur Jacques Brel."],["Mangareva","Aux Gambier, l'île des perles noires et de ses églises de pierre."]];
-var NODES=[[250,105],[232,92],[200,80],[185,70],[176,64],[160,56],[146,50],[150,22],[185,18],[95,40],[70,70],[40,140]];
+var NODES=[[248,150],[226,138],[196,126],[180,116],[171,110],[154,101],[140,94],[196,52],[228,40],[86,66],[62,96],[36,182]];
+var NAMES=["Tahiti","Moorea","Huahine","Raiatea","Taha'a","Bora Bora","Maupiti","Rangiroa","Fakarava","Nuku Hiva","Hiva Oa","Mangareva"];
 function mapDraw(){
   var lvl=(typeof P!=='undefined'?P.level:1);
   var pos=Math.min(ISLES.length-1,Math.max(0,lvl-1));
   var svg=document.getElementById('map');if(!svg)return;
   var s='';
-  s+='<rect width="340" height="160" fill="#071c29"/>';
+  s+='<defs>'+
+   '<linearGradient id="oc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d5c7d"/><stop offset="0.55" stop-color="#0a4a66"/><stop offset="1" stop-color="#073447"/></linearGradient>'+
+   '<linearGradient id="il" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fae83"/><stop offset="1" stop-color="#1f7a5c"/></linearGradient>'+
+   '<radialGradient id="lag" cx="0.5" cy="0.5" r="0.5"><stop offset="0.55" stop-color="#5BE0B3" stop-opacity="0.95"/><stop offset="1" stop-color="#5BE0B3" stop-opacity="0.25"/></radialGradient>'+
+   '</defs>';
+  s+='<rect width="340" height="210" fill="url(#oc)"/>';
+  for(var w=0;w<7;w++){s+='<path d="M0 '+(24+w*26)+' Q85 '+(16+w*26)+' 170 '+(24+w*26)+' T340 '+(24+w*26)+'" fill="none" stroke="#bfeaf7" stroke-opacity="0.06" stroke-width="2"/>'}
+  s+='<text x="12" y="20" font-size="9" fill="#bfeaf7" opacity="0.55" letter-spacing="2">POLYNESIE FRANCAISE</text>';
+  s+='<text x="150" y="30" font-size="7" fill="#bfeaf7" opacity="0.4">ILES MARQUISES</text>';
+  s+='<text x="196" y="26" font-size="7" fill="#bfeaf7" opacity="0.4">TUAMOTU</text>';
+  s+='<text x="38" y="140" font-size="7" fill="#bfeaf7" opacity="0.4">ILES DE LA SOCIETE</text>';
+  s+='';
+  // liens
   for(var i=0;i<NODES.length-1;i++){var a=NODES[i],b=NODES[i+1];var done=i<pos;
-    s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+(done?'#5BE0B3':'#1d4d63')+'" stroke-width="'+(done?2.4:1.6)+'" stroke-dasharray="'+(done?'0':'4 5')+'"/>'}
-  for(var k=0;k<NODES.length;k++){var n=NODES[k],on=k<=pos;
-    s+='<circle cx="'+n[0]+'" cy="'+n[1]+'" r="'+(k===pos?7:4.5)+'" fill="'+(on?'#5BE0B3':'#26596f')+'" stroke="#04211a" stroke-width="1"/>'}
+    s+='<path d="M'+a[0]+' '+a[1]+' Q'+(((a[0]+b[0])/2)+8)+' '+(((a[1]+b[1])/2)-8)+' '+b[0]+' '+b[1]+'" fill="none" stroke="'+(done?'#5BE0B3':'#9fd8ec')+'" stroke-opacity="'+(done?'0.85':'0.18')+'" stroke-width="'+(done?2.2:1.3)+'" stroke-dasharray="'+(done?'0':'3 4')+'"/>'}
+  // iles
+  for(var k=0;k<NODES.length;k++){
+    var n=NODES[k],on=k<=pos,cur=k===pos;
+    var r=cur?9:7;
+    s+='<ellipse cx="'+n[0]+'" cy="'+n[1]+'" rx="'+(r+7)+'" ry="'+(r+4)+'" fill="url(#lag)" opacity="'+(on?0.95:0.45)+'"/>';
+    s+='<ellipse cx="'+n[0]+'" cy="'+n[1]+'" rx="'+r+'" ry="'+(r-2)+'" fill="url(#il)" opacity="'+(on?1:0.55)+'"/>';
+    s+='<ellipse cx="'+n[0]-2+'" cy="'+n[1]-2+'" rx="'+(r*0.45)+'" ry="'+(r*0.3)+'" fill="#8ff0c8" opacity="'+(on?0.6:0.2)+'"/>';
+    if(cur){s+='<circle cx="'+n[0]+'" cy="'+n[1]+'" r="'+(r+11)+'" fill="none" stroke="#ffd166" stroke-width="1.4" opacity="0.9"/>'}
+    s+='<text x="'+n[0]+'" y="'+(n[1]-r-8)+'" font-size="7.5" text-anchor="middle" fill="'+(cur?'#ffd166':'#dff2fb')+'" opacity="'+(on?0.95:0.45)+'" font-family="system-ui">'+NAMES[k]+'</text>';
+  }
   var p=NODES[pos];
-  s+='<text x="'+p[0]+'" y="'+(p[1]-13)+'" font-size="16" text-anchor="middle">🐢</text>';
-  s+='<text x="6" y="154" font-size="8" fill="#4f7f96">Carte stylisee du voyage, non a l echelle</text>';
+  s+='<text x="'+p[0]+'" y="'+(p[1]+6)+'" font-size="13" text-anchor="middle">🐢</text>';
+  s+='<g opacity="0.9"><rect x="8" y="186" width="96" height="18" rx="9" fill="#03151f" opacity="0.55"/>'+
+     '<text x="16" y="199" font-size="8" fill="#9fd8ec">Etape '+(pos+1)+' / '+ISLES.length+'</text></g>';
   svg.innerHTML=s;
   var st=document.getElementById('story');
-  if(st){var cur=ISLES[pos];var stars=(P.stars&&P.stars[pos+1])||0;
-   st.innerHTML='<b style="color:#5BE0B3;font-size:14px">Etape '+(pos+1)+' — '+cur[0]+'</b><br>'+cur[1]+
-   (stars?'<br><span style="color:#ffd166">'+('★'.repeat(stars))+'</span>':'')}
+  if(st){var cur2=ISLES[pos];var stars=(P.stars&&P.stars[pos+1])||0;
+   st.innerHTML='<b style="color:#5BE0B3;font-size:14px">'+cur2[0]+'</b>'+
+   '<span style="float:right;color:#9fd8ec;font-size:11px">étape '+(pos+1)+'</span><br>'+cur2[1]+
+   (stars?'<div style="color:#ffd166;margin-top:4px">'+('★'.repeat(stars))+'</div>':'')}
 }
 var _oldStart=window.start;
 window.start=function(){_oldStart();mapDraw()};
