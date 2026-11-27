@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>FENUA Match</title><style>html,body{margin:0;background:#0b2233;color:#eaf6ff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-user-select:none;user-select:none;overflow-y:auto}#app{max-width:460px;margin:0 auto;padding:14px 14px 30px}header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}h1{font-size:19px;margin:0;letter-spacing:.5px}.sub{font-size:12px;color:#8fb8cf}.pill{background:#12374d;border:1px solid #1e5d7a;border-radius:12px;padding:6px 10px;font-size:13px;font-weight:700}#board{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;background:#08202e;border-radius:14px;padding:6px;touch-action:manipulation}.c{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:22px;background:#0e3446;border-radius:8px;transition:transform .12s,background .12s}.c.sel{background:#1d6f8f;transform:scale(.92)}.c.pop{background:#5BE0B3}#obj{display:flex;gap:8px;margin:10px 0;font-size:13px;flex-wrap:wrap}.tag{background:#12374d;border:1px solid #1e5d7a;border-radius:10px;padding:5px 9px}button{width:100%;margin-top:9px;padding:14px;border:0;border-radius:12px;font-size:15px;font-weight:700;background:#12374d;color:#eaf6ff;border:1px solid #1e5d7a}button.go{background:#5BE0B3;color:#04211a;border:0}#boost{display:flex;gap:8px;margin-top:10px}#boost button{margin:0;padding:12px;font-size:14px}.stars{font-size:26px;letter-spacing:4px;color:#ffd166}#over{position:fixed;inset:0;background:rgba(4,18,26,.94);display:none;align-items:center;justify-content:center;padding:22px}#over .box{width:100%;max-width:340px;text-align:center}h2{margin:6px 0 2px;font-size:22px}p{color:#a8c9dc;font-size:14px;line-height:1.5}.far{text-align:center;font-size:13px;color:#8fb8cf;margin-top:14px}</style></head><body><script>
+var SY=['🌺','🐢','🐠','🪸','🍍','🐚'];
+var N=8;
+var LV=[];for(var i=1;i<=15;i++){LV.push({target:520+i*260,moves:22-Math.min(6,Math.floor(i/3)),sym:SY[i%6],need:6+Math.min(14,i*2)})}
+var P=JSON.parse(localStorage.getItem('fenua_m3')||'{"level":1,"stars":{},"hammers":1}');
+var g=[],sel=-1,moves=0,score=0,collect=0,busy=false,hammerOn=false,lv=null;
+
+function rand(){return Math.floor(Math.random()*SY.length)}
+function idx(r,c){return r*N+c}
+function build(){g=[];for(var i=0;i<N*N;i++)g.push(rand());
+ for(var k=0;k<40;k++){var m=find();if(!m.length)break;m.forEach(function(p){g[p]=rand()})}}
+function find(){
+ var out=[],r,c;
+ for(r=0;r<N;r++)for(c=0;c<N-2;c++){var v=g[idx(r,c)];if(v===g[idx(r,c+1)]&&v===g[idx(r,c+2)]){out.push(idx(r,c),idx(r,c+1),idx(r,c+2))}}
+ for(c=0;c<N;c++)for(r=0;r<N-2;r++){var w=g[idx(r,c)];if(w===g[idx(r+1,c)]&&w===g[idx(r+2,c)]){out.push(idx(r,c),idx(r+1,c),idx(r+2,c))}}
+ return out.filter(function(v,i,a){return a.indexOf(v)===i})
+}
+function draw(){
+ var b=document.getElementById('board');b.innerHTML='';
+ for(var i=0;i<N*N;i++){var d=document.createElement('div');d.className='c'+(sel===i?' sel':'');d.textContent=SY[g[i]];d.onclick=(function(k){return function(){tap(k)}})(i);b.appendChild(d)}
+ document.getElementById('sc').textContent=score;
+ document.getElementById('mv').textContent=moves;
+ document.getElementById('ob').textContent=LV[P.level-1].sym+' '+collect+'/'+LV[P.level-1].need;
+ document.getElementById('lv').textContent=P.level;
+}
+function tap(i){
+ if(busy||moves<=0)return;
+ if(hammerOn){hammerOn=false;g[i]=rand();resolve();return}
+ if(sel<0){sel=i;draw();return}
+ if(sel===i){sel=-1;draw();return}
+ var r1=Math.floor(sel/N),c1=sel%N,r2=Math.floor(i/N),c2=i%N;
+ if(Math.abs(r1-r2)+Math.abs(c1-c2)!==1){sel=i;draw();return}
+ var a=sel;sel=-1;swap(a,i);
+ if(!find().length){swap(a,i);draw();return}
+ moves--;resolve();
+}
+function swap(a,b){var t=g[a];g[a]=g[b];g[b]=t}
+function resolve(){
+ busy=true;
+ var m=find();
+ if(m.length){
+  var counted={};
+  m.forEach(function(p){counted[g[p]]=(counted[g[p]]||0)+1});
+  score+=m.length*12;
+  if(counted[lv.symIdx]!==undefined)collect+=counted[lv.symIdx];
+  m.forEach(function(p){g[p]=-1});
+  draw();
+  setTimeout(function(){
+   for(var c=0;c<N;c++){
+    var col=[];for(var r=N-1;r>=0;r--){var v=g[idx(r,c)];if(v>=0)col.push(v)}
+    for(var r2=N-1;r2>=0;r2--){g[idx(r2,c)]=col[N-1-r2]!==undefined?col[N-1-r2]:rand()}
+   }
+   draw();setTimeout(resolve,120);
+  },130);
+  return;
+ }
+ busy=false;
+ if(score>=lv.target||collect>=lv.need){end(true)}else if(moves<=0){end(false)}
+ draw();
+}
+function start(){
+ lv=LV[P.level-1];lv.symIdx=SY.indexOf(lv.sym);
+ score=0;collect=0;moves=lv.moves;sel=-1;hammerOn=false;
+ build();draw();
+ document.getElementById('over').style.display='none';
+}
+function end(win){
+ var stars=0;
+ if(win){stars=score>=lv.target*1.8?3:score>=lv.target*1.25?2:1;
+  P.stars[P.level]=Math.max(P.stars[P.level]||0,stars);
+  if(stars===3)P.hammers++;
+  if(P.level<LV.length)P.level++;
+  localStorage.setItem('fenua_m3',JSON.stringify(P));}
+ var o=document.getElementById('over');
+ o.style.display='flex';
+ o.innerHTML='<div class="box"><div class="stars">'+(win?'★'.repeat(stars)+'☆'.repeat(3-stars):'☆☆☆')+'</div>'+
+ '<h2>'+(win?'Niveau reussi':'Plus de coups')+'</h2>'+
+ '<p>'+(win?'Score '+score+' sur '+lv.target+'. Les objets ramasses restent dans ton sac.':'Score '+score+', il fallait '+lv.target+'. Rejoue, tu y es presque.')+'</p>'+
+ (win&&stars===3?'<p>Trois etoiles : un marteau en plus.</p>':'')+
+ '<button class="go" onclick="start()">'+(win?'Niveau suivant':'Reessayer')+'</button>'+
+ '<button onclick="document.getElementById(\'over\').style.display=\'none\'">Voir le plateau</button></div>';
+}
+function hammer(){if(busy||!P.hammers)return;P.hammers--;hammerOn=true;localStorage.setItem('fenua_m3',JSON.stringify(P));document.getElementById('hm').textContent=P.hammers;alert('Touche une piece pour la casser.')}
+function shuffle(){if(busy)return;var a=g.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}g=a;if(!find().length){shuffle();return}resolve()}
+window.start=start;window.hammer=hammer;window.shuffle=shuffle;
+
+document.body.innerHTML='<div id="app"><header><div><h1>FENUA <span style="color:#5BE0B3">Match</span></h1><div class="sub">Niveau <b id="lv">1</b> · trois etoiles pour avancer plus vite</div></div>'+
+'<div style="text-align:right"><div class="pill">Coups <span id="mv">0</span></div><div class="sub" style="margin-top:4px">Score <span id="sc">0</span></div></div></header>'+
+'<div id="obj" class="tag" style="display:inline-block">Objectif</div>'+
+'<div id="board"></div>'+
+'<div id="boost"><button onclick="hammer()">🔨 <span id="hm">'+P.hammers+'</span></button><button onclick="shuffle()">🔀 Melanger</button></div>'+
+'<div class="far">Echange deux pieces voisines pour aligner trois symboles.<br>Chaque niveau reussi rapporte des etoiles, trois etoiles donnent un marteau.</div></div>'+
+'<div id="over"></div>';
+start();
+</script></body></html>
