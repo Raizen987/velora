@@ -112,7 +112,7 @@ animation:bob2 3s ease-in-out infinite}
 #rank .rkadd button{background:linear-gradient(180deg,#ffb547,#ff5f33);color:#fff}
 #rank .rkclose{width:100%;margin-top:6px;background:#eafaf7;color:#0b4a58}
 #fade{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:0;transition:opacity .6s ease;background:radial-gradient(circle at 50% 62%,#fff8e6 0%,#ffe6c0 55%,#f9d9a8 100%)}
-#aid{display:none;position:fixed;inset:0;z-index:92;background:rgba(4,40,52,.62);align-items:center;justify-content:center;padding:16px;overflow:auto} #aid .rkcard{max-height:86vh;overflow:auto} #ten{display:none;position:fixed;inset:0;z-index:91;background:rgba(4,40,52,.6);align-items:center;justify-content:center;padding:16px}
+#cpt{display:none;position:fixed;left:0;right:0;bottom:10px;text-align:center;font:600 11px system-ui;color:#eaf7f2;text-shadow:0 1px 6px rgba(3,32,42,.85);z-index:6;pointer-events:none;letter-spacing:.2px} #aid{display:none;position:fixed;inset:0;z-index:92;background:rgba(4,40,52,.62);align-items:center;justify-content:center;padding:16px;overflow:auto} #aid .rkcard{max-height:86vh;overflow:auto} #ten{display:none;position:fixed;inset:0;z-index:91;background:rgba(4,40,52,.6);align-items:center;justify-content:center;padding:16px}
 #ten .tkrow{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;background:#f3fbfc;margin-bottom:7px;cursor:pointer}
 #ten .tkrow.sel{background:linear-gradient(90deg,#fff0d9,#ffe0c4);box-shadow:0 0 0 2px #ffb547 inset}
 #ten .tkrow.off{opacity:.55}
@@ -185,7 +185,8 @@ function isBonus(){return LV>NL-NB}
 function bgKey(){if(isBonus()){var b=LV-(NL-NB);return b===2?'s2':'s0'}var a=ARCH[LV-1];if(a.indexOf('Tuamotu')>=0||a.indexOf('Gambier')>=0)return 's1';if(a.indexOf('Marquises')>=0||a.indexOf('Australes')>=0)return 's2';return 's0'}
 function savePR(){localStorage.setItem('fenua_tortue_v4',JSON.stringify(PR))}
 function goalFor(l){return Math.min(60,20+Math.round(l*0.9))}
-function reset(g,lv,skip){try{closeAid();closeTen()}catch(e){}gentle=!!g;var nl=lv||LV;if(!skip&&nl>1){var g1=(ARCH[nl-2]||'').split(' · ')[0],g2=(ARCH[nl-1]||'').split(' · ')[0];if(g1&&g2&&g1!==g2){startCine('arch',g2,'Chapitre '+((CHAP[g2]||1))+' du voyage',function(){reset(gentle,nl,true)});return}}LV=nl;goal=goalFor(LV);lives=3+bonusLives;bonusLives=0;applyTenue();got=0;invuln=0;score=0;y=340;ry=340;vy=0;rot=0;obs=[];flo=[];itms=[];shieldT=0;magnetT=0;t=0;buildBG();ui.style.display='none';ui.className='';banner=0;INTRO.t=0;state=skip?'play':'intro'}
+function reset(g,lv,skip){try{closeAid();closeTen()}catch(e){}cptHide();
+ if(!skip){cptHit('parties');if(!localStorage.getItem('fenua_j1')){try{localStorage.setItem('fenua_j1','1')}catch(e){}cptHit('joueurs')}}gentle=!!g;var nl=lv||LV;if(!skip&&nl>1){var g1=(ARCH[nl-2]||'').split(' · ')[0],g2=(ARCH[nl-1]||'').split(' · ')[0];if(g1&&g2&&g1!==g2){startCine('arch',g2,'Chapitre '+((CHAP[g2]||1))+' du voyage',function(){reset(gentle,nl,true)});return}}LV=nl;goal=goalFor(LV);lives=3+bonusLives;bonusLives=0;applyTenue();got=0;invuln=0;score=0;y=340;ry=340;vy=0;rot=0;obs=[];flo=[];itms=[];shieldT=0;magnetT=0;t=0;buildBG();ui.style.display='none';ui.className='';banner=0;INTRO.t=0;state=skip?'play':'intro'}
 var lift=false;
 function tap(){if(state!=='play')return;lift=true;setTimeout(function(){lift=false},110)}
 window.addEventListener('keydown',function(e){if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();lift=true}});
@@ -939,7 +940,19 @@ g.strokeStyle='#1a1a1a';g.lineWidth=3.6;g.lineCap='round';
 g.beginPath();g.moveTo(L-60,95);g.quadraticCurveTo(L,85,L+60,95);g.stroke();
 g.strokeStyle='#2b6cb0';g.lineWidth=1.9;
 for(var k=0;k<2;k++){g.beginPath();for(var x=146;x<=294;x+=4){var y=(k?97.5:93.5)+Math.sin((x-146)/18+k*1.7)*1.8;if(x===146)g.moveTo(x,y);else g.lineTo(x,y)}g.stroke()}}
-function menu(){state='menu';if(fxg&&!FXW){fxSize();fxSeed()}ui.style.display='flex';ui.className='home';var s=0;for(var kk in PR.st)s+=PR.st[kk];
+var CPT={p:null,j:null};
+function cptShow(){var el=document.getElementById('cpt');if(!el)return;
+ if(CPT.p==null){el.style.display='none';return}
+ var t=CPT.p+' partie'+(CPT.p>1?'s':'')+' jouée'+(CPT.p>1?'s':'');
+ if(CPT.j!=null)t+=' · '+CPT.j+' joueur'+(CPT.j>1?'s':'');
+ el.textContent=t+' — merci !';el.style.display='block'}
+function cptLoad(){['parties','joueurs'].forEach(function(k){try{fetch('https://abacus.jasoncameron.dev/get/raizen987fenua/'+k,{cache:'no-store'})
+  .then(function(r){return r.json()}).then(function(d){if(k==='parties')CPT.p=d.value;else CPT.j=d.value;cptShow()}).catch(function(){})}catch(e){}})}
+function cptHit(k){try{fetch('https://abacus.jasoncameron.dev/hit/raizen987fenua/'+k,{cache:'no-store'})
+ .then(function(r){return r.json()}).then(function(d){if(k==='parties')CPT.p=d.value;else CPT.j=d.value;cptShow()}).catch(function(){})}catch(e){}}
+function cptBox(){var el=document.getElementById('cpt');if(!el){el=document.createElement('div');el.id='cpt';document.body.appendChild(el)}return el}
+function cptHide(){var el=document.getElementById('cpt');if(el)el.style.display='none'}
+function menu(){cptBox();state='menu';if(fxg&&!FXW){fxSize();fxSeed()}ui.style.display='flex';ui.className='home';var s=0;for(var kk in PR.st)s+=PR.st[kk];
 ui.innerHTML='<div class="card">'+'<div class="hero"><img src="'+HERO+'" alt="Lagon de Polynésie"></div>'+
 '<div class="tort">'+TURTLE+'</div>'+
 '<h1>Honu <span>O Te Mau Motu</span></h1>'+
@@ -1002,6 +1015,7 @@ function defi(){var u=location.origin+location.pathname+'#defi='+total;
 window.defi=defi;window.goNext=goNext;window.startMini=startMini;window.next=next;window.again=again;window.soft=soft;window.menu=menu;window.cont=cont;window.start=function(g){if(PR.max<=1){startCine('intro','Le grand voyage','Chapitre 1 · Société, la mer des îles',function(){reset(g,1)})}else{reset(g,1)}};
 preloadTenues();
 menu();
+cptLoad();
 window.addEventListener('error',function(e){try{var d=document.createElement('div');d.style.cssText='position:fixed;left:10px;bottom:10px;right:10px;color:#fff;font:12px system-ui;background:rgba(0,0,0,.72);padding:10px;border-radius:10px;z-index:99';d.textContent='Erreur : '+(e.message||'inconnue');try{var ff=document.getElementById('fade');if(ff)ff.style.opacity=0}catch(z){};document.body.appendChild(d)}catch(x){}});
 requestAnimationFrame(loop);
 </script></body></html>
