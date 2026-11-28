@@ -141,13 +141,13 @@ next()}catch(e){SPK.busy=false}}
 if(PHOTOS['Meetia']&&!PHOTOS['Mehetia']){PHOTOS['Mehetia']=PHOTOS['Meetia']}
 if(STO['Meetia']&&!STO['Mehetia']){STO['Mehetia']=STO['Meetia']}
 if(typeof LEG!=='undefined'&&LEG['Meetia']&&!LEG['Mehetia']){LEG['Mehetia']=LEG['Meetia']}
-var COST=[{n:'Naturel',s:0},{n:'Collier de tiare',s:6},{n:'Couronne de plumes',s:14},{n:'Manteau tapa',s:24}];
+var COST=[{n:'Naturel',s:0},{n:'Collier de coquillages',s:6},{n:'Couronne de plumes',s:14},{n:'Manteau tapa',s:24}];
 function starsTotal(){var s2=0;for(var k in PR.st){s2+=PR.st[k]}return s2}
 function costFor(st){var c=0;for(var i=1;i<COST.length;i++){if(st>=COST[i].s)c=i}return c}
 function drawCost(c){if(!c)return;cx.save();
- if(c===1){for(var i=0;i<9;i++){var a=-2.7+i*0.30;var fx=Math.cos(a)*44,fy=Math.sin(a)*30+16;
-  cx.fillStyle='#fffaf0';for(var p2=0;p2<5;p2++){var an=a+p2*1.257;cx.beginPath();cx.ellipse(fx+Math.cos(an)*3.4,fy+Math.sin(an)*3.4,3.2,2.1,an,0,7);cx.fill()}
-  cx.fillStyle='#ffd166';cx.beginPath();cx.arc(fx,fy,1.5,0,7);cx.fill()}}
+ if(c===1){for(var i=0;i<7;i++){var a=-2.6+i*0.42,fx=Math.cos(a)*42,fy=Math.sin(a)*29+18;
+  cx.fillStyle=(i%2?'#f7e6c8':'#f2d3a8');cx.beginPath();cx.ellipse(fx,fy,4.6,3.4,a,0,7);cx.fill();
+  cx.strokeStyle='rgba(150,110,70,.55)';cx.lineWidth=0.9;cx.beginPath();cx.moveTo(fx-3.2,fy-0.6);cx.lineTo(fx+3.2,fy+0.6);cx.stroke()}}
  else if(c===2){cx.fillStyle='#ffcf5c';cx.beginPath();cx.moveTo(-30,-26);cx.quadraticCurveTo(0,-52,30,-26);cx.quadraticCurveTo(0,-34,-30,-26);cx.fill();
   for(var j=0;j<5;j++){var px2=-26+j*13;cx.beginPath();cx.moveTo(px2-4,-40-Math.abs(2-j)*3);cx.lineTo(px2,-56-Math.abs(2-j)*5);cx.lineTo(px2+4,-40-Math.abs(2-j)*3);cx.closePath();cx.fill()}
   cx.fillStyle='#e2564b';cx.beginPath();cx.arc(0,-38,3.4,0,7);cx.fill()}
@@ -582,11 +582,11 @@ function miniFrame(dt,k){t+=0;MINI.msgT=Math.max(0,MINI.msgT-dt);MINI.shake=Math
  cx.restore()}
 function loseLife(){if(gentle)return;lives--;invuln=1000;shake=9;if(lives<=0)end()}
 var ARR={t:0,dur:4200,lv:1,s:1};var FIN={on:false,t:0};function finishSeq(){if(FIN.on)return;FIN.on=true;FIN.t=0; var f=document.getElementById('fade');if(f)setTimeout(function(){f.style.opacity=.92},260)}
-function win(){if(state!=='play')return;state='arrivee';var s=Math.max(1,lives);var oc=costFor(starsTotal());
+function win(){if(state!=='play')return;state='arrivee';var s=Math.max(1,lives);var oc=(typeof costFor==='function')?costFor(starsTotal()):0;
  if(!PR.st[LV]||PR.st[LV]<s)PR.st[LV]=s;
  if(LV+1>PR.max&&LV<NL)PR.max=LV+1;savePR();
  total+=score;if(total>best){best=total;localStorage.setItem('fenua_best2',total)}
- ARR.newCost=(costFor(starsTotal())>oc)?costFor(starsTotal()):0;ARR.t=0;ARR.lv=LV;ARR.s=s;ARR.lives=lives;ARR.newCost=(costFor(starsTotal())>c0)?costFor(starsTotal()):0;loadPhoto(LV);ui.style.display='none'; var f=document.getElementById('fade');if(f)setTimeout(function(){f.style.opacity=0},90);
+ ARR.newCost=(costFor(starsTotal())>oc)?costFor(starsTotal()):0;ARR.t=0;ARR.lv=LV;ARR.s=s;ARR.lives=lives;loadPhoto(LV);ui.style.display='none'; var f=document.getElementById('fade');if(f)setTimeout(function(){f.style.opacity=0},90);
  try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}
 }
 function winCard(){state='win';ui.style.display='flex';var s=ARR.s,lives=ARR.lives;
@@ -916,6 +916,6 @@ function defi(){var u=location.origin+location.pathname+'#defi='+total;
  alert('Lien copié : envoie-le par message à un ami.')}
 window.defi=defi;window.goNext=goNext;window.startMini=startMini;window.next=next;window.again=again;window.soft=soft;window.menu=menu;window.cont=cont;window.start=function(g){if(PR.max<=1){startCine('intro','Le grand voyage','Chapitre 1 · Société, la mer des îles',function(){reset(g,1)})}else{reset(g,1)}};
 menu();
-window.addEventListener('error',function(e){try{var d=document.createElement('div');d.style.cssText='position:fixed;left:10px;bottom:10px;right:10px;color:#fff;font:12px system-ui;background:rgba(0,0,0,.72);padding:10px;border-radius:10px;z-index:99';d.textContent='Erreur : '+(e.message||'inconnue');document.body.appendChild(d)}catch(x){}});
+window.addEventListener('error',function(e){try{var d=document.createElement('div');d.style.cssText='position:fixed;left:10px;bottom:10px;right:10px;color:#fff;font:12px system-ui;background:rgba(0,0,0,.72);padding:10px;border-radius:10px;z-index:99';d.textContent='Erreur : '+(e.message||'inconnue');try{var ff=document.getElementById('fade');if(ff)ff.style.opacity=0}catch(z){};document.body.appendChild(d)}catch(x){}});
 requestAnimationFrame(loop);
 </script></body></html>
