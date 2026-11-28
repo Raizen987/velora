@@ -141,17 +141,17 @@ next()}catch(e){SPK.busy=false}}
 if(PHOTOS['Meetia']&&!PHOTOS['Mehetia']){PHOTOS['Mehetia']=PHOTOS['Meetia']}
 if(STO['Meetia']&&!STO['Mehetia']){STO['Mehetia']=STO['Meetia']}
 if(typeof LEG!=='undefined'&&LEG['Meetia']&&!LEG['Mehetia']){LEG['Mehetia']=LEG['Meetia']}
-var COST=[{n:'Naturel',s:0},{n:'Collier de coquillages',s:6},{n:'Couronne de plumes',s:14},{n:'Manteau tapa',s:24}];
+var COST=[{n:'Naturel',s:0},{n:'Couronne de plumes',s:8},{n:'Manteau tapa',s:18}];
 function starsTotal(){var s2=0;for(var k in PR.st){s2+=PR.st[k]}return s2}
 function costFor(st){var c=0;for(var i=1;i<COST.length;i++){if(st>=COST[i].s)c=i}return c}
 function drawCost(c){if(!c)return;cx.save();
- if(c===1){for(var i=0;i<7;i++){var a=-2.6+i*0.42,fx=Math.cos(a)*42,fy=Math.sin(a)*29+18;
-  cx.fillStyle=(i%2?'#f7e6c8':'#f2d3a8');cx.beginPath();cx.ellipse(fx,fy,4.6,3.4,a,0,7);cx.fill();
-  cx.strokeStyle='rgba(150,110,70,.55)';cx.lineWidth=0.9;cx.beginPath();cx.moveTo(fx-3.2,fy-0.6);cx.lineTo(fx+3.2,fy+0.6);cx.stroke()}}
- else if(c===2){cx.fillStyle='#ffcf5c';cx.beginPath();cx.moveTo(-30,-26);cx.quadraticCurveTo(0,-52,30,-26);cx.quadraticCurveTo(0,-34,-30,-26);cx.fill();
+ if(c===1){cx.fillStyle='#ffcf5c';cx.beginPath();cx.moveTo(-30,-26);cx.quadraticCurveTo(0,-52,30,-26);cx.quadraticCurveTo(0,-34,-30,-26);cx.fill();
   for(var j=0;j<5;j++){var px2=-26+j*13;cx.beginPath();cx.moveTo(px2-4,-40-Math.abs(2-j)*3);cx.lineTo(px2,-56-Math.abs(2-j)*5);cx.lineTo(px2+4,-40-Math.abs(2-j)*3);cx.closePath();cx.fill()}
   cx.fillStyle='#e2564b';cx.beginPath();cx.arc(0,-38,3.4,0,7);cx.fill()}
- else if(c===3){cx.strokeStyle='rgba(11,90,104,.85)';cx.lineWidth=6;cx.beginPath();cx.arc(0,6,46,0.6,2.55);cx.stroke();
+ else if(c===3){cx.fillStyle='#ffcf5c';cx.beginPath();cx.moveTo(-30,-26);cx.quadraticCurveTo(0,-52,30,-26);cx.quadraticCurveTo(0,-34,-30,-26);cx.fill();
+  for(var j=0;j<5;j++){var px2=-26+j*13;cx.beginPath();cx.moveTo(px2-4,-40-Math.abs(2-j)*3);cx.lineTo(px2,-56-Math.abs(2-j)*5);cx.lineTo(px2+4,-40-Math.abs(2-j)*3);cx.closePath();cx.fill()}
+  cx.fillStyle='#e2564b';cx.beginPath();cx.arc(0,-38,3.4,0,7);cx.fill()}
+ else if(c===2){cx.strokeStyle='rgba(11,90,104,.85)';cx.lineWidth=6;cx.beginPath();cx.arc(0,6,46,0.6,2.55);cx.stroke();
   cx.fillStyle='rgba(255,209,102,.9)';for(var t2=0;t2<7;t2++){var aa=0.8+t2*0.26,tx2=Math.cos(aa)*46,ty2=Math.sin(aa)*46+6;cx.beginPath();cx.moveTo(tx2,ty2-3);cx.lineTo(tx2+4,ty2+3);cx.lineTo(tx2-4,ty2+3);cx.closePath();cx.fill()}}
  cx.restore()}
 var total=0,bonusLives=0,MINI={type:0,items:[],round:0,ok:0,time:0,bins:[],spot:[],best:+(localStorage.getItem('fenua_defi')||0)};
