@@ -264,21 +264,7 @@ cx.fillStyle='rgba(6,60,75,.8)';cx.font='700 14px system-ui';cx.fillText('Score 
 }
 function cloud(x,y,s){cx.save();cx.translate(x,y);cx.scale(s,s);cx.globalAlpha=.85;cx.fillStyle='#ffffff';
 cx.beginPath();cx.arc(0,0,22,0,7);cx.fill();cx.beginPath();cx.arc(24,6,16,0,7);cx.fill();cx.beginPath();cx.arc(-24,7,15,0,7);cx.fill();cx.restore()}
-var TURTLE='<svg viewBox="0 0 150 120" width="128" height="102" aria-label="tortue">'+
-'<ellipse cx="60" cy="70" rx="44" ry="34" fill="#2f9e7e"/>'+
-'<ellipse cx="60" cy="68" rx="38" ry="29" fill="#46bd93"/>'+
-'<path d="M60 40 L78 55 L72 78 L48 78 L42 55 Z" fill="#2f9e7e" opacity=".55"/>'+
-'<circle cx="60" cy="68" r="9" fill="#2f9e7e" opacity=".45"/>'+
-'<ellipse cx="22" cy="52" rx="16" ry="10" fill="#3cb489" transform="rotate(-25 22 52)"/>'+
-'<ellipse cx="22" cy="88" rx="16" ry="10" fill="#3cb489" transform="rotate(25 22 88)"/>'+
-'<ellipse cx="98" cy="88" rx="14" ry="9" fill="#3cb489" transform="rotate(-20 98 88)"/>'+
-'<ellipse cx="108" cy="46" rx="20" ry="17" fill="#57ca9e"/>'+
-'<circle cx="116" cy="41" r="5.5" fill="#0d3b33"/>'+
-'<circle cx="117.6" cy="39.4" r="1.8" fill="#ffffff"/>'+
-'<path d="M108 50 q5 4 9 0" stroke="#0d3b33" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
-'<circle cx="104" cy="52" r="3" fill="#ff9aa2" opacity=".65"/>'+
-'<path d="M132 62 l4 -6 l4 6" stroke="#ffd166" stroke-width="3" fill="none" stroke-linecap="round"/>'+
-'</svg>';
+var TURTLE="<svg viewBox='0 0 150 120' width='128' height='102' aria-label='tortue'><ellipse cx='60' cy='70' rx='44' ry='34' fill='#2f9e7e'/><ellipse cx='60' cy='68' rx='38' ry='29' fill='#46bd93'/><path d='M60 40 L78 55 L72 78 L48 78 L42 55 Z' fill='#2f9e7e' opacity='0.5'/><circle cx='60' cy='68' r='9' fill='#2f9e7e' opacity='0.45'/><ellipse cx='22' cy='52' rx='16' ry='10' fill='#3cb489' transform='rotate(-25 22 52)'/><ellipse cx='22' cy='88' rx='16' ry='10' fill='#3cb489' transform='rotate(25 22 88)'/><ellipse cx='98' cy='88' rx='14' ry='9' fill='#3cb489' transform='rotate(-20 98 88)'/><ellipse cx='108' cy='46' rx='20' ry='17' fill='#57ca9e'/><path d='M109 41 q7 -7 14 0' stroke='#0d3b33' stroke-width='3' fill='none' stroke-linecap='round'/><path d='M112 36 l-2 -4 M116 35 l0 -4 M120 36 l2 -4' stroke='#0d3b33' stroke-width='2' fill='none' stroke-linecap='round'/><path d='M108 50 q5 4 9 0' stroke='#0d3b33' stroke-width='2.4' fill='none' stroke-linecap='round'/><circle cx='104' cy='52' r='3' fill='#ff9aa2' opacity='0.6'/></svg>";
 function drawLagoon(){var c=document.getElementById('lagoc');if(!c||!c.getContext)return;
  var g=c.getContext('2d'),im=img.s1&&img.s1.width?img.s1:(img.s0||null);
  g.clearRect(0,0,c.width,c.height);
@@ -378,7 +364,7 @@ function loop(ts){var dt=Math.min(40,ts-(loop.last||ts));loop.last=ts;var k=dt/1
  var sh=shake>0?(Math.random()-0.5)*shake:0;shake=Math.max(0,shake-dt*0.02);
  cx.save();cx.translate(sh,0);
  bg();cloudShadows();
- if(state==='menu'){menuScreen();petalsDraw()}else{veil()}
+ if(state==='menu'){bg();lightVeil();petalsDraw()}else{veil()}
  sparkles();
  fish.forEach(function(f){spr('poisson',f.x,f.y,f.s,0.13,0)});
  obs.forEach(obsDraw);
