@@ -112,7 +112,7 @@ animation:bob2 3s ease-in-out infinite}
 #rank .rkadd button{background:linear-gradient(180deg,#ffb547,#ff5f33);color:#fff}
 #rank .rkclose{width:100%;margin-top:6px;background:#eafaf7;color:#0b4a58}
 #fade{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:0;transition:opacity .6s ease;background:radial-gradient(circle at 50% 62%,#fff8e6 0%,#ffe6c0 55%,#f9d9a8 100%)}
-#ten{display:none;position:fixed;inset:0;z-index:91;background:rgba(4,40,52,.6);align-items:center;justify-content:center;padding:16px}
+#aid{display:none;position:fixed;inset:0;z-index:92;background:rgba(4,40,52,.62);align-items:center;justify-content:center;padding:16px;overflow:auto} #aid .rkcard{max-height:86vh;overflow:auto} #ten{display:none;position:fixed;inset:0;z-index:91;background:rgba(4,40,52,.6);align-items:center;justify-content:center;padding:16px}
 #ten .tkrow{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;background:#f3fbfc;margin-bottom:7px;cursor:pointer}
 #ten .tkrow.sel{background:linear-gradient(90deg,#fff0d9,#ffe0c4);box-shadow:0 0 0 2px #ffb547 inset}
 #ten .tkrow.off{opacity:.55}
@@ -947,10 +947,25 @@ ui.innerHTML='<div class="card">'+'<div class="hero"><img src="'+HERO+'" alt="La
 '<div class="chips"><span class="chip">117 îles</span><span class="chip">3 étapes bonus</span></div>'+
 '<button class="main" onclick="cont()">'+(PR.max>1?'Continuer · '+ISL[PR.max-1]+' ('+PR.max+'/'+NL+')':'Jouer')+'</button>'+
 (PR.max>1?'<button onclick="start(false)">Reprendre depuis l\'étape 1</button>':'')+
-'<button onclick="defi()">Défier un ami</button>'+'<button onclick="showRank()">Classement</button>'+'<button onclick="showTenues()">Tenues</button>'+'<button onclick="playIntro()">Cinématique du début</button>'+
+'<button onclick="defi()">Défier un ami</button>'+'<button onclick="showRank()">Classement</button>'+'<button onclick="showAide()">Aide</button>'+'<button onclick="showTenues()">Tenues</button>'+'<button onclick="playIntro()">Cinématique du début</button>'+
 '<div class="chips"><span class="chip">Score <b>'+total+'</b></span><span class="chip">Record <b>'+best+'</b></span><span class="chip">★ <b>'+s+'</b></span><span class="chip">Costume <b>'+COST[costFor(s)].n+'</b></span></div>'+
 '<div class="hint">Touche pour monter, relâche pour descendre.<br>Attrape les tiare, évite bateaux, filets et hameçons.</div></div>';
 drawLagoon()}
+function showAide(){var box=document.getElementById('aid');
+ if(!box){box=document.createElement('div');box.id='aid';document.body.appendChild(box)}
+ var R=[
+  ['Comment jouer','Maintiens le doigt sur l\'écran pour faire monter Honu, relâche pour la faire descendre. Sur ordinateur : clic maintenu ou barre espace.'],
+  ['Le but','Ramasser les 8 objets qui flottent au fil de l\'eau pour franchir chaque île. Le jeu compte 120 étapes : 117 îles des cinq archipels, puis 3 étapes bonus, Hawaï, Aotearoa et Rapa Nui.'],
+  ['Les dangers','Éviter les bateaux, les filets et les hameçons. Tu as 3 cœurs par île ; à zéro, l\'île recommence, sans rien perdre de tes étoiles.'],
+  ['Les étoiles et les tenues','Chaque île franchie rapporte des étoiles. Elles débloquent trois tenues, chacune avec un pouvoir : la couronne de plumes donne un cœur de plus, le manteau tapa un bouclier de 8 secondes, le collier de nacre un aimant de 10 secondes. Onglet Tenues pour les porter.'],
+  ['Après chaque île','Une vraie photo de l\'île apparaît, puis son histoire est racontée à voix haute. Le bouton Suiv. enchaîne, le bouton haut-parleur coupe ou remet la voix.'],
+  ['Les étapes bonus','Un petit tri des déchets : végétal d\'un côté, tout-venant de l\'autre, pour garder le lagon propre.'],
+  ['Pour les aînés','Texte volontairement grand, contrastes forts, et rien n\'est chronométré : on peut prendre son temps.'],
+  ['Gratuit et tranquille','Aucune publicité, aucun compte, aucune donnée envoyée. Le jeu marche sans connexion une fois chargé. Le classement reste sur ton appareil.']];
+ var rows='';for(var i=0;i<R.length;i++){rows=rows+'<div class=\"tkrow\"><div class=\"tkn\">'+R[i][0]+'</div><div class=\"tkp\">'+R[i][1]+'</div></div>'}
+ box.innerHTML='<div class=\"rkcard\"><h2>Aide</h2><p>Les consignes et les règles du jeu.</p>'+rows+'<button class=\"rkclose\" onclick=\"closeAid()\">J\'ai compris</button></div>';
+ box.style.display='flex'}
+function closeAid(){var b=document.getElementById('aid');if(b)b.style.display='none'}
 function showTenues(){var st=starsTotal();var box=document.getElementById('ten');
  if(!box){box=document.createElement('div');box.id='ten';document.body.appendChild(box)}
  var rows='';for(var i=0;i<COST.length;i++){var c=COST[i],ok=(st>=c.s),sel=(TEN===i);
