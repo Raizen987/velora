@@ -185,7 +185,7 @@ function isBonus(){return LV>NL-NB}
 function bgKey(){if(isBonus()){var b=LV-(NL-NB);return b===2?'s2':'s0'}var a=ARCH[LV-1];if(a.indexOf('Tuamotu')>=0||a.indexOf('Gambier')>=0)return 's1';if(a.indexOf('Marquises')>=0||a.indexOf('Australes')>=0)return 's2';return 's0'}
 function savePR(){localStorage.setItem('fenua_tortue_v4',JSON.stringify(PR))}
 function goalFor(l){return Math.min(60,20+Math.round(l*0.9))}
-function reset(g,lv,skip){gentle=!!g;var nl=lv||LV;if(!skip&&nl>1){var g1=(ARCH[nl-2]||'').split(' · ')[0],g2=(ARCH[nl-1]||'').split(' · ')[0];if(g1&&g2&&g1!==g2){startCine('arch',g2,'Chapitre '+((CHAP[g2]||1))+' du voyage',function(){reset(gentle,nl,true)});return}}LV=nl;goal=goalFor(LV);lives=3+bonusLives;bonusLives=0;applyTenue();got=0;invuln=0;score=0;y=340;ry=340;vy=0;rot=0;obs=[];flo=[];itms=[];shieldT=0;magnetT=0;t=0;buildBG();ui.style.display='none';ui.className='';banner=0;INTRO.t=0;state=skip?'play':'intro'}
+function reset(g,lv,skip){try{closeAid();closeTen()}catch(e){}gentle=!!g;var nl=lv||LV;if(!skip&&nl>1){var g1=(ARCH[nl-2]||'').split(' · ')[0],g2=(ARCH[nl-1]||'').split(' · ')[0];if(g1&&g2&&g1!==g2){startCine('arch',g2,'Chapitre '+((CHAP[g2]||1))+' du voyage',function(){reset(gentle,nl,true)});return}}LV=nl;goal=goalFor(LV);lives=3+bonusLives;bonusLives=0;applyTenue();got=0;invuln=0;score=0;y=340;ry=340;vy=0;rot=0;obs=[];flo=[];itms=[];shieldT=0;magnetT=0;t=0;buildBG();ui.style.display='none';ui.className='';banner=0;INTRO.t=0;state=skip?'play':'intro'}
 var lift=false;
 function tap(){if(state!=='play')return;lift=true;setTimeout(function(){lift=false},110)}
 window.addEventListener('keydown',function(e){if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();lift=true}});
@@ -487,6 +487,7 @@ function loop(ts){var dt=Math.min(40,ts-(loop.last||ts));loop.last=ts;var k=dt/1
  var sh=shake>0?(Math.random()-0.5)*shake:0;shake=Math.max(0,shake-dt*0.02);
  cx.save();cx.translate(sh,0);
  bg();cloudShadows();
+ if(state!=='menu'){var ab=document.getElementById('aid');if(ab&&ab.style.display==='flex')ab.style.display='none'}
  if(state==='menu'){bg();lightVeil();petalsDraw();drawLagoon();drawFX(dt)}else{if(fxg)fxg.clearRect(0,0,FXW,FXH);veil()}
  sparkles();
  fish.forEach(function(f){spr('poisson',f.x,f.y,f.s,0.13,0)});
@@ -863,7 +864,7 @@ function introFrame(dt){INTRO.t+=dt;var T=INTRO.t;
  cx.fillText('Maintiens l’écran pour monter',W/2,H-12)}
 var CIN={on:false,mode:'intro',t:0,cb:null,lab:'',sub:''};
 var CHAP={'Société':1,'Societe':1,'Marquises':2,'Tuamotu':3,'Australes':4,'Gambier':5,'Bonus':6};
-function startCine(mode,lab,sub,cb){CIN.on=true;CIN.mode=mode;CIN.t=0;CIN.lab=lab||'';CIN.sub=sub||'';CIN.cb=cb||null;state='cine';ui.style.display='none';}
+function startCine(mode,lab,sub,cb){try{closeAid();closeTen()}catch(e){}CIN.on=true;CIN.mode=mode;CIN.t=0;CIN.lab=lab||'';CIN.sub=sub||'';CIN.cb=cb||null;state='cine';ui.style.display='none';}
 function endCine(){CIN.on=false;var f=CIN.cb;CIN.cb=null;if(f){f()}else{menu()}}
 function hill(x,w,hh,col,op){cx.save();cx.globalAlpha=(op===undefined?1:op);cx.fillStyle=col;cx.beginPath();cx.moveTo(x-w/2,0);cx.quadraticCurveTo(x-w*0.22,-hh,x,-hh);cx.quadraticCurveTo(x+w*0.22,-hh,x+w/2,0);cx.closePath();cx.fill();cx.restore()}
 function coco(x,y,s,col){cx.save();cx.translate(x,y);cx.scale(s,s);cx.strokeStyle=col;cx.lineWidth=1.8;cx.lineCap='round';cx.beginPath();cx.moveTo(0,0);cx.quadraticCurveTo(-3,-14,-7,-24);cx.stroke();cx.fillStyle=col;var i,a;for(i=0;i<5;i++){a=-2.6+i*0.7;cx.save();cx.translate(-7,-24);cx.rotate(a);cx.beginPath();cx.ellipse(11,0,12,3.4,0,0,7);cx.fill();cx.restore()}cx.restore()}
@@ -964,6 +965,7 @@ function showAide(){var box=document.getElementById('aid');
   ['Gratuit et tranquille','Aucune publicité, aucun compte, aucune donnée envoyée. Le jeu marche sans connexion une fois chargé. Le classement reste sur ton appareil.']];
  var rows='';for(var i=0;i<R.length;i++){rows=rows+'<div class=\"tkrow\"><div class=\"tkn\">'+R[i][0]+'</div><div class=\"tkp\">'+R[i][1]+'</div></div>'}
  box.innerHTML='<div class=\"rkcard\"><h2>Aide</h2><p>Les consignes et les règles du jeu.</p>'+rows+'<button class=\"rkclose\" onclick=\"closeAid()\">J\'ai compris</button></div>';
+ box.onclick=function(ev){if(ev.target===box)closeAid()};
  box.style.display='flex'}
 function closeAid(){var b=document.getElementById('aid');if(b)b.style.display='none'}
 function showTenues(){var st=starsTotal();var box=document.getElementById('ten');
