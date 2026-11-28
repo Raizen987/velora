@@ -141,6 +141,19 @@ next()}catch(e){SPK.busy=false}}
 if(PHOTOS['Meetia']&&!PHOTOS['Mehetia']){PHOTOS['Mehetia']=PHOTOS['Meetia']}
 if(STO['Meetia']&&!STO['Mehetia']){STO['Mehetia']=STO['Meetia']}
 if(typeof LEG!=='undefined'&&LEG['Meetia']&&!LEG['Mehetia']){LEG['Mehetia']=LEG['Meetia']}
+var COST=[{n:'Naturel',s:0},{n:'Collier de tiare',s:6},{n:'Couronne de plumes',s:14},{n:'Manteau tapa',s:24}];
+function starsTotal(){var s2=0;for(var k in PR.st){s2+=PR.st[k]}return s2}
+function costFor(st){var c=0;for(var i=1;i<COST.length;i++){if(st>=COST[i].s)c=i}return c}
+function drawCost(c){if(!c)return;cx.save();
+ if(c===1){for(var i=0;i<9;i++){var a=-2.7+i*0.30;var fx=Math.cos(a)*44,fy=Math.sin(a)*30+16;
+  cx.fillStyle='#fffaf0';for(var p2=0;p2<5;p2++){var an=a+p2*1.257;cx.beginPath();cx.ellipse(fx+Math.cos(an)*3.4,fy+Math.sin(an)*3.4,3.2,2.1,an,0,7);cx.fill()}
+  cx.fillStyle='#ffd166';cx.beginPath();cx.arc(fx,fy,1.5,0,7);cx.fill()}}
+ else if(c===2){cx.fillStyle='#ffcf5c';cx.beginPath();cx.moveTo(-30,-26);cx.quadraticCurveTo(0,-52,30,-26);cx.quadraticCurveTo(0,-34,-30,-26);cx.fill();
+  for(var j=0;j<5;j++){var px2=-26+j*13;cx.beginPath();cx.moveTo(px2-4,-40-Math.abs(2-j)*3);cx.lineTo(px2,-56-Math.abs(2-j)*5);cx.lineTo(px2+4,-40-Math.abs(2-j)*3);cx.closePath();cx.fill()}
+  cx.fillStyle='#e2564b';cx.beginPath();cx.arc(0,-38,3.4,0,7);cx.fill()}
+ else if(c===3){cx.strokeStyle='rgba(11,90,104,.85)';cx.lineWidth=6;cx.beginPath();cx.arc(0,6,46,0.6,2.55);cx.stroke();
+  cx.fillStyle='rgba(255,209,102,.9)';for(var t2=0;t2<7;t2++){var aa=0.8+t2*0.26,tx2=Math.cos(aa)*46,ty2=Math.sin(aa)*46+6;cx.beginPath();cx.moveTo(tx2,ty2-3);cx.lineTo(tx2+4,ty2+3);cx.lineTo(tx2-4,ty2+3);cx.closePath();cx.fill()}}
+ cx.restore()}
 var total=0,bonusLives=0,MINI={type:0,items:[],round:0,ok:0,time:0,bins:[],spot:[],best:+(localStorage.getItem('fenua_defi')||0)};
 var t=0,y=340,ry=340,vy=0,rot=0,obs=[],flo=[],spk=[],fish=[],gentle=false,shake=0,pop=0,clouds=[],banner=0;
 for(var i=0;i<46;i++)spk.push({x:Math.random()*W,y:H*0.35+Math.random()*H*0.6,r:0.8+Math.random()*1.6,ph:Math.random()*7,sp:0.6+Math.random()});
@@ -419,7 +432,7 @@ function loop(ts){var dt=Math.min(40,ts-(loop.last||ts));loop.last=ts;var k=dt/1
  try{
  if(invuln>0)invuln-=dt;if(shieldT>0)shieldT-=dt;if(magnetT>0)magnetT-=dt;
  if(state==='play'&&Math.random()<(0.0045+LV*0.00003)*k)itms.push({x:W+70,y:110+Math.random()*(H-260),t:Math.floor(Math.random()*3),ph:Math.random()*6});
- var ivs=(gentle?1.9:2.7)*(1+Math.min(0.45,LV*0.005));itms.forEach(function(o){o.x-=ivs*k});
+ var ivs=(gentle?1.9:2.7*(1+Math.min(0.85,LV*0.011)));itms.forEach(function(o){o.x-=ivs*k});
  itms=itms.filter(function(o){if(o.x<-60)return false;
   if(Math.hypot(o.x-104,o.y-y)<50){
    if(o.t===0){lives=Math.min(3,lives+1);OBJ.c++}
@@ -432,14 +445,14 @@ function loop(ts){var dt=Math.min(40,ts-(loop.last||ts));loop.last=ts;var k=dt/1
  if(state==='intro'){try{introFrame(dt)}catch(e){}requestAnimationFrame(loop);return}
  if(state==='arrivee'){try{arrFrame(dt)}catch(e){}requestAnimationFrame(loop);return}
  if(state==='map'){mapFrame(dt);requestAnimationFrame(loop);return}
- var sp=(gentle?1.9:2.7)*(1+Math.min(0.45,LV*0.005));
+ var sp=(gentle?1.9:2.7*(1+Math.min(0.85,LV*0.011)));
  if(state==='play'){
   vy+=(lift?(-0.62-gentle*0.06):0.34)*k;
   vy=Math.max(-6.8,Math.min(7.2,vy));
   vy*=0.995;y+=vy*k;
   if(y<56){y=56;if(vy<0)vy=0}
   if(y>H-60){y=H-60;vy=0;if(!gentle)loseLife()}
-  if(Math.random()<(0.010+LV*0.0001)*k){obs.push({x:W+90,y:120+Math.random()*(H-270),s:0.95+Math.random()*0.55,t:Math.floor(Math.random()*3),ph:Math.random()*6.283,rot2:(Math.random()-0.5)*0.2})}
+  if(Math.random()<(gentle?0.008:(0.009+Math.min(0.016,LV*0.00022)))*k){obs.push({x:W+90,y:120+Math.random()*(H-270),s:0.95+Math.random()*0.55,t:Math.floor(Math.random()*3),ph:Math.random()*6.283,rot2:(Math.random()-0.5)*0.2})}
   if(Math.random()<((got<goal?0.030:0.010))*k)flo.push({x:W+60,y:90+Math.random()*(H-200),r:0,ph:Math.random()*6,sc:0.85+Math.random()*0.3});
   obs.forEach(function(o){o.x-=sp*k});flo.forEach(function(c){c.x-=sp*k;c.r+=0.02*k;
    if(magnetT>0){c.x+=(104-c.x)*0.07*k;c.y+=(y-c.y)*0.05*k;}});
@@ -481,7 +494,15 @@ function loop(ts){var dt=Math.min(40,ts-(loop.last||ts));loop.last=ts;var k=dt/1
  if(invuln<=0||Math.floor(t/80)%2===0){
   cx.save();cx.translate(104,ry+bob);cx.rotate(rot);cx.scale(1,1+fl);
   var im=img.tortue;if(im&&im.width){var ww=132,hh=ww*im.height/im.width;cx.drawImage(im,-ww/2,-hh/2,ww,hh)}
+  drawCost(costFor(starsTotal()));
   cx.restore()}
+ if(magnetT>0){cx.save();cx.globalAlpha=.25+.12*Math.sin(t/160);cx.strokeStyle='#8fe3d6';cx.lineWidth=2;
+  cx.beginPath();cx.arc(104,ry,86+Math.sin(t/300)*6,0,7);cx.stroke();cx.restore()}
+ if(shieldT>0){cx.save();var sa2=.30+.10*Math.sin(t/220);
+  var bg3=cx.createRadialGradient(90,ry-26,8,104,ry,74);bg3.addColorStop(0,'rgba(255,255,255,'+(sa2*0.9)+')');bg3.addColorStop(.55,'rgba(150,225,255,'+(sa2*0.35)+')');bg3.addColorStop(1,'rgba(120,210,255,'+(sa2*0.5)+')');
+  cx.fillStyle=bg3;cx.beginPath();cx.arc(104,ry,72,0,7);cx.fill();
+  cx.strokeStyle='rgba(255,255,255,.85)';cx.lineWidth=2;cx.beginPath();cx.arc(104,ry,72,0,7);cx.stroke();
+  cx.strokeStyle='rgba(255,255,255,.6)';cx.lineWidth=3;cx.beginPath();cx.arc(104,ry,60,-2.4,-1.6);cx.stroke();cx.restore()}
  if(pop>0){cx.save();cx.globalAlpha=pop*0.55;cx.strokeStyle='#ffd166';cx.lineWidth=3;cx.beginPath();cx.arc(104,ry,(1-pop)*54+8,0,7);cx.stroke();cx.restore()}
  vign();hud();
  if(banner>0){banner-=dt;var al=Math.min(1,banner/600);
@@ -552,6 +573,7 @@ function miniFrame(dt,k){t+=0;MINI.msgT=Math.max(0,MINI.msgT-dt);MINI.shake=Math
  var by=H-196,bw=Math.min(150,W*0.40),bh=126;
  drawBin(W*0.28,by,bw,bh,'#2f9e6f','VÉGÉTAL',!MINI.lid||MINI.fly?false:true);
  drawBin(W*0.72,by,bw,bh,'#8d9aa3','TOUT-VENANT',false);
+ if(MINI.lid>0){var bx0=MINI.fly&&MINI.fly.b===1?W*0.72:W*0.28;for(var sp2=0;sp2<8;sp2++){var an2=t/300+sp2*0.79,rr2=18+Math.sin(t/200+sp2)*16;cx.globalAlpha=Math.min(1,MINI.lid);cx.fillStyle='#ffe9a8';cx.beginPath();cx.arc(bx0+Math.cos(an2)*rr2,H-210+Math.sin(an2)*rr2*0.5,2.6,0,7);cx.fill()}cx.globalAlpha=1}
  cx.fillStyle='rgba(255,255,255,.75)';cx.font='600 10.5px system-ui';cx.textAlign='center';
  cx.fillText('épluchures, feuilles, coques',W*0.28,H-58);cx.fillText('plastique, métal, sacs',W*0.72,H-58);
  if(MINI.msgT>0){var al=Math.min(1,MINI.msgT/300);cx.globalAlpha=al;
@@ -560,17 +582,17 @@ function miniFrame(dt,k){t+=0;MINI.msgT=Math.max(0,MINI.msgT-dt);MINI.shake=Math
  cx.restore()}
 function loseLife(){if(gentle)return;lives--;invuln=1000;shake=9;if(lives<=0)end()}
 var ARR={t:0,dur:4200,lv:1,s:1};var FIN={on:false,t:0};function finishSeq(){if(FIN.on)return;FIN.on=true;FIN.t=0; var f=document.getElementById('fade');if(f)setTimeout(function(){f.style.opacity=.92},260)}
-function win(){if(state!=='play')return;state='arrivee';var s=Math.max(1,lives);
+function win(){if(state!=='play')return;state='arrivee';var s=Math.max(1,lives);var oc=costFor(starsTotal());
  if(!PR.st[LV]||PR.st[LV]<s)PR.st[LV]=s;
  if(LV+1>PR.max&&LV<NL)PR.max=LV+1;savePR();
  total+=score;if(total>best){best=total;localStorage.setItem('fenua_best2',total)}
- ARR.t=0;ARR.lv=LV;ARR.s=s;ARR.lives=lives;loadPhoto(LV);ui.style.display='none'; var f=document.getElementById('fade');if(f)setTimeout(function(){f.style.opacity=0},90);
+ ARR.newCost=(costFor(starsTotal())>oc)?costFor(starsTotal()):0;ARR.t=0;ARR.lv=LV;ARR.s=s;ARR.lives=lives;ARR.newCost=(costFor(starsTotal())>c0)?costFor(starsTotal()):0;loadPhoto(LV);ui.style.display='none'; var f=document.getElementById('fade');if(f)setTimeout(function(){f.style.opacity=0},90);
  try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}
 }
 function winCard(){state='win';ui.style.display='flex';var s=ARR.s,lives=ARR.lives;
  ui.innerHTML='<div class="card won"><div style="font-size:40px;letter-spacing:8px;color:#ffd166;filter:drop-shadow(0 6px 18px rgba(255,209,102,.45))">'+'★'.repeat(s)+'☆'.repeat(3-s)+'</div>'+
  '<h1>'+ISL[LV-1]+'<span>île franchie</span></h1>'+
- '<p style="opacity:.85">'+got+' / '+goal+' tiare · '+lives+' cœur'+(lives>1?'s':'')+' gardé'+(lives>1?'s':'')+'<br>'+ARCH[LV-1]+'</p>'+
+(ARR.newCost?'<p style="color:#b06a12;font-weight:800">Nouveau costume : '+COST[ARR.newCost].n+'</p>':'')+'<p style="opacity:.85">'+got+' / '+goal+' tiare · '+lives+' cœur'+(lives>1?'s':'')+' gardé'+(lives>1?'s':'')+'<br>'+ARCH[LV-1]+'</p>'+
  (LV<NL?(LV%5===0?'<button class="main" onclick="startMini(Math.floor(LV/5))">Mini-jeu environnement</button>':'<button class="main" onclick="next()">Étape suivante : '+ISL[LV]+'</button>'):'<p><b>Les '+NL+' étapes sont franchies.</b></p>')+
  '<button onclick="again()">Rejouer cette étape</button>'+
  ((LV>=NL)?'<button class="main" onclick="startCine(\'fin\',\'Le coucher du soleil\',\'120 étapes, cinq archipels, un seul océan\',function(){menu()})">Voir le coucher de soleil</button>':'')+'<button onclick="menu()">Menu</button></div>'}
@@ -869,7 +891,7 @@ ui.innerHTML='<div class="card">'+'<div class="hero"><img src="'+HERO+'" alt="La
 '<button class="main" onclick="cont()">'+(PR.max>1?'Continuer · '+ISL[PR.max-1]+' ('+PR.max+'/'+NL+')':'Jouer')+'</button>'+
 (PR.max>1?'<button onclick="start(false)">Reprendre depuis l\'étape 1</button>':'')+
 '<button onclick="defi()">Défier un ami</button>'+'<button onclick="showRank()">Classement</button>'+
-'<div class="chips"><span class="chip">Score <b>'+total+'</b></span><span class="chip">Record <b>'+best+'</b></span><span class="chip">★ <b>'+s+'</b></span></div>'+
+'<div class="chips"><span class="chip">Score <b>'+total+'</b></span><span class="chip">Record <b>'+best+'</b></span><span class="chip">★ <b>'+s+'</b></span><span class="chip">Costume <b>'+COST[costFor(s)].n+'</b></span></div>'+
 '<div class="hint">Touche pour monter, relâche pour descendre.<br>Attrape les tiare, évite bateaux, filets et hameçons.</div></div>';
 drawLagoon()}
 function rankLoad(){try{return JSON.parse(localStorage.getItem('fenua_class')||'[]')}catch(e){return []}}
@@ -886,7 +908,7 @@ function rankAdd(){var n=document.getElementById('rknm').value.trim(),sc=parseIn
 if(!n||!isFinite(sc))return;var r=rankLoad(),seen=false;
 for(var i=0;i<r.length;i++){if(r[i].n.toLowerCase()===n.toLowerCase()){r[i].s=sc;seen=true}}
 if(!seen)r.push({n:n,s:sc});r.sort(function(a,b){return b.s-a.s});rankSave(r);closeRank();showRank()}
-function cont(){reset(false,PR.max)}
+function cont(){if(!localStorage.getItem('fenua_intro_v1')){startCine('intro','Le grand voyage','Chapitre 1 · Société, la mer des îles',function(){try{localStorage.setItem('fenua_intro_v1','1')}catch(e){}reset(false,PR.max)});return}reset(false,PR.max)}
 function defi(){var u=location.origin+location.pathname+'#defi='+total;
  try{navigator.clipboard.writeText('Je suis à '+total+' points sur FENUA, la tortue et les îles : '+u)}catch(e){}
  var d=document.createElement('textarea');d.value=u;document.body.appendChild(d);d.select();
