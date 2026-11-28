@@ -498,65 +498,65 @@ function loop(ts){var dt=Math.min(40,ts-(loop.last||ts));loop.last=ts;var k=dt/1
  }catch(err){if(!loop.e){loop.e=1;try{console.log('fenua',err)}catch(x){}}}
  requestAnimationFrame(loop)}
 
-function startMini(n){state='mini';MINI={type:n%3,items:[],round:0,ok:0,time:n%3===0?0:30,bins:[],spot:[]};
- if(MINI.type===0){newTri()}
- else if(MINI.type===1){for(var i=0;i<8;i++)MINI.items.push({x:40+Math.random()*(W-80),y:150+Math.random()*(H-330),r:16+Math.random()*8,ph:Math.random()*7,kind:i%3,dead:false})}
- else {for(var j=0;j<6;j++)MINI.spot.push({x:52+Math.random()*(W-104),y:200+Math.random()*(H-380),on:false})}
- ui.style.display='none'}
-function newTri(){MINI.cat=Math.floor(Math.random()*3);MINI.round++}
-function miniTap(mx,my){
- if(MINI.type===0){var hit=-1;for(var i=0;i<3;i++){var bx=W/2-150+i*100;if(mx>bx&&mx<bx+92&&my>H-150&&my<H-70)hit=i}
-  if(hit<0)return;if(hit===MINI.cat)MINI.ok++;if(MINI.round>=5){endMini(MINI.ok>=4)}else newTri()}
- else if(MINI.type===1){MINI.items.forEach(function(o){if(!o.dead&&Math.hypot(o.x-mx,o.y-my)<o.r+16){o.dead=true;MINI.ok++}});
-  if(MINI.items.length&&MINI.items.every(function(o){return o.dead}))endMini(true)}
- else {MINI.spot.forEach(function(s2){if(!s2.on&&Math.hypot(s2.x-mx,s2.y-my)<26){s2.on=true;MINI.ok++}});
-  if(MINI.spot.every(function(s2){return s2.on}))endMini(true)}}
+var TDEF=[{k:'peel',b:0,n:'épluchure de banane',why:'elle retourne à la terre'},{k:'leaf',b:0,n:'feuille de palmier',why:'elle nourrit le sol'},{k:'coco',b:0,n:'coque de coco',why:'c’est du végétal'},{k:'bot',b:1,n:'bouteille en plastique',why:'le plastique part au bac gris'},{k:'can',b:1,n:'canette',why:'le métal va avec les ordures'},{k:'bag',b:1,n:'sac plastique',why:'jamais dans la nature'}];
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function startMini(n){state='mini';var q=shuffle(TDEF.slice());
+ MINI={type:0,list:q,idx:0,ok:0,msg:'',msgT:0,fly:null,shake:0,lid:0,open:0};
+ ui.style.display='none';if(voixOn)setTimeout(function(){if(state==='mini')dire('Le tri des déchets. Choisis le bon bac : le vert pour le végétal, le gris pour le reste.')},300)}
+function miniItem(){return MINI.list[MINI.idx]||null}
+function miniTap(mx,my){if(state!=='mini'||MINI.fly)return;
+ var by0=H-196;if(my<by0)return;var left=(mx<W/2);var bin=left?0:1;var it=miniItem();if(!it)return;
+ if(bin===it.b){MINI.ok++;MINI.msg='Oui ! '+it.why;MINI.msgT=1400;MINI.fly={x:W/2,y:H*0.38,t:0,b:bin};
+  MINI.lid=1;if(voixOn)dire(it.why)}
+ else{MINI.msg='Non : '+it.n+', '+it.why;MINI.msgT=1600;MINI.shake=10}}
 function endMini(ok){if(ok){total+=50;bonusLives=1}
  ui.style.display='flex';
  ui.innerHTML='<div class="card"><div style="font-size:40px;color:#ffd166">'+(ok?'★':'☆')+'</div>'+
- '<h1>Mini-jeu<span>environnement</span></h1>'+
- '<p style="opacity:.85">'+(ok?'Bien joué : +50 points et un cœur bonus pour la prochaine île.':'Raté de peu, on retente à la prochaine étape.')+'</p>'+
+ '<h1>Le tri<span>geste pour le lagon</span></h1>'+
+ '<p style="opacity:.9">'+(ok?'Bien trié : +50 points et un cœur bonus.':'Presque : on réessaiera à la prochaine étape.')+'</p>'+
+ '<p style="opacity:.85;font-size:14px">Au Fenua, un sac plastique met des siècles à disparaître. Trier, c’est éviter qu’il finisse dans le lagon.</p>'+
  '<button class="main" onclick="goNext()">Continuer</button></div>'}
 function goNext(){if(LV<NL)showMap(LV+1);else {state='over';menu()}}
-function miniFrame(dt,k){
- t+=0;
- if(MINI.type!==0){MINI.time-=dt/1000;if(MINI.time<=0){endMini(false);return}}
+function drawBin(x,y,w,hh,col,lab,open){cx.save();
+ cx.fillStyle='rgba(0,40,55,.22)';cxp(x-w/2+4,y+6,w,hh,14);cx.fill();
+ var g1=cx.createLinearGradient(x-w/2,0,x+w/2,0);g1.addColorStop(0,col);g1.addColorStop(.45,'#ffffff33');g1.addColorStop(1,col);
+ cx.fillStyle=col;cxp(x-w/2,y,w,hh,14);cx.fill();
+ cx.fillStyle='rgba(255,255,255,.18)';cxp(x-w/2+7,y+8,w-14,hh*0.5,9);cx.fill();
+ cx.save();cx.translate(x-w/2,y);cx.rotate(open?-0.5:0);cx.fillStyle=col;cxp(0,-12,w,14,6);cx.fill();
+ cx.fillStyle='rgba(0,0,0,.18)';cxp(0,-4,w,5,3);cx.fill();cx.restore();
+ cx.fillStyle='#fff';cx.font='800 11px system-ui';cx.textAlign='center';cx.fillText(lab,x,y+hh*0.58);
+ cx.restore()}
+function drawTrash(k,x,y,s){cx.save();cx.translate(x,y);cx.scale(s,s);
+ if(k==='peel'){cx.strokeStyle='#f2c14e';cx.lineWidth=9;cx.lineCap='round';cx.beginPath();cx.arc(0,0,17,-2.5,0.9);cx.stroke();cx.strokeStyle='#d9a12f';cx.lineWidth=3;cx.beginPath();cx.arc(0,0,17,-2.5,0.9);cx.stroke()}
+ else if(k==='leaf'){cx.fillStyle='#2f9e6f';cx.beginPath();cx.moveTo(-26,10);cx.quadraticCurveTo(-6,-22,24,-8);cx.quadraticCurveTo(2,20,-26,10);cx.fill();cx.strokeStyle='#1c6b4a';cx.lineWidth=2;cx.beginPath();cx.moveTo(-26,10);cx.lineTo(18,-4);cx.stroke()}
+ else if(k==='coco'){cx.fillStyle='#7a5230';cx.beginPath();cx.arc(0,0,22,0,7);cx.fill();cx.fillStyle='#5a3a1f';cx.beginPath();cx.arc(-6,-4,7,0,7);cx.fill();cx.fillStyle='#f7f3e8';cx.beginPath();cx.arc(8,2,9,0,7);cx.fill()}
+ else if(k==='bot'){cx.fillStyle='#d8eef5';cxp(-9,-24,18,34,6);cx.fill();cx.fillStyle='#8fd0e0';cxp(-9,-24,18,10,5);cx.fill();cx.fillStyle='#2f9e6f';cxp(-9,-6,18,10,3);cx.fill();cx.fillStyle='#d8eef5';cxp(-6,-34,12,10,3);cx.fill()}
+ else if(k==='can'){cx.fillStyle='#c9d3d8';cxp(-11,-22,22,40,7);cx.fill();cx.fillStyle='#e8eef1';cxp(-6,-22,7,40,4);cx.fill();cx.fillStyle='#ff6b57';cxp(-11,-3,22,9,2);cx.fill()}
+ else if(k==='bag'){cx.fillStyle='#e8e2cf';cx.beginPath();cx.moveTo(-14,-24);cx.lineTo(14,-24);cx.lineTo(20,22);cx.lineTo(-20,22);cx.closePath();cx.fill();cx.strokeStyle='#c9bd9a';cx.lineWidth=2;cx.stroke();cx.beginPath();cx.arc(-7,-27,5,0,7);cx.arc(7,-27,5,0,7);cx.stroke()}
+ cx.restore()}
+function miniFrame(dt,k){t+=0;MINI.msgT=Math.max(0,MINI.msgT-dt);MINI.shake=Math.max(0,MINI.shake-dt/30);MINI.lid=Math.max(0,MINI.lid-dt/500);
+ if(MINI.fly){MINI.fly.t+=dt;if(MINI.fly.t>420){MINI.fly=null;MINI.idx++;if(MINI.idx>=MINI.list.length){endMini(MINI.ok>=5);return}}}
  bg();veil();
- cx.save();
- cx.fillStyle='rgba(3,25,35,.62)';cxp(16,16,W-32,58,18);cx.fill();
- cx.textAlign='center';cx.fillStyle='#eaf6ff';cx.font='700 15px system-ui';
- var titres=['TRI DES DÉCHETS','NETTOYAGE DU LAGON','PLANTATION DE CORAIL'];
- cx.fillText(titres[MINI.type],W/2,38);
- cx.fillStyle='#9fd8ec';cx.font='600 12px system-ui';
- if(MINI.type===0)cx.fillText('Touche la bonne poubelle · '+MINI.round+'/5',W/2,58);
- else cx.fillText(MINI.ok+' / '+(MINI.type===1?8:6)+' · '+Math.max(0,Math.ceil(MINI.time))+' s',W/2,58);
- if(MINI.type===0){
-  var cols=['#2f9e6f','#8a6b3f','#5a7fb5'],noms=['PLASTIQUE','NATUREL','MÉTAL'];
-  for(var i=0;i<3;i++){var bx=W/2-150+i*100;
-   cx.fillStyle=cols[i];cxp(bx,H-150,92,80,14);cx.fill();
-   cx.fillStyle='#fff';cx.font='700 10px system-ui';cx.textAlign='center';
-   cx.fillText(noms[i],bx+46,H-105)}
-  var sy=H*0.33+Math.sin(t*0.003)*4;
-  cx.fillStyle='rgba(255,255,255,.92)';cxp(W/2-46,sy-46,92,92,46);cx.fill();
-  cx.fillStyle='#113';cx.font='800 34px system-ui';cx.textAlign='center';
-  cx.fillText(['🥤','🍃','🥫'][MINI.cat],W/2,sy+12);
-  cx.fillStyle='#fff';cx.font='700 13px system-ui';
-  cx.fillText(['bouteille','feuille de palmier','boîte'][MINI.cat],W/2,sy+70)}
- else if(MINI.type===1){
-  MINI.items.forEach(function(o){if(o.dead)return;var yy=o.y+Math.sin(t*0.002+o.ph)*5;
-   cx.save();cx.fillStyle=['#e8e2cf','#cfd8dc','#d8c9a3'][o.kind];
-   cxp(o.x-16,yy-10,32,20,6);cx.fill();
-   cx.strokeStyle='rgba(0,0,0,.25)';cx.lineWidth=1.5;cx.stroke();cx.restore()});
-  cx.fillStyle='#9fd8ec';cx.font='600 12px system-ui';cx.textAlign='center';
-  cx.fillText('Touche les déchets flottants',W/2,H-40)}
- else {
-  MINI.spot.forEach(function(s2){
-   if(s2.on){cx.fillStyle='#ff8f7d';for(var a=0;a<5;a++){var an=a/5*6.283;
-     cx.beginPath();cx.arc(s2.x+Math.cos(an)*9,s2.y+Math.sin(an)*9,5,0,7);cx.fill()}}
-   else{cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=2;cx.setLineDash([4,5]);
-     cx.beginPath();cx.arc(s2.x,s2.y,14,0,7);cx.stroke();cx.setLineDash([])}});
-  cx.fillStyle='#9fd8ec';cx.font='600 12px system-ui';cx.textAlign='center';
-  cx.fillText('Touche les cercles pour planter',W/2,H-40)}
+ cx.save();cx.translate(0,MINI.shake?Math.sin(t/28)*4:0);
+ cx.fillStyle='rgba(3,25,35,.66)';cxp(16,16,W-32,62,18);cx.fill();
+ cx.textAlign='center';cx.fillStyle='#eaf6ff';cx.font='800 16px system-ui';cx.fillText('LE TRI DES DÉCHETS',W/2,42);
+ cx.fillStyle='#9fd8ec';cx.font='600 12px system-ui';cx.fillText('Dans quel bac ?  '+Math.min(MINI.idx+1,MINI.list.length)+' / '+MINI.list.length,W/2,64);
+ var it=miniItem();
+ if(it&&!MINI.fly){var bob=Math.sin(t/500)*5;
+  cx.fillStyle='rgba(255,255,255,.94)';cxp(W/2-62,H*0.30+bob-58,124,116,26);cx.fill();cx.strokeStyle='rgba(255,255,255,.9)';cx.lineWidth=1.6;cxp(W/2-62,H*0.30+bob-58,124,116,26);cx.stroke();
+  drawTrash(it.k,W/2,H*0.30+bob,1.35);
+  cx.fillStyle='#0b4a58';cx.font='700 13px system-ui';cx.textAlign='center';cx.fillText(it.n,W/2,H*0.30+bob+84)}
+ if(MINI.fly){var p=Math.min(1,MINI.fly.t/420),e=ease(p);
+  var tx=MINI.fly.b===0?W*0.28:W*0.72,ty=H-160;
+  drawTrash(it?it.k:'peel',W/2+(tx-W/2)*e,H*0.38+(ty-H*0.38)*e,1.35*(1-0.45*e))}
+ var by=H-196,bw=Math.min(150,W*0.40),bh=126;
+ drawBin(W*0.28,by,bw,bh,'#2f9e6f','VÉGÉTAL',!MINI.lid||MINI.fly?false:true);
+ drawBin(W*0.72,by,bw,bh,'#8d9aa3','TOUT-VENANT',false);
+ cx.fillStyle='rgba(255,255,255,.75)';cx.font='600 10.5px system-ui';cx.textAlign='center';
+ cx.fillText('épluchures, feuilles, coques',W*0.28,H-58);cx.fillText('plastique, métal, sacs',W*0.72,H-58);
+ if(MINI.msgT>0){var al=Math.min(1,MINI.msgT/300);cx.globalAlpha=al;
+  cx.fillStyle='rgba(3,25,35,.72)';cxp(20,H-232,W-40,44,14);cx.fill();
+  cx.fillStyle='#ffe6b8';cx.font='700 12.5px system-ui';cx.fillText(MINI.msg,W/2,H-205);cx.globalAlpha=1}
  cx.restore()}
 function loseLife(){if(gentle)return;lives--;invuln=1000;shake=9;if(lives<=0)end()}
 var ARR={t:0,dur:4200,lv:1,s:1};var FIN={on:false,t:0};function finishSeq(){if(FIN.on)return;FIN.on=true;FIN.t=0; var f=document.getElementById('fade');if(f)setTimeout(function(){f.style.opacity=.92},260)}
