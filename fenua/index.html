@@ -157,8 +157,9 @@ cv.addEventListener('pointerdown',function(e){e.preventDefault();
  if(state==='menu'){var rr2=cv.getBoundingClientRect(),mx2=(e.clientX-rr2.left)*W/rr2.width,my2=(e.clientY-rr2.top)*H/rr2.height;
   if(mx2>ME.x&&mx2<ME.x+ME.w&&my2>ME.y&&my2<ME.y+ME.h){cont()}return}
  if(state==='arrivee'){ARR.t=ARR.dur+1;return}
- if(state==='map'){if(MAP.t>400&&my>H-70){voixOn=true;dire(sayFor(MAP.to));return}
-  if(MAP.t>500&&MAP.dur<99999&&!speaking()){MAP.dur=999999;try{window.speechSynthesis.cancel()}catch(e){};reset(gentle,MAP.to)}return}
+ if(state==='map'){if(my>H-104&&my<H-64){voixOn=!voixOn;if(voixOn)dire(sayFor(MAP.to));else try{window.speechSynthesis.cancel()}catch(e){}return}
+  if(my>H-62){try{window.speechSynthesis.cancel()}catch(e){};reset(gentle,MAP.to);return}
+  return}
  var r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*W/r.width,my=(e.clientY-r.top)*H/r.height;
  if(state==='mini'){miniTap(mx,my);return}
  lift=true},{passive:false});
@@ -743,13 +744,20 @@ function mapFrame(dt){MAP.t+=dt;var p=Math.min(1,MAP.t/MAP.dur),e=ease(p);
  cx.globalAlpha=1;
  cx.textAlign='center';cx.fillStyle='rgba(22,74,86,.55)';cx.font='600 12px system-ui';
  cx.fillText('Étape '+MAP.from+' → '+MAP.to,W/2,H-78);
- cx.fillStyle=voixOn?'#0f8f7a':'#8aa5ad';cxx(px,H-62,pw,34,17);cx.fill();
- cx.fillStyle='#ffffff';cx.font='800 14px system-ui';
- cx.fillText(voixOn?'🔊  Écouter le récit':'🔇  Voix coupée',W/2,H-40);
- cx.fillStyle='rgba(22,74,86,.5)';cx.font='600 11px system-ui';
- cx.fillText(speaking()?'le récit se termine…':'appuie ailleurs pour passer',W/2,H-16);
+ cx.fillStyle=voixOn?'#0f8f7a':'#8aa5ad';cxx(px,H-100,pw,32,16);cx.fill();
+ cx.fillStyle='#ffffff';cx.font='800 13.5px system-ui';
+ cx.fillText(voixOn?'🔊  Écouter le récit':'🔇  Voix coupée',W/2,H-79);
+ var nb=cx.createLinearGradient(0,H-62,0,H-16);
+ nb.addColorStop(0,'#ffd08a');nb.addColorStop(.45,'#ff9b52');nb.addColorStop(1,'#ff5f33');
+ cx.save();cx.shadowColor='rgba(255,95,51,.45)';cx.shadowBlur=18;cx.shadowOffsetY=6;
+ cx.fillStyle=nb;cxx(px,H-62,pw,46,23);cx.fill();cx.restore();
+ cx.fillStyle='rgba(255,255,255,.35)';cxx(px+6,H-57,pw-12,16,8);cx.fill();
+ cx.fillStyle='#ffffff';cx.font='800 19px system-ui';
+ cx.fillText('Suiv.  ▶',W/2,H-31);
+ cx.fillStyle='rgba(22,74,86,.45)';cx.font='600 10.5px system-ui';
+ cx.fillText('prends ton temps',W/2,H-6);
  cx.restore();
- if(MAP.t>MAP.dur+2400&&!speaking()){MAP.dur=999999;reset(gentle,MAP.to)}}
+}
 function next(){showMap(Math.min(NL,LV+1))}
 function again(){reset(gentle,LV)}
 function soft(){reset(true,LV)}
