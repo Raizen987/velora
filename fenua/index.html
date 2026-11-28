@@ -148,7 +148,7 @@ function isBonus(){return LV>NL-NB}
 function bgKey(){if(isBonus()){var b=LV-(NL-NB);return b===2?'s2':'s0'}var a=ARCH[LV-1];if(a.indexOf('Tuamotu')>=0||a.indexOf('Gambier')>=0)return 's1';if(a.indexOf('Marquises')>=0||a.indexOf('Australes')>=0)return 's2';return 's0'}
 function savePR(){localStorage.setItem('fenua_tortue_v4',JSON.stringify(PR))}
 function goalFor(l){return Math.min(60,20+Math.round(l*0.9))}
-function reset(g,lv,skip){gentle=!!g;LV=lv||LV;goal=goalFor(LV);lives=3+bonusLives;bonusLives=0;got=0;invuln=0;score=0;y=340;ry=340;vy=0;rot=0;obs=[];flo=[];itms=[];shieldT=0;magnetT=0;t=0;buildBG();ui.style.display='none';ui.className='';banner=0;INTRO.t=0;state=skip?'play':'intro'}
+function reset(g,lv,skip){gentle=!!g;var nl=lv||LV;if(!skip&&nl>1){var g1=(ARCH[nl-2]||'').split(' · ')[0],g2=(ARCH[nl-1]||'').split(' · ')[0];if(g1&&g2&&g1!==g2){startCine('arch',g2,'Chapitre '+((CHAP[g2]||1))+' du voyage',function(){reset(gentle,nl,true)});return}}LV=nl;goal=goalFor(LV);lives=3+bonusLives;bonusLives=0;got=0;invuln=0;score=0;y=340;ry=340;vy=0;rot=0;obs=[];flo=[];itms=[];shieldT=0;magnetT=0;t=0;buildBG();ui.style.display='none';ui.className='';banner=0;INTRO.t=0;state=skip?'play':'intro'}
 var lift=false;
 function tap(){if(state!=='play')return;lift=true;setTimeout(function(){lift=false},110)}
 window.addEventListener('keydown',function(e){if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();lift=true}});
@@ -157,6 +157,7 @@ cv.addEventListener('pointerdown',function(e){e.preventDefault();
  var r0=cv.getBoundingClientRect(),mx0=(e.clientX-r0.left)*W/r0.width,my0=(e.clientY-r0.top)*H/r0.height,mx=mx0,my=my0;
  if(state==='menu'){var rr2=cv.getBoundingClientRect(),mx2=(e.clientX-rr2.left)*W/rr2.width,my2=(e.clientY-rr2.top)*H/rr2.height;
   if(mx2>ME.x&&mx2<ME.x+ME.w&&my2>ME.y&&my2<ME.y+ME.h){cont()}return}
+ if(state==='cine'){if(CIN.t>700)endCine();return}
  if(state==='intro'){if(INTRO.t>320){state='play';t=0;y=340;ry=340;vy=0}return}
  if(state==='arrivee'){ARR.t=ARR.dur+1;return}
  if(state==='map'){if(my>H-104&&my<H-64){voixOn=!voixOn;if(voixOn)dire(sayFor(MAP.to));else try{window.speechSynthesis.cancel()}catch(e){}return}
@@ -424,6 +425,7 @@ function loop(ts){var dt=Math.min(40,ts-(loop.last||ts));loop.last=ts;var k=dt/1
    localStorage.setItem('fenua_objets',JSON.stringify(OBJ));pop=1;return false}
   return true});if(pop>0)pop-=dt*0.005;
  if(state==='mini'){miniFrame(dt,k);requestAnimationFrame(loop);return}
+ if(state==='cine'){try{cineFrame(dt)}catch(e){}requestAnimationFrame(loop);return}
  if(state==='intro'){try{introFrame(dt)}catch(e){}requestAnimationFrame(loop);return}
  if(state==='arrivee'){try{arrFrame(dt)}catch(e){}requestAnimationFrame(loop);return}
  if(state==='map'){mapFrame(dt);requestAnimationFrame(loop);return}
@@ -568,7 +570,7 @@ function winCard(){state='win';ui.style.display='flex';var s=ARR.s,lives=ARR.liv
  '<p style="opacity:.85">'+got+' / '+goal+' tiare · '+lives+' cœur'+(lives>1?'s':'')+' gardé'+(lives>1?'s':'')+'<br>'+ARCH[LV-1]+'</p>'+
  (LV<NL?(LV%5===0?'<button class="main" onclick="startMini(Math.floor(LV/5))">Mini-jeu environnement</button>':'<button class="main" onclick="next()">Étape suivante : '+ISL[LV]+'</button>'):'<p><b>Les '+NL+' étapes sont franchies.</b></p>')+
  '<button onclick="again()">Rejouer cette étape</button>'+
- '<button onclick="menu()">Menu</button></div>'}
+ ((LV>=NL)?'<button class="main" onclick="startCine(\'fin\',\'Le coucher du soleil\',\'120 étapes, cinq archipels, un seul océan\',function(){menu()})">Voir le coucher de soleil</button>':'')+'<button onclick="menu()">Menu</button></div>'}
 var SANDG=null;
 function sandInit(){SANDG=[];for(var i=0;i<420;i++){var yy=H*0.615+Math.pow(Math.random(),0.62)*H*0.385;var dp=(yy-H*0.615)/(H*0.385);SANDG.push({x:Math.random()*W,y:yy,r:0.45+dp*1.7,a:0.04+dp*0.16})}}
 function shoreY(x){return H*0.615+Math.sin(x/95)*9+Math.sin(x/37+1.2)*3.5}
@@ -812,6 +814,32 @@ function introFrame(dt){INTRO.t+=dt;var T=INTRO.t;
  cx.fillText('C’est parti  ▶',W/2,H-44);
  cx.fillStyle='rgba(255,255,255,.85)';cx.font='600 11px system-ui';
  cx.fillText('Maintiens l’écran pour monter',W/2,H-12)}
+var CIN={on:false,mode:'intro',t:0,cb:null,lab:'',sub:''};
+var CHAP={'Société':1,'Societe':1,'Marquises':2,'Tuamotu':3,'Australes':4,'Gambier':5,'Bonus':6};
+function startCine(mode,lab,sub,cb){CIN.on=true;CIN.mode=mode;CIN.t=0;CIN.lab=lab||'';CIN.sub=sub||'';CIN.cb=cb||null;state='cine';ui.style.display='none';}
+function endCine(){CIN.on=false;var f=CIN.cb;CIN.cb=null;if(f){f()}else{menu()}}
+function hill(x,w,hh,col,op){cx.save();cx.globalAlpha=(op===undefined?1:op);cx.fillStyle=col;cx.beginPath();cx.moveTo(x-w/2,0);cx.quadraticCurveTo(x-w*0.22,-hh,x,-hh);cx.quadraticCurveTo(x+w*0.22,-hh,x+w/2,0);cx.closePath();cx.fill();cx.restore()}
+function coco(x,y,s,col){cx.save();cx.translate(x,y);cx.scale(s,s);cx.strokeStyle=col;cx.lineWidth=1.8;cx.lineCap='round';cx.beginPath();cx.moveTo(0,0);cx.quadraticCurveTo(-3,-14,-7,-24);cx.stroke();cx.fillStyle=col;var i,a;for(i=0;i<5;i++){a=-2.6+i*0.7;cx.save();cx.translate(-7,-24);cx.rotate(a);cx.beginPath();cx.ellipse(11,0,12,3.4,0,0,7);cx.fill();cx.restore()}cx.restore()}
+function cineFrame(dt){CIN.t+=dt;var T=CIN.t,fin=(CIN.mode==='fin');var sky=cx.createLinearGradient(0,0,0,H);
+if(fin){sky.addColorStop(0,'#241046');sky.addColorStop(.3,'#6b3070');sky.addColorStop(.52,'#d2597a');sky.addColorStop(.64,'#ff9a5c');sky.addColorStop(.7,'#ffd9a0')}else{sky.addColorStop(0,'#8ed6ee');sky.addColorStop(.42,'#c6ecf1');sky.addColorStop(.6,'#ffe8c6');sky.addColorStop(.7,'#ffd7a8')}
+cx.fillStyle=sky;cx.fillRect(0,0,W,H);
+if(fin){var st,sa;for(st=0;st<26;st++){sa=Math.min(1,(T-300)/1400);cx.globalAlpha=sa*(0.35+0.35*Math.abs(Math.sin(T/700+st)));cx.fillStyle='#fff';cx.beginPath();cx.arc((st*97)%W,20+(st*37)%(H*0.3),1+(st%2),0,7);cx.fill()}cx.globalAlpha=1}
+var sx=W*0.5,sy=(fin?H*0.565:H*0.30);var gl=cx.createRadialGradient(sx,sy,4,sx,sy,(fin?190:140));gl.addColorStop(0,(fin?'rgba(255,220,150,.95)':'rgba(255,246,205,.95)'));gl.addColorStop(.32,(fin?'rgba(255,150,90,.55)':'rgba(255,230,170,.45)'));gl.addColorStop(1,'rgba(255,220,150,0)');cx.fillStyle=gl;cx.fillRect(0,0,W,H);
+cx.fillStyle=(fin?'#ffe6b8':'#fffdf0');cx.beginPath();cx.arc(sx,sy,(fin?26:20),0,7);cx.fill();
+var c3,cw,cz,cy2;for(c3=0;c3<4;c3++){cw=70+c3*26;cz=((T*(0.01+c3*0.004)+c3*160)%(W+220))-110;cy2=H*0.12+c3*44;cx.globalAlpha=0.35;cx.fillStyle='#ffffff';cx.beginPath();cx.ellipse(cz,cy2,cw,14,0,0,7);cx.fill();cx.beginPath();cx.ellipse(cz+cw*0.45,cy2-9,cw*0.55,11,0,0,7);cx.fill();cx.globalAlpha=1}
+var seaY=H*0.66;var sg=cx.createLinearGradient(0,seaY-8,0,H);if(fin){sg.addColorStop(0,'#ffb079');sg.addColorStop(.35,'#c9617a');sg.addColorStop(1,'#3b1c4e')}else{sg.addColorStop(0,'#57c4d8');sg.addColorStop(.4,'#1d9fbc');sg.addColorStop(1,'#0a5f79')}cx.fillStyle=sg;cx.fillRect(0,seaY,W,H-seaY);
+cx.save();cx.strokeStyle='rgba(255,255,255,.35)';cx.lineWidth=1.3;var w3,yy,xx,oy;for(w3=0;w3<10;w3++){yy=seaY+12+w3*13;cx.globalAlpha=0.3-w3*0.02;cx.beginPath();for(xx=0;xx<=W;xx+=12){oy=Math.sin(xx/55+T/700+w3*0.8)*2.2;if(xx===0){cx.moveTo(xx,yy+oy)}else{cx.lineTo(xx,yy+oy)}}cx.stroke()}cx.restore();cx.globalAlpha=1;
+var rise=Math.min(1,T/1500);var isl,ix,iw,ih;for(isl=0;isl<4;isl++){ix=W*(0.16+isl*0.23);iw=W*(0.20+((isl*7)%3)*0.05);ih=(58+((isl*13)%3)*26)*rise;cx.save();cx.translate(ix,seaY+6);hill(0,iw,ih,(fin?'#3a2049':'#1f7d80'),0.9);if(!fin){coco(-iw*0.16,-ih*0.86,0.8,'#12595e')}cx.restore()}
+var tx0=(CIN.mode==='intro'?(-70+Math.min(1,T/2600)*(W*0.52+70)):(W*0.54+Math.sin(T/1100)*16));var ty0=seaY+34+Math.sin(T/520)*5;
+if(img.tortue&&img.tortue.width){cx.save();cx.translate(tx0,ty0);cx.rotate(Math.sin(T/700)*0.05);cx.globalAlpha=0.22;cx.fillStyle='#032b3a';cx.beginPath();cx.ellipse(0,26,58,8,0,0,7);cx.fill();cx.globalAlpha=1;cx.drawImage(img.tortue,-52,-52,104,104);cx.restore()}
+var bd,bx,by;for(bd=0;bd<3;bd++){bx=((T*0.05+bd*W/3)%(W+60))-30;by=H*0.16+bd*30+Math.sin(T/600+bd)*8;cx.strokeStyle='rgba(255,255,255,.75)';cx.lineWidth=1.7;cx.beginPath();cx.moveTo(bx-7,by);cx.quadraticCurveTo(bx-2,by-5,bx,by);cx.quadraticCurveTo(bx+2,by-5,bx+7,by);cx.stroke()}
+var ap=Math.min(1,Math.max(0,(T-380)/520));cx.save();cx.globalAlpha=ap;cx.translate(0,(1-ap)*24);var cw2=W-52,cxl2=26,cy3=H*0.755,chh2=(fin?150:132);
+cx.fillStyle=(fin?'rgba(36,14,52,.82)':'rgba(255,253,246,.94)');cxp(cxl2,cy3,cw2,chh2,24);cx.fill();cx.strokeStyle=(fin?'rgba(255,214,160,.45)':'rgba(255,255,255,.9)');cx.lineWidth=1.6;cxp(cxl2,cy3,cw2,chh2,24);cx.stroke();cx.textAlign='center';
+cx.fillStyle=(fin?'#ffcf8f':'#c2761b');cx.font='800 11px system-ui';cx.fillText((fin?'FIN DU VOYAGE':(CIN.mode==='intro'?'PROLOGUE':'NOUVEAU CHAPITRE')),W/2,cy3+30);
+cx.fillStyle=(fin?'#fff3dc':'#0b4a58');cx.font='800 '+(CIN.lab.length>16?19:25)+'px system-ui';cx.fillText(CIN.lab,W/2,cy3+64);
+cx.fillStyle=(fin?'rgba(255,226,190,.85)':'#3d7b8a');cx.font='600 12px system-ui';cx.fillText(CIN.sub,W/2,cy3+88);cx.restore();
+if(T>1250){var ab=Math.min(1,(T-1250)/400);cx.globalAlpha=ab;var bg2=cx.createLinearGradient(0,H-64,0,H-18);bg2.addColorStop(0,'#63e3c1');bg2.addColorStop(1,'#0f9c86');cx.fillStyle=bg2;cxp(cxl2,H-64,cw2,46,23);cx.fill();cx.fillStyle='#fff';cx.font='800 18px system-ui';cx.fillText((fin?'Voir le classement  ▶':'Continuer  ▶'),W/2,H-34);cx.globalAlpha=1}
+cx.fillStyle='rgba(255,255,255,.62)';cx.font='600 10px system-ui';cx.fillText('appuie pour passer',W/2,H-6)}
 function next(){showMap(Math.min(NL,LV+1))}
 function again(){reset(gentle,LV,true)}
 function soft(){reset(true,LV,true)}
@@ -861,7 +889,7 @@ function defi(){var u=location.origin+location.pathname+'#defi='+total;
  var d=document.createElement('textarea');d.value=u;document.body.appendChild(d);d.select();
  try{document.execCommand('copy')}catch(e){}document.body.removeChild(d);
  alert('Lien copié : envoie-le par message à un ami.')}
-window.defi=defi;window.goNext=goNext;window.startMini=startMini;window.next=next;window.again=again;window.soft=soft;window.menu=menu;window.cont=cont;window.start=function(g){reset(g,1)};
+window.defi=defi;window.goNext=goNext;window.startMini=startMini;window.next=next;window.again=again;window.soft=soft;window.menu=menu;window.cont=cont;window.start=function(g){if(PR.max<=1){startCine('intro','Le grand voyage','Chapitre 1 · Société, la mer des îles',function(){reset(g,1)})}else{reset(g,1)}};
 menu();
 window.addEventListener('error',function(e){try{var d=document.createElement('div');d.style.cssText='position:fixed;left:10px;bottom:10px;right:10px;color:#fff;font:12px system-ui;background:rgba(0,0,0,.72);padding:10px;border-radius:10px;z-index:99';d.textContent='Erreur : '+(e.message||'inconnue');document.body.appendChild(d)}catch(x){}});
 requestAnimationFrame(loop);
