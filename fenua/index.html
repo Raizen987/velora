@@ -947,7 +947,7 @@ ui.innerHTML='<div class="card">'+'<div class="hero"><img src="'+HERO+'" alt="La
 '<div class="chips"><span class="chip">117 îles</span><span class="chip">3 étapes bonus</span></div>'+
 '<button class="main" onclick="cont()">'+(PR.max>1?'Continuer · '+ISL[PR.max-1]+' ('+PR.max+'/'+NL+')':'Jouer')+'</button>'+
 (PR.max>1?'<button onclick="start(false)">Reprendre depuis l\'étape 1</button>':'')+
-'<button onclick="defi()">Défier un ami</button>'+'<button onclick="showRank()">Classement</button>'+'<button onclick="showTenues()">Tenues</button>'+
+'<button onclick="defi()">Défier un ami</button>'+'<button onclick="showRank()">Classement</button>'+'<button onclick="showTenues()">Tenues</button>'+'<button onclick="playIntro()">Cinématique du début</button>'+
 '<div class="chips"><span class="chip">Score <b>'+total+'</b></span><span class="chip">Record <b>'+best+'</b></span><span class="chip">★ <b>'+s+'</b></span><span class="chip">Costume <b>'+COST[costFor(s)].n+'</b></span></div>'+
 '<div class="hint">Touche pour monter, relâche pour descendre.<br>Attrape les tiare, évite bateaux, filets et hameçons.</div></div>';
 drawLagoon()}
@@ -974,7 +974,9 @@ function rankAdd(){var n=document.getElementById('rknm').value.trim(),sc=parseIn
 if(!n||!isFinite(sc))return;var r=rankLoad(),seen=false;
 for(var i=0;i<r.length;i++){if(r[i].n.toLowerCase()===n.toLowerCase()){r[i].s=sc;seen=true}}
 if(!seen)r.push({n:n,s:sc});r.sort(function(a,b){return b.s-a.s});rankSave(r);closeRank();showRank()}
-function cont(){if(!localStorage.getItem('fenua_intro_v1')){startCine('intro','Le grand voyage','Chapitre 1 · Société, la mer des îles',function(){try{localStorage.setItem('fenua_intro_v1','1')}catch(e){}reset(false,PR.max)});return}reset(false,PR.max)}
+function cont(){if(PR.max<=1){startCine('intro','Le grand voyage','Chapitre 1 · Société, la mer des îles',function(){reset(false,PR.max)})}else{reset(false,PR.max)}}
+function playIntro(){startCine('intro','Le grand voyage','Chapitre 1 · Société, la mer des îles',function(){menu()})}
+function playFin(){startCine('fin','Le coucher du soleil','120 étapes, cinq archipels, un seul océan',function(){menu()})}
 function defi(){var u=location.origin+location.pathname+'#defi='+total;
  try{navigator.clipboard.writeText('Je suis à '+total+' points sur FENUA, la tortue et les îles : '+u)}catch(e){}
  var d=document.createElement('textarea');d.value=u;document.body.appendChild(d);d.select();
