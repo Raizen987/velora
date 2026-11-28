@@ -154,6 +154,7 @@ function tap(){if(state!=='play')return;lift=true;setTimeout(function(){lift=fal
 window.addEventListener('keydown',function(e){if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();lift=true}});
 window.addEventListener('keyup',function(e){if(e.code==='Space'||e.code==='ArrowUp')lift=false});
 cv.addEventListener('pointerdown',function(e){e.preventDefault();
+ var r0=cv.getBoundingClientRect(),mx0=(e.clientX-r0.left)*W/r0.width,my0=(e.clientY-r0.top)*H/r0.height,mx=mx0,my=my0;
  if(state==='menu'){var rr2=cv.getBoundingClientRect(),mx2=(e.clientX-rr2.left)*W/rr2.width,my2=(e.clientY-rr2.top)*H/rr2.height;
   if(mx2>ME.x&&mx2<ME.x+ME.w&&my2>ME.y&&my2<ME.y+ME.h){cont()}return}
  if(state==='intro'){if(INTRO.t>320){state='play';t=0;y=340;ry=340;vy=0}return}
@@ -161,7 +162,7 @@ cv.addEventListener('pointerdown',function(e){e.preventDefault();
  if(state==='map'){if(my>H-104&&my<H-64){voixOn=!voixOn;if(voixOn)dire(sayFor(MAP.to));else try{window.speechSynthesis.cancel()}catch(e){}return}
   if(my>H-62){try{window.speechSynthesis.cancel()}catch(e){};reset(gentle,MAP.to);return}
   return}
- var r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*W/r.width,my=(e.clientY-r.top)*H/r.height;
+ var r=r0;
  if(state==='mini'){miniTap(mx,my);return}
  lift=true},{passive:false});
 window.addEventListener('pointerup',function(){lift=false});
