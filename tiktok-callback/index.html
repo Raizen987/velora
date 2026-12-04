@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TikTok — autorisation</title>
+<style>body{font-family:system-ui,sans-serif;background:#0b0f14;color:#e8eef5;padding:24px;line-height:1.5}code{word-break:break-all;background:#151c24;padding:8px;display:block;border-radius:8px;margin-top:8px}</style></head>
+<body><h1>Autorisation TikTok</h1><p id="msg">Lecture des paramètres…</p><code id="out"></code>
+<script>
+var u=new URLSearchParams(location.search);
+var code=u.get("code")||"", state=u.get("state")||"", err=u.get("error")||"", desc=u.get("error_description")||"";
+document.getElementById("msg").textContent = err ? "Autorisation refusée." : "Autorisation reçue. Vous pouvez fermer cette page.";
+document.getElementById("out").textContent = "code=" + (code||"aucun") + "\nstate=" + (state||"aucun") + (err? "\nerror=" + err + " " + desc : "");
+</script></body></html>
