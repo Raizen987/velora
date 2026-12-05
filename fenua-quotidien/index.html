@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06222a">
+<title>Fenua Quotidien</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fenua">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon192.png">
+<link rel="icon" href="icon192.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:radial-gradient(120% 80% at 50% -10%,#0d3f4c 0%,#06222a 55%,#04171d 100%);color:#e9f4f3;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.45;min-height:100vh;padding-bottom:24px}
+header{padding:18px 18px 12px;position:sticky;top:0;background:linear-gradient(180deg,rgba(6,34,42,.98),rgba(6,34,42,.92));backdrop-filter:blur(8px);z-index:5;border-bottom:1px solid rgba(255,255,255,.06)}
+.brand{font-size:13px;letter-spacing:.28em;color:#f2b34b;font-weight:700}
+.brand span{color:#8fc7c4;font-weight:400}
+.date{font-size:13px;color:#9fc4c2;margin-top:2px;text-transform:capitalize}
+select{width:100%;margin-top:10px;padding:13px 14px;font-size:17px;color:#eaf6f5;background:#123c47;border:1px solid rgba(242,179,75,.35);border-radius:12px;appearance:none;font-weight:600}
+main{padding:14px 14px 0;max-width:640px;margin:0 auto}
+.card{background:linear-gradient(180deg,rgba(18,60,71,.92),rgba(13,45,54,.92));border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:16px;margin-bottom:12px}
+.card h2{font-size:12px;letter-spacing:.22em;color:#8fc7c4;margin:0 0 10px;font-weight:700;text-transform:uppercase}
+.hero{border-color:rgba(242,179,75,.4)}
+.hero .big{font-size:24px;font-weight:700;line-height:1.25;margin-bottom:4px}
+.hero .sub{color:#a9cbc9;font-size:15px}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.06)}
+.row:first-of-type{border-top:none;padding-top:0}
+.row .lab{font-weight:600}
+.row .sm{font-size:13px;color:#9fc4c2;margin-top:2px}
+.pill{flex:0 0 auto;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:#1b4a56;color:#cfe6e4;white-space:nowrap}
+.pill.now{background:#f2b34b;color:#3a2400}
+.pill.soon{background:#1f6b5e;color:#d8fff5}
+.tel{display:block;color:#f2b34b;text-decoration:none;font-weight:700;font-size:18px}
+a.btn{display:block;text-align:center;text-decoration:none;color:#06222a;background:#f2b34b;font-weight:700;padding:13px;border-radius:12px;margin-top:8px}
+a.ghost{display:block;text-align:center;text-decoration:none;color:#dff0ee;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-weight:600;padding:12px;border-radius:12px;margin-top:8px}
+.note{font-size:13px;color:#9fc4c2;margin-top:8px}
+.warn{color:#ffd08a}
+footer{padding:8px 18px 0;color:#6f9a98;font-size:12px;max-width:640px;margin:0 auto}
+.tabbar{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0a2b35;border-top:1px solid rgba(255,255,255,.08);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
+.tabbar a{flex:1;text-align:center;text-decoration:none;color:#8fb5b3;font-size:11px;padding:4px 0;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">FENUA <span>QUOTIDIEN</span></div>
+  <div class="date" id="dateLine"></div>
+  <select id="commune" aria-label="Choisir la commune"></select>
+</header>
+<main>
+  <section class="card hero" id="today"></section>
+  <section class="card" id="dechets"></section>
+  <section class="card" id="bus">
+    <h2>Bus · Tere Tahiti</h2>
+    <div class="row"><div><div class="lab">150 F le trajet</div><div class="sm">Tarif unique annoncé, réseau RTCT</div></div><div class="pill">21 lignes</div></div>
+    <div class="row"><div><div class="lab">De 5 h à 17 h environ</div><div class="sm">Aucun départ de terminus après 18 h 20</div></div></div>
+    <div class="row"><div><div class="lab">Dimanche très réduit</div><div class="sm">Ne pas compter sur un bus tard le soir</div></div></div>
+    <div class="row"><div><div class="lab">Depuis l'aéroport</div><div class="sm">Lignes 2, 12B, 20, 30, 30A, 30B sur la route de ceinture</div></div></div>
+    <div class="row"><div><div class="lab">Paea – Papeete express</div><div class="sm">Ligne 19E, expérimentale depuis août 2025</div></div></div>
+    <a class="btn" href="https://www.teretahiti.pf" target="_blank" rel="noopener">Horaires et itinéraires</a>
+    <a class="ghost" href="https://www.service-public.pf/dtt/particuliers/les-transports-en-commun/" target="_blank" rel="noopener">Direction des transports</a>
+  </section>
+  <section class="card" id="meteo">
+    <h2>Météo et cyclone</h2>
+    <div class="row"><div><div class="lab">Vigilance météo</div><div class="sm">Carte des 17 zones, mise à jour à 5 h et 15 h</div></div></div>
+    <a class="btn" href="https://meteo.pf/fr/vigilance" target="_blank" rel="noopener">Ouvrir la vigilance</a>
+    <a class="ghost" href="https://meteo.pf/fr/cyclone/alerte-cyclonique" target="_blank" rel="noopener">Alerte cyclonique</a>
+    <div class="note">Bulletin par téléphone : <a class="tel" href="tel:+68940442708">40 44 27 08</a></div>
+  </section>
+  <section class="card" id="numeros">
+    <h2>Numéros utiles</h2>
+    <div class="row"><div><div class="lab">Pompiers</div></div><a class="tel" href="tel:18">18</a></div>
+    <div class="row"><div><div class="lab">Police secours</div></div><a class="tel" href="tel:17">17</a></div>
+    <div class="row"><div><div class="lab">SAMU</div></div><a class="tel" href="tel:15">15</a></div>
+    <div class="row"><div><div class="lab">Fenua Ma · déchets</div></div><a class="tel" href="tel:+68940401515">40 40 15 15</a></div>
+    <div class="note">Le numéro de votre mairie figure dans l'onglet Déchets, selon la commune choisie.</div>
+  </section>
+</main>
+<footer>Données relevées le 5 décembre 2026 sur les sites des communes, de Fenua Ma et de la Direction des transports terrestres. Les jours peuvent changer les semaines de fête ; en cas de doute, appeler la mairie.<br>Ajoutez la page à l'écran d'accueil pour l'ouvrir comme une application.</footer>
+<div class="tabbar">
+  <a href="#today">Aujourd'hui</a><a href="#dechets">Déchets</a><a href="#bus">Bus</a><a href="#meteo">Météo</a>
+</div>
+<script>
+var COMMUNES = [
+ {nom:"Papeete", gris:[
+   {lab:"Secteur 2 (vert) · quartiers", jours:[1,4]},
+   {lab:"Secteur 3 (jaune) · quartiers", jours:[2,5]},
+   {lab:"Centre-ville 1-1 · collecte de nuit", jours:[1,3,5]},
+   {lab:"Centre-ville 1-2 · collecte de nuit", jours:[2,4,6]}],
+  vert:[{lab:"Bac vert · tous secteurs", jours:[3]}],
+  autres:[{t:"Végétaux et encombrants", d:"Semaines paires pour les végétaux, impaires pour les encombrants, chacun un jour fixe selon le quartier : lundi Taunoa-Patutoa, mardi Mamao-Titioro, mercredi Mission-Orovini, jeudi Paofai-Tipaerui. À sortir la veille à partir de 18 h."}],
+  tel:[{l:"Bureau de la propreté", n:"40 41 58 51"},{l:"Autre ligne BPU", n:"40 41 57 49"}]},
+ {nom:"Punaauia", gris:[{lab:"Bac gris · toute la commune", jours:[1,5]}],
+  vert:[{lab:"Bac vert", jours:[3]}],
+  autres:[{t:"Déchets verts", d:"En sacs, mardi et jeudi ; en vrac par secteurs."},{t:"Encombrants", d:"Demande au guichet unique de la mairie, ou dépôt à la zone industrielle de la Punaruu."}],
+  tel:[], site:{l:"punaauia.pf", u:"https://www.punaauia.pf/pages-detail/collecte-des-dechets-2/"}},
+ {nom:"Faa'a", gris:[{lab:"Secteur 1 · Teroma au RIMAP", jours:[1,4]},{lab:"Secteur 2 · Oremu à Pamatai Hills", jours:[2,5]}],
+  vert:[],
+  autres:[{t:"Déchets verts", d:"Ramassés deux fois par semaine."},{t:"Encombrants", d:"Une fois par semaine, sur demande auprès de la mairie."}],
+  tel:[{l:"Mairie de Faa'a", n:"40 80 09 60"}], site:{l:"faaa.pf", u:"https://www.faaa.pf/p/calendrier-de-collecte"}},
+ {nom:"Arue", gris:[{lab:"Bac gris · lundi et jeudi", jours:[1,4]}],
+  vert:[{lab:"Bac vert", jours:[3]}],
+  autres:[{t:"Végétaux et encombrants", d:"Alternés chaque semaine : végétaux en semaine paire, encombrants en semaine impaire. Le jour dépend du secteur, du lundi au jeudi."}],
+  tel:[{l:"Service technique", n:"40 42 57 72"}], site:{l:"arue.pf", u:"https://www.arue.pf/collecte-dechets-verts-et-encombrant-le-calendrier-2026/"}},
+ {nom:"Mahina", gris:[{lab:"Bac gris · mercredi matin", jours:[3], note:"Toutes les deux semaines selon le calendrier communal"}],
+  vert:[{lab:"Bac vert", jours:[3]}],
+  autres:[{t:"Végétaux et encombrants", d:"Une fois par mois et par secteur, du lundi au jeudi selon le quartier. À déposer le week-end précédent."}],
+  tel:[{l:"Centre technique", n:"40 48 14 28"}], site:{l:"commune-mahina.pf", u:"https://commune-mahina.pf/environnement-2/"}},
+ {nom:"Pirae", gris:[],
+  vert:[{lab:"Bac vert · mercredi", jours:[3]}],
+  autres:[{t:"Déchets verts", d:"Une fois par semaine, lundi, mardi ou mercredi selon le secteur."},{t:"Encombrants", d:"Une fois par mois, le vendredi ou le jeudi selon le secteur."},{"t":"Jours du bac gris","d":"À confirmer auprès du service technique."}],
+  tel:[{l:"Service technique", n:"40 50 80 73"}]},
+ {nom:"Paea", gris:[{lab:"Bac gris · lundi et vendredi", jours:[1,5]}],
+  vert:[{lab:"Bac vert · mercredi", jours:[3]}],
+  autres:[{t:"Déchets verts", d:"Ramassage communal suspendu depuis mars 2026 sur décision du conseil municipal. La commune organise des dépôts décentralisés, environ une fois par mois."}],
+  tel:[{l:"Guichet unique", n:"40 54 85 10"}]},
+ {nom:"Papara", gris:[{lab:"Lundi et jeudi · PK 29 à 41 et quartiers", jours:[1,4]},{lab:"Mardi et vendredi · quartiers PK 36,2 à 41", jours:[2,5]}],
+  vert:[{lab:"Bac vert · mercredi, PK 29 à 41", jours:[3]}],
+  autres:[{t:"Encombrants", d:"Mini-déchèterie au service technique, ou enlèvement à domicile sur demande écrite au Tavana."}],
+  tel:[{l:"Mairie", n:"40 54 75 47"},{l:"Service technique", n:"40 57 38 15"}]},
+ {nom:"Teva I Uta", gris:[{lab:"Zones 1 et 3 · Mataiea et Papeari", jours:[1,4]},{lab:"Zone 2 · Oututaihia au supermarché", jours:[2,5]}],
+  vert:[{lab:"Bac vert · mercredi, toutes zones", jours:[3]}],
+  autres:[{t:"Horaires", d:"Collecte de 6 h à 14 h. Suspendue les jours fériés."}],
+  tel:[{l:"Service technique", n:"40 57 42 58"}]},
+ {nom:"Taiarapu-Est", gris:[], vert:[], autres:[{t:"Collecte", d:"Jours et secteurs non publiés en ligne. Appeler la mairie pour le calendrier de votre quartier."}], tel:[{l:"Mairie", n:"40 54 78 08"}]},
+ {nom:"Taiarapu-Ouest", gris:[], vert:[], autres:[{t:"Collecte", d:"Jours et secteurs non publiés en ligne. Appeler la mairie de votre district."}], tel:[{l:"Mairie de Toahotu", n:"40 54 80 30"},{l:"Mairie de Vairao", n:"40 54 81 05"}]},
+ {nom:"Hitia'a O Te Ra", gris:[], vert:[], autres:[{t:"Collecte", d:"Calendrier par secteur non publié en ligne. Appeler le service technique."}], tel:[{l:"Service technique", n:"40 52 16 16"}]},
+ {nom:"Moorea-Maiao", gris:[], vert:[{lab:"Bac vert · mardi à Moorea", jours:[2]}], autres:[{t:"Collecte", d:"Jours du bac gris à confirmer auprès du service technique de la mairie."}], tel:[{l:"Service technique", n:"40 55 08 35"}]}
+];
+var JOURS = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+function idx(d){var j=d.getDay();return j===0?7:j}
+function nomJour(i){return JOURS[i%7]}
+function joursPlus(i){var today=idx(new Date());var n=(i-today+7)%7;return n}
+function statusPill(jours,note){
+  var best=99,jj=0;
+  for(var k=0;k<jours.length;k++){var n=joursPlus(jours[k]);if(n<best){best=n;jj=jours[k]}}
+  var cls=best===0?"pill now":(best===1?"pill soon":"pill");
+  var txt=best===0?"aujourd'hui":(best===1?"demain":nomJour(jj));
+  if(best>1)txt=nomJour(jj)+" · dans "+best+" j";
+  return {cls:cls,txt:txt,best:best,jj:jj};
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function render(){
+  var i=parseInt(document.getElementById("commune").value,10);
+  var c=COMMUNES[i];
+  var todayIdx=idx(new Date());
+  var items=[];
+  (c.gris||[]).forEach(function(f){items.push({type:"Bac gris",lab:f.lab,jours:f.jours,note:f.note})});
+  (c.vert||[]).forEach(function(f){items.push({type:"Bac vert",lab:f.lab,jours:f.jours,note:f.note})});
+  items.forEach(function(it){var st=statusPill(it.jours);it.s=st;it.sort=st.best});
+  items.sort(function(a,b){return a.sort-b.sort});
+  var multi=((c.gris||[]).length>1)||((c.vert||[]).length>1);
+  var todays=items.filter(function(x){return x.sort===0});
+  var t=document.getElementById("today");
+  var h="";
+  if(todays.length&&!multi){
+    h+='<div class="big">Ce soir : '+esc(todays[0].type.toLowerCase())+'</div>';
+    h+='<div class="sub">'+esc(todays[0].lab)+(todays[0].note?" · "+esc(todays[0].note):"")+'</div>';
+  } else if(todays.length&&multi){
+    h+='<div class="big">Selon votre secteur</div>';
+    h+='<div class="sub">Ce soir : '+todays.map(function(o){return esc(o.type.toLowerCase())+" — "+esc(o.lab)}).join(" ; ")+'</div>';
+  } else if(items.length){
+    h+='<div class="big">Rien à sortir aujourd\'hui</div>';
+    h+='<div class="sub">Prochaine collecte : '+esc(items[0].type.toLowerCase())+', '+esc(nomJour(items[0].s.jj))+(multi?" · selon votre secteur":"")+'</div>';
+  } else {
+    h+='<div class="big">'+esc(c.nom)+'</div>';
+    h+='<div class="sub">Calendrier à confirmer auprès de la mairie</div>';
+  }
+  if(todayIdx===3){h+='<div class="note">Mercredi : jour habituel du bac vert sur le fenua.</div>'}
+  t.innerHTML=h;
+
+  var d=document.getElementById("dechets");
+  var h2="<h2>Déchets · "+esc(c.nom)+"</h2>";
+  if(items.length){
+    items.forEach(function(it){
+      h2+='<div class="row"><div><div class="lab">'+esc(it.type)+'</div><div class="sm">'+esc(it.lab)+(it.note?" · "+esc(it.note):"")+'</div></div><div class="'+it.s.cls+'">'+esc(it.s.txt)+'</div></div>';
+    });
+  }
+  (c.autres||[]).forEach(function(a){h2+='<div class="row"><div><div class="lab">'+esc(a.t)+'</div><div class="sm">'+esc(a.d)+'</div></div></div>'});
+  if(c.tel&&c.tel.length){
+    c.tel.forEach(function(t2){h2+='<div class="row"><div><div class="lab">'+esc(t2.l)+'</div></div><a class="tel" href="tel:+689'+t2.n.replace(/ /g,"")+'">'+esc(t2.n)+'</a></div>'});
+  }
+  if(c.site){h2+='<a class="ghost" href="'+c.site.u+'" target="_blank" rel="noopener">Calendrier officiel · '+esc(c.site.l)+'</a>'}
+  d.innerHTML=h2;
+};
+var sel=document.getElementById("commune");
+COMMUNES.forEach(function(c,i){var o=document.createElement("option");o.value=i;o.textContent=c.nom;sel.appendChild(o)});
+var saved=null;
+try{saved=localStorage.getItem("fenua_commune")}catch(e){}
+if(saved!==null&&COMMUNES[parseInt(saved,10)]){sel.value=saved}
+var now=new Date();
+var opts={weekday:"long",day:"numeric",month:"long",year:"numeric"};
+document.getElementById("dateLine").textContent=now.toLocaleDateString("fr-FR",opts);
+sel.addEventListener("change",function(){
+  try{localStorage.setItem("fenua_commune",sel.value)}catch(e){}
+  render();
+});
+render();
+</script>
+<script>
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script>
+</body>
+</html>
