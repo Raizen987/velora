@@ -40,6 +40,10 @@ a.ghost{display:block;text-align:center;text-decoration:none;color:#dff0ee;backg
 .warn{color:#ffd08a}
 footer{padding:8px 18px 0;color:#6f9a98;font-size:12px;max-width:640px;margin:0 auto}
 .tabbar{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0a2b35;border-top:1px solid rgba(255,255,255,.08);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
+.urg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.urg a{display:block;text-align:center;text-decoration:none;background:#7a1f1f;border:1px solid rgba(255,120,120,.35);border-radius:14px;padding:12px 6px;color:#fff}
+.urg b{display:block;font-size:26px;line-height:1.1}
+.urg span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#ffd9d9}
 .tabbar a{flex:1;text-align:center;text-decoration:none;color:#8fb5b3;font-size:11px;padding:4px 0;font-weight:600}
 </style>
 </head>
@@ -69,18 +73,25 @@ footer{padding:8px 18px 0;color:#6f9a98;font-size:12px;max-width:640px;margin:0 
     <a class="ghost" href="https://meteo.pf/fr/cyclone/alerte-cyclonique" target="_blank" rel="noopener">Alerte cyclonique</a>
     <div class="note">Bulletin par téléphone : <a class="tel" href="tel:+68940442708">40 44 27 08</a></div>
   </section>
-  <section class="card" id="numeros">
-    <h2>Numéros utiles</h2>
-    <div class="row"><div><div class="lab">Pompiers</div></div><a class="tel" href="tel:18">18</a></div>
-    <div class="row"><div><div class="lab">Police secours</div></div><a class="tel" href="tel:17">17</a></div>
-    <div class="row"><div><div class="lab">SAMU</div></div><a class="tel" href="tel:15">15</a></div>
-    <div class="row"><div><div class="lab">Fenua Ma · déchets</div></div><a class="tel" href="tel:+68940401515">40 40 15 15</a></div>
-    <div class="note">Le numéro de votre mairie figure dans l'onglet Déchets, selon la commune choisie.</div>
+  <section class="card" id="secours">
+    <h2>Secours</h2>
+    <div class="urg">
+      <a href="tel:15"><b>15</b><span>SAMU</span></a>
+      <a href="tel:17"><b>17</b><span>Police</span></a>
+      <a href="tel:18"><b>18</b><span>Pompiers</span></a>
+    </div>
+    <div class="row"><div><div class="lab">Hôpital · CHPF</div><div class="sm">Avenue du Général de Gaulle, Pirae · urgences 24 h/24</div></div><a class="tel" href="tel:+68940486262">40 48 62 62</a></div>
+    <div class="row"><div><div class="lab">Commissariat de Papeete</div><div class="sm">55 avenue Pouvana'a A Oopa</div></div><a class="tel" href="tel:+68940470147">40 47 01 47</a></div>
+    <div class="row"><div><div class="lab">Gendarmerie · Faa'a</div><div class="sm">Camp de Faa'a, route de ceinture</div></div><a class="tel" href="tel:+68940467200">40 46 72 00</a></div>
+    <div class="row"><div><div class="lab">Gendarmerie · Punaauia</div><div class="sm">Pointe des Pêcheurs, PK 14,7</div></div><a class="tel" href="tel:+68940507605">40 50 76 05</a></div>
+    <div class="row"><div><div class="lab">Gendarmerie · Arue</div><div class="sm">PK 8,2, col du Tahara'a</div></div><a class="tel" href="tel:+68940507305">40 50 73 05</a></div>
+    <div class="row"><div><div class="lab">Centre de secours · Papeete</div><div class="sm">Avenue du Chef Vairaatoa</div></div><a class="tel" href="tel:+68940420163">40 42 01 63</a></div>
+    <div class="note">Si vous ne pouvez pas parler, envoyez un SMS au 114. Depuis un mobile, le 112 fonctionne aussi.</div>
   </section>
 </main>
 <footer>Données relevées le 5 décembre 2026 sur les sites des communes, de Fenua Ma et de la Direction des transports terrestres. Les jours peuvent changer les semaines de fête ; en cas de doute, appeler la mairie.<br>Ajoutez la page à l'écran d'accueil pour l'ouvrir comme une application.</footer>
 <div class="tabbar">
-  <a href="#today">Aujourd'hui</a><a href="#dechets">Déchets</a><a href="#bus">Bus</a><a href="#meteo">Météo</a>
+  <a href="#secours">Secours</a><a href="#today">Aujourd'hui</a><a href="#dechets">Déchets</a><a href="#bus">Bus</a><a href="#meteo">Météo</a>
 </div>
 <script>
 var COMMUNES = [
