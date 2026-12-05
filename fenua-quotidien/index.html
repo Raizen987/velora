@@ -365,8 +365,8 @@ main,.bar,footer{position:relative;z-index:2}
 </nav>
 
 
-</div>
 <div class="quick"><a href="#/semaine">Ma semaine</a><a href="#/mesnumeros">Mes numéros</a></div>
+</div>
 <main>
   
   <section class="card view" id="today">
@@ -457,6 +457,19 @@ main,.bar,footer{position:relative;z-index:2}
     <div class="sub" data-i18n="secP3">Les numéros et horaires viennent des sites officiels, relevés à la date indiquée. En cas de doute, appelez la mairie ou le service, jamais un numéro reçu par message.</div>
     <div class="sub" data-i18n="secP4">Si quelqu'un vous réclame de l'argent au nom de cette application, c'est une tentative d'escroquerie : raccrochez.</div>
   </section>
+<section class="card view" id="semaine">
+<div class="phead"><a class="back" href="#/accueil">← Retour</a><span class="ptitle">FENUA QUOTIDIEN</span><span class="tools"><button class="toolbtn" id="listen2">Écouter</button><button class="toolbtn" id="share2">Partager</button></span></div>
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Ma semaine</h2>
+<div id="semaineBody"><div class="sub">Chargement…</div></div>
+<button class="ghost" id="icsBtn">Ajouter les rappels au calendrier</button>
+<div class="sub" style="margin-top:8px">Le rappel se déclenche la veille à 18 h, dans votre calendrier, sans compte ni connexion.</div>
+</section>
+<section class="card view" id="mesnumeros">
+<div class="phead"><a class="back" href="#/accueil">← Retour</a><span class="ptitle">FENUA QUOTIDIEN</span><span class="tools"><button class="toolbtn" id="listen3">Écouter</button><button class="toolbtn" id="share3">Partager</button></span></div>
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6.5 3.5h4l2 5-2.5 1.8a13 13 0 006.7 6.7l1.8-2.5 5 2v4a2 2 0 01-2.2 2A18.5 18.5 0 014.5 5.7 2 2 0 016.5 3.5z"/></svg>Mes numéros</h2>
+<div class="sub">Touchez l'étoile pour garder un numéro en haut de la liste.</div>
+<div id="numerosBody"></div>
+</section>
 </main>
 
 <footer>
@@ -669,19 +682,7 @@ setLang(LANG);
 </script>
 
 
-<section class="card view" id="semaine">
-<div class="phead"><a class="back" href="#/accueil">← Retour</a><span class="ptitle">FENUA QUOTIDIEN</span><span class="tools"><button class="toolbtn" id="listen2">Écouter</button><button class="toolbtn" id="share2">Partager</button></span></div>
-<h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Ma semaine</h2>
-<div id="semaineBody"><div class="sub">Chargement…</div></div>
-<button class="ghost" id="icsBtn">Ajouter les rappels au calendrier</button>
-<div class="sub" style="margin-top:8px">Le rappel se déclenche la veille à 18 h, dans votre calendrier, sans compte ni connexion.</div>
-</section>
-<section class="card view" id="mesnumeros">
-<div class="phead"><a class="back" href="#/accueil">← Retour</a><span class="ptitle">FENUA QUOTIDIEN</span><span class="tools"><button class="toolbtn" id="listen3">Écouter</button><button class="toolbtn" id="share3">Partager</button></span></div>
-<h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6.5 3.5h4l2 5-2.5 1.8a13 13 0 006.7 6.7l1.8-2.5 5 2v4a2 2 0 01-2.2 2A18.5 18.5 0 014.5 5.7 2 2 0 016.5 3.5z"/></svg>Mes numéros</h2>
-<div class="sub">Touchez l'étoile pour garder un numéro en haut de la liste.</div>
-<div id="numerosBody"></div>
-</section>
+
 
 <script>
 (function(){
