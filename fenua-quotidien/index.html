@@ -22,6 +22,7 @@ body{background:var(--sand);color:var(--ink);font-family:-apple-system,BlinkMacS
 .brand{font-size:19px;letter-spacing:.16em;font-weight:800}
 .brand small{display:block;font-size:10px;letter-spacing:.3em;color:#9fd6d4;font-weight:600;margin-top:3px}
 .tagline{font-size:12.5px;color:#cfe9e6;margin-top:22px;max-width:230px;line-height:1.4}
+.bigbtn{border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:14px;padding:8px 10px;border-radius:11px;margin-right:6px;vertical-align:top}
 .langs{display:flex;gap:4px;background:rgba(255,255,255,.12);border-radius:10px;padding:3px}
 .langs button{border:0;background:transparent;color:#d8eeeb;font-size:11.5px;font-weight:700;padding:5px 7px;border-radius:7px;letter-spacing:.04em}
 .langs button.on{background:#fffdf8;color:#0b4f57}
@@ -36,6 +37,7 @@ main{padding:14px 14px 0;max-width:620px;margin:0 auto}
 .lead{font-size:23px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
 .lead .accent{color:var(--coral)}
 .sub{color:var(--muted);font-size:14.5px;margin-top:4px}
+.row:active{background:#f2efe6}
 .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid #efe8da}
 .row:first-of-type{border-top:none;padding-top:2px}
 .row .lab{font-weight:650;font-size:15.5px}
@@ -46,6 +48,11 @@ main{padding:14px 14px 0;max-width:620px;margin:0 auto}
 .tel{display:block;color:var(--teal);text-decoration:none;font-weight:800;font-size:16.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
 a.btn{display:block;text-align:center;text-decoration:none;color:#fff;background:var(--deep);font-weight:700;padding:13px;border-radius:12px;margin:6px 0 10px}
 a.ghost{display:block;text-align:center;text-decoration:none;color:var(--deep);background:#eef4f3;border:1px solid #d8e6e4;font-weight:650;padding:12px;border-radius:12px;margin:0 0 10px}
+.big{font-size:118%}
+.big .row .lab{font-size:17px}
+.big .sub,.big .sm{font-size:15px}
+.big .tel{font-size:19px}
+.big .lead{font-size:26px}
 .mini{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;color:var(--coral);text-decoration:none;border-bottom:1px solid rgba(217,105,79,.35)}
 .posBox{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .posBtn{border:0;background:var(--deep);color:#fff;font-size:15px;font-weight:700;padding:12px 16px;border-radius:12px}
@@ -58,7 +65,7 @@ a.ghost{display:block;text-align:center;text-decoration:none;color:var(--deep);b
 .urg span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#ffe4dc;font-weight:700}
 footer{padding:6px 18px 0;color:#8a9a9c;font-size:11.5px;max-width:620px;margin:0 auto;line-height:1.5}
 .tabbar{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fffdf8;border-top:1px solid var(--line);padding:7px 2px calc(7px + env(safe-area-inset-bottom));z-index:8;box-shadow:0 -4px 16px rgba(20,60,70,.07)}
-.tabbar a{flex:1;text-align:center;text-decoration:none;color:#7d9093;font-size:10.5px;font-weight:700;letter-spacing:.02em;line-height:1.25;padding-bottom:2px;display:block}
+.tabbar a{flex:1;padding:6px 0 2px;text-align:center;text-decoration:none;color:#5f7376;font-size:11px;font-weight:700;letter-spacing:.02em;line-height:1.25;padding-bottom:2px;display:block}
 .tabbar a svg{display:block;margin:0 auto 3px;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8}
 @media (max-width:360px){.lead{font-size:20px}.row .lab{font-size:14.5px}.tel{font-size:15px}}
 </style>
@@ -78,6 +85,7 @@ footer{padding:6px 18px 0;color:#8a9a9c;font-size:11.5px;max-width:620px;margin:
       <div class="brand">FENUA<small>QUOTIDIEN</small></div>
       <div class="tagline" data-i18n="tagline">Le quotidien du fenua, en un coup d'œil</div>
     </div>
+    <button id="bigBtn" class="bigbtn" aria-label="Taille du texte">Aa</button>
     <div class="langs" id="langs">
       <button data-lang="fr" class="on">FR</button>
       <button data-lang="re">REO</button>
@@ -342,6 +350,14 @@ function initGeo(){
     },function(){out.textContent=t("denied")},{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
   };
 }
+(function(){
+  var btn=document.getElementById("bigBtn");
+  if(!btn)return;
+  var big=localStorage.getItem("fenua_big")==="1";
+  function apply(){ document.body.classList.toggle("big",big); btn.style.opacity=big?"1":".75"; btn.textContent=big?"Aa+":"Aa"; }
+  apply();
+  btn.onclick=function(){ big=!big; localStorage.setItem("fenua_big",big?"1":"0"); apply(); };
+})();
 initGeo();
 setLang(LANG);
 </script>
