@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b4f57">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="index,follow">
 <title>Fenua Quotidien</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -72,6 +75,8 @@ a.ghost{display:block;text-align:center;text-decoration:none;color:var(--deep);b
 .urg b{display:block;font-size:25px;line-height:1.05;font-weight:800}
 .urg span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#ffe4dc;font-weight:700}
 footer{padding:6px 18px 0;color:#8a9a9c;font-size:11.5px;max-width:620px;margin:0 auto;line-height:1.5}
+.verif{margin-top:6px;font-size:10.5px;color:#7d8d90}
+.verif .hash{font-family:ui-monospace,Menlo,monospace;letter-spacing:.02em;color:#4d6063}
 .tabbar{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fffdf8;border-top:1px solid var(--line);padding:7px 2px calc(7px + env(safe-area-inset-bottom));z-index:8;box-shadow:0 -4px 16px rgba(20,60,70,.07)}
 .tabbar a{flex:1;padding:6px 0 2px;text-align:center;text-decoration:none;color:#5f7376;font-size:11px;font-weight:700;letter-spacing:.02em;line-height:1.25;padding-bottom:2px;display:block}
 .tabbar a svg{display:block;margin:0 auto 3px;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8}
@@ -172,10 +177,18 @@ footer{padding:6px 18px 0;color:#8a9a9c;font-size:11.5px;max-width:620px;margin:
     <a class="ghost" href="https://meteo.pf/fr/cyclone/alerte-cyclonique" target="_blank" rel="noopener" data-i18n="cyclone">Alerte cyclonique</a>
     <div class="note"><span data-i18n="phoneBulletin">Bulletin par téléphone</span> : <a class="tel" href="tel:+68940442708" style="display:inline">40 44 27 08</a></div>
   </section>
+  <section class="card" id="securite">
+    <h2><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg><span data-i18n="secT">Sécurité</span></h2>
+    <div class="sub" data-i18n="secP1">Cette application ne demande jamais d'argent, de code de carte, de mot de passe ni de coordonnées bancaires.</div>
+    <div class="sub" data-i18n="secP2">Aucun compte, aucune inscription, aucune donnée envoyée : tout reste sur votre téléphone.</div>
+    <div class="sub" data-i18n="secP3">Les numéros et horaires viennent des sites officiels, relevés à la date indiquée. En cas de doute, appelez la mairie ou le service, jamais un numéro reçu par message.</div>
+    <div class="sub" data-i18n="secP4">Si quelqu'un vous réclame de l'argent au nom de cette application, c'est une tentative d'escroquerie : raccrochez.</div>
+  </section>
 </main>
 
 <footer>
   <div id="footNote">Données relevées le 5 décembre 2026 sur les sites des communes, de Fenua Ma et de la Direction des transports terrestres.</div>
+  <div class="verif" id="verif">Version 5 · empreinte <span class="hash">f3f48e937799</span></div>
 </footer>
 
 <nav class="tabbar">
@@ -188,7 +201,7 @@ footer{padding:6px 18px 0;color:#8a9a9c;font-size:11.5px;max-width:620px;margin:
 
 <script>
 var T={
- fr:{position:"Ma position",locate:"Me localiser",geoNote:"Reste sur votre téléphone : rien n'est envoyé.",map:"Carte",route:"Itinéraire",locating:"Localisation en cours…",denied:"Position refusée. Autorisez-la dans le navigateur, ou utilisez la carte ci-dessous.",tagline:"Le quotidien du fenua, en un coup d'œil",commune:"Ma commune",today:"Aujourd'hui",dechets:"Déchets",secours:"Secours",services:"Services publics",servicesShort:"Services",transport:"Bus · Tere Tahiti",meteo:"Météo et cyclone",meteoShort:"Météo",
+ fr:{secT:"Sécurité",secP1:"Cette application ne demande jamais d'argent, de code de carte, de mot de passe ni de coordonnées bancaires.",secP2:"Aucun compte, aucune inscription, aucune donnée envoyée : tout reste sur votre téléphone.",secP3:"Les numéros et horaires viennent des sites officiels, relevés à la date indiquée. En cas de doute, appelez la mairie ou le service, jamais un numéro reçu par message.",secP4:"Si quelqu'un vous réclame de l'argent au nom de cette application, c'est une tentative d'escroquerie : raccrochez.",position:"Ma position",locate:"Me localiser",geoNote:"Reste sur votre téléphone : rien n'est envoyé.",map:"Carte",route:"Itinéraire",locating:"Localisation en cours…",denied:"Position refusée. Autorisez-la dans le navigateur, ou utilisez la carte ci-dessous.",tagline:"Le quotidien du fenua, en un coup d'œil",commune:"Ma commune",today:"Aujourd'hui",dechets:"Déchets",secours:"Secours",services:"Services publics",servicesShort:"Services",transport:"Bus · Tere Tahiti",meteo:"Météo et cyclone",meteoShort:"Météo",
   police:"Police",pompiers:"Pompiers",hopital:"Hôpital · CHPF",hopitalAdr:"Avenue du Général de Gaulle, Pirae · urgences 24 h/24",commissariat:"Commissariat de Papeete",gendarmerie:"Gendarmerie",caserne:"Centre de secours · Papeete",
   sosNote:"Si vous ne pouvez pas parler, envoyez un SMS au 114. Depuis un mobile, le 112 fonctionne aussi.",
   poste:"Poste · OPT",vini:"Internet, téléphone, TV",edt:"Électricité · EDT dépannage",edtNote:"Panne de courant, 24 h/24 et 7 j/7",pays:"Pays · accueil général",cpsAdr:"11 avenue du Commandant Chessé, Papeete",cpsFaaa:"Dans l'enceinte de la mairie",cpsPuna:"À la mairie, 1er étage",
@@ -196,7 +209,7 @@ var T={
   vigilance:"Vigilance météo",vigilanceNote:"Carte des 17 zones, mise à jour à 5 h et 15 h",openVigilance:"Ouvrir la vigilance",cyclone:"Alerte cyclonique",phoneBulletin:"Bulletin par téléphone",
   tonight:"Ce soir",nothing:"Rien à sortir aujourd'hui",next:"Prochaine collecte",sector:"Selon votre secteur",seeMairie:"Calendrier à confirmer auprès de la mairie",bacGris:"Bac gris",bacVert:"Bac vert",
   days:["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],inDays:"dans",note:"Données relevées le 5 décembre 2026 sur les sites des communes, de Fenua Ma et de la Direction des transports terrestres.",mairie:"Mairie de",open:"lundi au jeudi, 7 h 30 à 15 h 30"},
- re:{position:"Tō'u vāhi",locate:"Imiti i tō'u vāhi",geoNote:"Tei roto noa i tō telefoni.",map:"Mapa",route:"Te tere",locating:"Te imi nei…",denied:"Aita i fariihia te vāhi.",tagline:"Te ora o te fenua, i te ho'e hi'opo'ara'a",commune:"Tō'u 'oire",today:"I tēnei rā",dechets:"'Ōpala",secours:"Tauturu",services:"Tāvini",servicesShort:"Tāvini",transport:"Pere'o'o",meteo:"Meteo",meteoShort:"Meteo",
+ re:{secT:"Parururaa",secP1:"Aita teie porotarama e ani i te moni, te niuniu, te papa'i huna aore ra te fa'aapiraa i te moni.",secP2:"Aita e taatau, aita e haapiiraa, aita e mea e tonohia.",secP3:"No roto mai te mau niuniu i te mau reni a te hau.",secP4:"Ia anihia oe i te moni no teie porotarama, e ohipa ha'avi te reira.",position:"Tō'u vāhi",locate:"Imiti i tō'u vāhi",geoNote:"Tei roto noa i tō telefoni.",map:"Mapa",route:"Te tere",locating:"Te imi nei…",denied:"Aita i fariihia te vāhi.",tagline:"Te ora o te fenua, i te ho'e hi'opo'ara'a",commune:"Tō'u 'oire",today:"I tēnei rā",dechets:"'Ōpala",secours:"Tauturu",services:"Tāvini",servicesShort:"Tāvini",transport:"Pere'o'o",meteo:"Meteo",meteoShort:"Meteo",
   police:"Mūtini",pompiers:"Pompiers",hopital:"Hopitala · CHPF",hopitalAdr:"Avenue du Général de Gaulle, Pirae",commissariat:"Commissariat · Papeete",gendarmerie:"Gendarmerie",caserne:"Fare tine'a · Papeete",
   sosNote:"Aita e parau, fa'aune te SMS i te 114.",
   poste:"Fare rata · OPT",vini:"Initaneti, niuniu, TV",edt:"Uira · EDT",edtNote:"Pau te uira, 24 h/24",pays:"Te Pays",cpsAdr:"Avenue du Commandant Chessé, Papeete",cpsFaaa:"I roto i te 'oire",cpsPuna:"I te 'oire, 1er étage",
@@ -204,7 +217,7 @@ var T={
   vigilance:"Meteo",vigilanceNote:"17 vāhi, 5 h e 15 h",openVigilance:"Iriti i te meteo",cyclone:"Alerte cyclone",phoneBulletin:"Niuniu meteo",
   tonight:"I teie pō",nothing:"'Aita e 'ōpala i tēnei rā",next:"Te 'ōpala a muri a'e",sector:"Ia au i tō'u vāhi",seeMairie:"Ia fa'apapū i te 'oire",bacGris:"Bac gris",bacVert:"Bac vert",
   days:["tāpate","mōnire","tūrure","ehuere","fārare","pāite","māmate"],inDays:"i roto i",note:"Reo mā'ohi: traduction partielle, à valider par un locuteur natif.",mairie:"'Oire o",open:"mōnire e tūrure, 7 h 30 i te 15 h 30"},
- en:{position:"My location",locate:"Locate me",geoNote:"Stays on your phone: nothing is sent.",map:"Map",route:"Directions",locating:"Locating…",denied:"Location refused. Allow it in the browser, or use the map links below.",tagline:"Everyday life in the fenua, at a glance",commune:"My commune",today:"Today",dechets:"Waste",secours:"Emergency",services:"Public services",servicesShort:"Services",transport:"Bus · Tere Tahiti",meteo:"Weather and cyclone",meteoShort:"Weather",
+ en:{secT:"Safety",secP1:"This app never asks for money, card codes, passwords or bank details.",secP2:"No account, no sign-up, nothing sent: everything stays on your phone.",secP3:"Numbers and times come from official websites, as of the date shown. When in doubt, call the town hall or the service, never a number received by message.",secP4:"If anyone asks you for money in the name of this app, it is a scam: hang up.",position:"My location",locate:"Locate me",geoNote:"Stays on your phone: nothing is sent.",map:"Map",route:"Directions",locating:"Locating…",denied:"Location refused. Allow it in the browser, or use the map links below.",tagline:"Everyday life in the fenua, at a glance",commune:"My commune",today:"Today",dechets:"Waste",secours:"Emergency",services:"Public services",servicesShort:"Services",transport:"Bus · Tere Tahiti",meteo:"Weather and cyclone",meteoShort:"Weather",
   police:"Police",pompiers:"Fire",hopital:"Hospital · CHPF",hopitalAdr:"Avenue du Général de Gaulle, Pirae · 24/7 emergency",commissariat:"Papeete police station",gendarmerie:"Gendarmerie",caserne:"Fire station · Papeete",
   sosNote:"If you cannot speak, text 114. From a mobile, 112 also works.",
   poste:"Post office · OPT",vini:"Internet, phone, TV",edt:"Electricity · EDT breakdown",edtNote:"Power outage, 24/7",pays:"Government · main desk",cpsAdr:"11 avenue du Commandant Chessé, Papeete",cpsFaaa:"Inside the town hall",cpsPuna:"Town hall, first floor",
