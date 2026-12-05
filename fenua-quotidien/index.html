@@ -143,11 +143,44 @@ footer{padding:8px 18px 0;color:#7A8C8F;font-size:11.5px;max-width:640px;margin:
 .tabbar a:first-child{color:#0A6473}
 .tabbar a:first-child svg{color:#FF7A4E}
 
+
+/* ---------- VIE ---------- */
+.deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.deco i{position:absolute;display:block;border-radius:50%}
+.bub{width:10px;height:10px;background:radial-gradient(circle at 30% 30%,#FFFFFF,#BFEFF3);opacity:.55;animation:rise 22s linear infinite}
+.bub:nth-child(1){left:8%;bottom:-20px;animation-delay:0s}
+.bub:nth-child(2){left:22%;bottom:-20px;width:7px;height:7px;animation-duration:28s;animation-delay:-6s}
+.bub:nth-child(3){left:41%;bottom:-20px;width:13px;height:13px;animation-duration:34s;animation-delay:-12s}
+.bub:nth-child(4){left:63%;bottom:-20px;width:8px;height:8px;animation-duration:26s;animation-delay:-3s}
+.bub:nth-child(5){left:78%;bottom:-20px;width:11px;height:11px;animation-duration:31s;animation-delay:-17s}
+.bub:nth-child(6){left:91%;bottom:-20px;width:6px;height:6px;animation-duration:24s;animation-delay:-9s}
+@keyframes rise{0%{transform:translateY(0) scale(.8);opacity:0}12%{opacity:.6}100%{transform:translateY(-104vh) scale(1.1);opacity:0}}
+.fleur{width:14px;height:14px;background:conic-gradient(#FFFFFF 0 25%,#FFE6EE 0 50%,#FFFFFF 0 75%,#FFD9E3 0);border-radius:50%;box-shadow:0 0 0 1px rgba(228,81,125,.25);opacity:.75;animation:petalFall 19s linear infinite}
+.fleur:nth-child(7){left:15%;top:-24px;animation-delay:-2s}
+.fleur:nth-child(8){left:37%;top:-24px;animation-duration:25s;animation-delay:-11s}
+.fleur:nth-child(9){left:58%;top:-24px;animation-duration:22s;animation-delay:-6s}
+.fleur:nth-child(10){left:74%;top:-24px;animation-duration:29s;animation-delay:-16s}
+.fleur:nth-child(11){left:88%;top:-24px;animation-duration:21s;animation-delay:-8s}
+@keyframes petalFall{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:.8}100%{transform:translate(-60px,104vh) rotate(320deg);opacity:0}}
+main,.bar,footer{position:relative;z-index:2}
+.honu{animation:swim 26s ease-in-out infinite}
+@keyframes swim{0%{transform:translate(0,0)}50%{transform:translate(150px,-4px)}100%{transform:translate(0,0)}}
+.flip{animation:flap 1.8s ease-in-out infinite;transform-origin:center}
+@keyframes flap{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.oiseau{animation:fly 14s linear infinite}
+.oiseau.b2{animation-duration:19s;animation-delay:-5s}
+@keyframes fly{0%{transform:translate(-40px,6px)}100%{transform:translate(430px,-6px)}}
+.spark{margin-left:auto;width:24px;height:24px;flex:0 0 auto;animation:sway 7s ease-in-out infinite;transform-origin:center}
+@keyframes sway{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(10deg) scale(1.06)}}
+.waveDiv{height:26px;background:var(--card);position:relative;z-index:2;margin-top:-8px;
+  -webkit-mask-image:radial-gradient(18px 18px at 18px 0,transparent 98%,#000 100%);mask-image:radial-gradient(18px 18px at 18px 0,transparent 98%,#000 100%)}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:360px){.hello{font-size:29px}.lead{font-size:20px}.row .lab{font-size:15.5px}.tel{font-size:15.5px}}
 </style>
 </head>
 <body>
+<div class="deco" aria-hidden="true"><i class="bub"></i><i class="bub"></i><i class="bub"></i><i class="bub"></i><i class="bub"></i><i class="bub"></i><i class="fleur"></i><i class="fleur"></i><i class="fleur"></i><i class="fleur"></i><i class="fleur"></i></div>
 <header class="hero">
   <svg class="scene" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true">
     <defs>
@@ -186,6 +219,20 @@ footer{padding:8px 18px 0;color:#7A8C8F;font-size:11.5px;max-width:640px;margin:
     <rect y="158" width="400" height="62" fill="url(#sea)"/>
     <path class="wave1" d="M-20 170q30-8 60 0t60 0 60 0 60 0 60 0 60 0 60 0v40H-20z" fill="#3FCBD6" opacity=".55"/>
     <path class="wave2" d="M-20 184q34-7 68 0t68 0 68 0 68 0 68 0 68 0v36H-20z" fill="#9FE7EC" opacity=".45"/>
+    <g class="honu" transform="translate(238,196) scale(.55)">
+      <ellipse cx="0" cy="0" rx="17" ry="12" fill="#3E8F5B"/>
+      <ellipse cx="0" cy="0" rx="17" ry="12" fill="none" stroke="#2C6B44" stroke-width="1.6"/>
+      <path d="M-8 -7h6v6h-6zM2 -7h6v6h-6zM-8 2h6v6h-6zM2 2h6v6h-6z" fill="#5FB076" opacity=".85"/>
+      <g class="flip"><path d="M-16 -4c-6-4-10-2-11 3 4 3 8 3 11 1z" fill="#3E8F5B"/></g>
+      <g class="flip"><path d="M16 -4c6-4 10-2 11 3-4 3-8 3-11 1z" fill="#3E8F5B"/></g>
+      <circle cx="19" cy="-2" r="5" fill="#4FA167"/><circle cx="20.5" cy="-3" r="1.2" fill="#12333B"/>
+    </g>
+    <g class="oiseau" fill="none" stroke="#0E6E78" stroke-width="2.2" stroke-linecap="round" opacity=".75">
+      <path d="M0 52q6-7 12 0M12 52q6-7 12 0"/>
+    </g>
+    <g class="oiseau b2" fill="none" stroke="#0E6E78" stroke-width="1.8" stroke-linecap="round" opacity=".6">
+      <path d="M0 76q5-6 10 0M10 76q5-6 10 0"/>
+    </g>
     <g class="boat">
       <path d="M150 196q36 10 74 0l-9 9h-56z" fill="#5A3520"/>
       <path d="M184 194V166l22 28z" fill="#FFFDF6"/>
@@ -218,6 +265,7 @@ footer{padding:8px 18px 0;color:#7A8C8F;font-size:11.5px;max-width:640px;margin:
   <div class="tagline" data-i18n="tagline">Le quotidien du fenua, en un coup d'œil</div>
   <div class="heroPad"></div>
 </header>
+<div class="waveDiv"></div>
 
 <div class="bar">
   <label data-i18n="commune">Ma commune</label>
@@ -492,6 +540,11 @@ function initGeo(){
   function apply(){ document.body.classList.toggle("big",big); btn.style.opacity=big?"1":".75"; btn.textContent=big?"Aa+":"Aa"; }
   apply();
   btn.onclick=function(){ big=!big; localStorage.setItem("fenua_big",big?"1":"0"); apply(); };
+})();
+(function(){
+  var fleur='<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.4" fill="#FFC24B"/><g fill="#FFD9E3"><ellipse cx="12" cy="5" rx="3" ry="4"/><ellipse cx="12" cy="19" rx="3" ry="4"/><ellipse cx="5" cy="12" rx="4" ry="3"/><ellipse cx="19" cy="12" rx="4" ry="3"/></g><g fill="#FF9DB6" transform="rotate(45 12 12)"><ellipse cx="12" cy="5.6" rx="2.6" ry="3.6"/><ellipse cx="12" cy="18.4" rx="2.6" ry="3.6"/><ellipse cx="5.6" cy="12" rx="3.6" ry="2.6"/><ellipse cx="18.4" cy="12" rx="3.6" ry="2.6"/></g></svg>';
+  var hs=document.querySelectorAll(".card h2");
+  for(var i=0;i<hs.length;i++){ hs[i].insertAdjacentHTML("beforeend",fleur); }
 })();
 initGeo();
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})})}
