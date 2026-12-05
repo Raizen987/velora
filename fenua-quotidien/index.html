@@ -34,9 +34,9 @@ body{
 a,button{-webkit-tap-highlight-color:transparent}
 
 /* ---------- HERO ---------- */
-.hero{position:relative;overflow:hidden;padding:18px 18px 0;color:#12333B;
+.hero{position:relative;overflow:hidden;padding:18px 18px 0;min-height:350px;color:#12333B;
   background:linear-gradient(180deg,#FFE6BE 0%,#FFEFD4 38%,#BEEFF0 62%,#7FD9E3 100%)}
-.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:72%;display:block}
 .sunRays{transform-origin:326px 58px;animation:spin 60s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .wave1{animation:drift 16s ease-in-out infinite alternate}
@@ -56,10 +56,10 @@ a,button{-webkit-tap-highlight-color:transparent}
 .langs{display:flex;gap:3px;background:#FFFFFF;padding:4px;border-radius:12px;box-shadow:0 3px 10px rgba(11,78,91,.18)}
 .langs button{border:0;background:transparent;color:#4B7E86;font-size:11.5px;font-weight:800;padding:7px 9px;border-radius:9px;letter-spacing:.04em;min-height:32px}
 .langs button.on{background:linear-gradient(135deg,#FF7A4E,#FFB020);color:#fff}
-.hello{position:relative;z-index:3;margin:16px 0 0;font-family:Georgia,serif;font-size:34px;line-height:1.05;color:#0A4B58;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.hello{position:relative;z-index:3;margin:22px 0 0;font-family:Georgia,serif;font-size:36px;line-height:1.05;color:#08414E;text-shadow:0 2px 8px rgba(255,255,255,.85)}
 .hello span{display:block;font-family:"Avenir Next","Segoe UI",sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#0E7B8A;margin-top:8px;text-shadow:none}
-.tagline{position:relative;z-index:3;font-size:15px;color:#155A67;margin-top:6px;max-width:19em}
-.heroPad{position:relative;z-index:2;height:52px}
+.tagline{position:relative;z-index:3;display:inline-block;font-size:14px;font-weight:700;color:#0C4E5B;margin-top:10px;max-width:20em;background:rgba(255,255,255,.62);padding:5px 11px;border-radius:999px}
+.heroPad{position:relative;z-index:2;height:86px}
 
 /* ---------- BARRE COMMUNE ---------- */
 .bar{position:relative;z-index:4;margin:-34px 14px 14px;background:var(--card);border-radius:20px;padding:12px 15px 14px;box-shadow:0 12px 28px rgba(11,78,91,.12)}
@@ -170,6 +170,7 @@ main,.bar,footer{position:relative;z-index:2}
 .oiseau{animation:fly 14s linear infinite}
 .oiseau.b2{animation-duration:19s;animation-delay:-5s}
 @keyframes fly{0%{transform:translate(-40px,6px)}100%{transform:translate(430px,-6px)}}
+.card h2 svg.spark{width:22px;height:22px;padding:0;background:none!important;box-shadow:none;color:inherit}
 .spark{margin-left:auto;width:24px;height:24px;flex:0 0 auto;animation:sway 7s ease-in-out infinite;transform-origin:center}
 @keyframes sway{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(10deg) scale(1.06)}}
 .waveDiv{height:26px;background:var(--card);position:relative;z-index:2;margin-top:-8px;
@@ -199,7 +200,7 @@ main,.bar,footer{position:relative;z-index:2}
       </linearGradient>
       <radialGradient id="glow"><stop offset="0%" stop-color="#FFD37A" stop-opacity=".95"/><stop offset="100%" stop-color="#FFD37A" stop-opacity="0"/></radialGradient>
     </defs>
-    <rect width="400" height="220" fill="url(#sky)"/>
+    
     <circle cx="326" cy="58" r="56" fill="url(#glow)"/>
     <g class="sunRays" stroke="#FFC24B" stroke-width="3" stroke-linecap="round" opacity=".65">
       <path d="M326 10v10M326 96v10M278 58h10M364 58h10M292 24l7 7M353 85l7 7M360 24l-7 7M299 85l-7 7"/>
