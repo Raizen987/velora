@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#06222a">
+<meta name="theme-color" content="#0b4f57">
 <title>Fenua Quotidien</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,227 +12,281 @@
 <link rel="apple-touch-icon" href="icon192.png">
 <link rel="icon" href="icon192.png">
 <style>
+:root{--deep:#0b4f57;--teal:#12828b;--sand:#f7f2e7;--ink:#152a2e;--muted:#5b7175;--gold:#e0a63c;--coral:#d9694f;--line:#e3dbcb;--card:#fffdf8}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{background:radial-gradient(120% 80% at 50% -10%,#0d3f4c 0%,#06222a 55%,#04171d 100%);color:#e9f4f3;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.45;min-height:100vh;padding-bottom:24px}
-header{padding:18px 18px 12px;position:sticky;top:0;background:linear-gradient(180deg,rgba(6,34,42,.98),rgba(6,34,42,.92));backdrop-filter:blur(8px);z-index:5;border-bottom:1px solid rgba(255,255,255,.06)}
-.brand{font-size:13px;letter-spacing:.28em;color:#f2b34b;font-weight:700}
-.brand span{color:#8fc7c4;font-weight:400}
-.date{font-size:13px;color:#9fc4c2;margin-top:2px;text-transform:capitalize}
-select{width:100%;margin-top:10px;padding:13px 14px;font-size:17px;color:#eaf6f5;background:#123c47;border:1px solid rgba(242,179,75,.35);border-radius:12px;appearance:none;font-weight:600}
-main{padding:14px 14px 0;max-width:640px;margin:0 auto}
-.card{background:linear-gradient(180deg,rgba(18,60,71,.92),rgba(13,45,54,.92));border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:16px;margin-bottom:12px}
-.card h2{font-size:12px;letter-spacing:.22em;color:#8fc7c4;margin:0 0 10px;font-weight:700;text-transform:uppercase}
-.hero{border-color:rgba(242,179,75,.4)}
-.hero .big{font-size:24px;font-weight:700;line-height:1.25;margin-bottom:4px}
-.hero .sub{color:#a9cbc9;font-size:15px}
-.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.06)}
-.row:first-of-type{border-top:none;padding-top:0}
-.row .lab{font-weight:600}
-.row .sm{font-size:13px;color:#9fc4c2;margin-top:2px}
-.pill{flex:0 0 auto;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:#1b4a56;color:#cfe6e4;white-space:nowrap}
-.pill.now{background:#f2b34b;color:#3a2400}
-.pill.soon{background:#1f6b5e;color:#d8fff5}
-.tel{display:block;color:#f2b34b;text-decoration:none;font-weight:700;font-size:18px}
-a.btn{display:block;text-align:center;text-decoration:none;color:#06222a;background:#f2b34b;font-weight:700;padding:13px;border-radius:12px;margin-top:8px}
-a.ghost{display:block;text-align:center;text-decoration:none;color:#dff0ee;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-weight:600;padding:12px;border-radius:12px;margin-top:8px}
-.note{font-size:13px;color:#9fc4c2;margin-top:8px}
-.warn{color:#ffd08a}
-footer{padding:8px 18px 0;color:#6f9a98;font-size:12px;max-width:640px;margin:0 auto}
-.tabbar{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0a2b35;border-top:1px solid rgba(255,255,255,.08);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
-.urg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.urg a{display:block;text-align:center;text-decoration:none;background:#7a1f1f;border:1px solid rgba(255,120,120,.35);border-radius:14px;padding:12px 6px;color:#fff}
-.urg b{display:block;font-size:26px;line-height:1.1}
-.urg span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#ffd9d9}
-.tabbar a{flex:1;text-align:center;text-decoration:none;color:#8fb5b3;font-size:11px;padding:4px 0;font-weight:600}
+body{background:var(--sand);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;min-height:100vh;padding-bottom:86px}
+.hero{position:relative;color:#fff;padding:16px 18px 0;overflow:hidden;background:linear-gradient(180deg,#0a4550 0%,#0b4f57 55%,#0d6b73 100%)}
+.scene{position:absolute;inset:0;width:100%;height:100%;opacity:.95}
+.heroInner{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.brand{font-size:19px;letter-spacing:.16em;font-weight:800}
+.brand small{display:block;font-size:10px;letter-spacing:.3em;color:#9fd6d4;font-weight:600;margin-top:3px}
+.tagline{font-size:12.5px;color:#cfe9e6;margin-top:22px;max-width:230px;line-height:1.4}
+.langs{display:flex;gap:4px;background:rgba(255,255,255,.12);border-radius:10px;padding:3px}
+.langs button{border:0;background:transparent;color:#d8eeeb;font-size:11.5px;font-weight:700;padding:5px 7px;border-radius:7px;letter-spacing:.04em}
+.langs button.on{background:#fffdf8;color:#0b4f57}
+.heroPad{height:74px}
+.bar{background:var(--card);border-bottom:1px solid var(--line);padding:11px 14px;position:sticky;top:0;z-index:6;box-shadow:0 2px 10px rgba(10,60,70,.06)}
+.bar label{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:4px}
+select{width:100%;padding:12px 13px;font-size:16.5px;color:var(--ink);background:#f2ece0;border:1px solid var(--line);border-radius:11px;font-weight:600;appearance:none}
+main{padding:14px 14px 0;max-width:620px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 16px 6px;margin-bottom:13px;box-shadow:0 3px 14px rgba(20,60,70,.05)}
+.card h2{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 10px;font-weight:800;display:flex;align-items:center;gap:7px}
+.card h2 svg{width:17px;height:17px;flex:0 0 auto}
+.lead{font-size:23px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
+.lead .accent{color:var(--coral)}
+.sub{color:var(--muted);font-size:14.5px;margin-top:4px}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid #efe8da}
+.row:first-of-type{border-top:none;padding-top:2px}
+.row .lab{font-weight:650;font-size:15.5px}
+.row .sm{font-size:13px;color:var(--muted);margin-top:2px;line-height:1.4}
+.pill{flex:0 0 auto;font-size:11.5px;font-weight:800;padding:5px 9px;border-radius:999px;background:#eef4f3;color:#2c6b70;white-space:nowrap}
+.pill.now{background:var(--coral);color:#fff}
+.pill.soon{background:var(--teal);color:#fff}
+.tel{display:block;color:var(--teal);text-decoration:none;font-weight:800;font-size:16.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+a.btn{display:block;text-align:center;text-decoration:none;color:#fff;background:var(--deep);font-weight:700;padding:13px;border-radius:12px;margin:6px 0 10px}
+a.ghost{display:block;text-align:center;text-decoration:none;color:var(--deep);background:#eef4f3;border:1px solid #d8e6e4;font-weight:650;padding:12px;border-radius:12px;margin:0 0 10px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 10px;line-height:1.45}
+.urg{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:2px 0 8px}
+.urg a{display:block;text-align:center;text-decoration:none;background:linear-gradient(180deg,#e2694f,#c9503a);border-radius:14px;padding:12px 6px;color:#fff;box-shadow:0 3px 8px rgba(180,60,40,.25)}
+.urg b{display:block;font-size:25px;line-height:1.05;font-weight:800}
+.urg span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#ffe4dc;font-weight:700}
+footer{padding:6px 18px 0;color:#8a9a9c;font-size:11.5px;max-width:620px;margin:0 auto;line-height:1.5}
+.tabbar{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fffdf8;border-top:1px solid var(--line);padding:7px 2px calc(7px + env(safe-area-inset-bottom));z-index:8;box-shadow:0 -4px 16px rgba(20,60,70,.07)}
+.tabbar a{flex:1;text-align:center;text-decoration:none;color:#7d9093;font-size:10.5px;font-weight:700;letter-spacing:.02em}
+.tabbar a svg{display:block;margin:0 auto 3px;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8}
+@media (max-width:360px){.lead{font-size:20px}.row .lab{font-size:14.5px}.tel{font-size:15px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">FENUA <span>QUOTIDIEN</span></div>
-  <div class="date" id="dateLine"></div>
-  <select id="commune" aria-label="Choisir la commune"></select>
+<header class="hero">
+  <svg class="scene" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+    <circle cx="322" cy="46" r="24" fill="#f6c667" opacity=".85"/>
+    <path d="M0 138 L58 92 L104 124 L154 84 L206 122 L258 96 L312 126 L356 106 L400 124 L400 200 L0 200 Z" fill="#0a4650"/>
+    <path d="M0 156 Q70 142 140 152 T280 150 T400 148 L400 200 L0 200 Z" fill="#0e6b74"/>
+    <path d="M0 172 Q80 162 160 170 T320 168 T400 166 L400 200 L0 200 Z" fill="#139097" opacity=".9"/>
+    <path d="M148 168 q34 9 68 0 l-7 7 h-54 z" fill="#2a1d12"/>
+    <path d="M182 166 l0 -26 l18 26 z" fill="#f7f2e7" opacity=".92"/>
+  </svg>
+  <div class="heroInner">
+    <div>
+      <div class="brand">FENUA<small>QUOTIDIEN</small></div>
+      <div class="tagline" data-i18n="tagline">Le quotidien du fenua, en un coup d'œil</div>
+    </div>
+    <div class="langs" id="langs">
+      <button data-lang="fr" class="on">FR</button>
+      <button data-lang="re">REO</button>
+      <button data-lang="en">EN</button>
+    </div>
+  </div>
+  <div class="heroPad"></div>
 </header>
+
+<div class="bar">
+  <label data-i18n="commune">Ma commune</label>
+  <select id="commune" aria-label="Commune"></select>
+</div>
+
 <main>
-  <section class="card hero" id="today"></section>
-  <section class="card" id="dechets"></section>
-  
-  
+  <section class="card" id="today">
+    <h2><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg><span data-i18n="today">Aujourd'hui</span></h2>
+    <div id="todayBody"></div>
+  </section>
+
+  <section class="card" id="dechets">
+    <h2><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg><span data-i18n="dechets">Déchets</span> · <span id="dechetsCommune"></span></h2>
+    <div id="dechetsBody"></div>
+  </section>
+
   <section class="card" id="secours">
-    <h2>Secours</h2>
+    <h2><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v6M9 11h6"/></svg><span data-i18n="secours">Secours</span></h2>
     <div class="urg">
       <a href="tel:15"><b>15</b><span>SAMU</span></a>
-      <a href="tel:17"><b>17</b><span>Police</span></a>
-      <a href="tel:18"><b>18</b><span>Pompiers</span></a>
+      <a href="tel:17"><b>17</b><span data-i18n="police">Police</span></a>
+      <a href="tel:18"><b>18</b><span data-i18n="pompiers">Pompiers</span></a>
     </div>
-    <div class="row"><div><div class="lab">Hôpital · CHPF</div><div class="sm">Avenue du Général de Gaulle, Pirae · urgences 24 h/24</div></div><a class="tel" href="tel:+68940486262">40 48 62 62</a></div>
-    <div class="row"><div><div class="lab">Commissariat de Papeete</div><div class="sm">55 avenue Pouvana'a A Oopa</div></div><a class="tel" href="tel:+68940470147">40 47 01 47</a></div>
-    <div class="row"><div><div class="lab">Gendarmerie · Faa'a</div><div class="sm">Camp de Faa'a, route de ceinture</div></div><a class="tel" href="tel:+68940467200">40 46 72 00</a></div>
-    <div class="row"><div><div class="lab">Gendarmerie · Punaauia</div><div class="sm">Pointe des Pêcheurs, PK 14,7</div></div><a class="tel" href="tel:+68940507605">40 50 76 05</a></div>
-    <div class="row"><div><div class="lab">Gendarmerie · Arue</div><div class="sm">PK 8,2, col du Tahara'a</div></div><a class="tel" href="tel:+68940507305">40 50 73 05</a></div>
-    <div class="row"><div><div class="lab">Centre de secours · Papeete</div><div class="sm">Avenue du Chef Vairaatoa</div></div><a class="tel" href="tel:+68940420163">40 42 01 63</a></div>
-    <div class="note">Si vous ne pouvez pas parler, envoyez un SMS au 114. Depuis un mobile, le 112 fonctionne aussi.</div>
+    <div class="row"><div><div class="lab" data-i18n="hopital">Hôpital · CHPF</div><div class="sm" data-i18n="hopitalAdr">Avenue du Général de Gaulle, Pirae · urgences 24 h/24</div></div><a class="tel" href="tel:+68940486262">40 48 62 62</a></div>
+    <div class="row"><div><div class="lab" data-i18n="commissariat">Commissariat de Papeete</div><div class="sm">55 avenue Pouvana'a A Oopa</div></div><a class="tel" href="tel:+68940470147">40 47 01 47</a></div>
+    <div class="row"><div><div class="lab" data-i18n="gendarmerie">Gendarmerie</div><div class="sm">Faa'a · camp de Faa'a, route de ceinture</div></div><a class="tel" href="tel:+68940467200">40 46 72 00</a></div>
+    <div class="row"><div><div class="lab">Gendarmerie</div><div class="sm">Punaauia · pointe des Pêcheurs, PK 14,7</div></div><a class="tel" href="tel:+68940507605">40 50 76 05</a></div>
+    <div class="row"><div><div class="lab">Gendarmerie</div><div class="sm">Arue · PK 8,2, col du Tahara'a</div></div><a class="tel" href="tel:+68940507305">40 50 73 05</a></div>
+    <div class="row"><div><div class="lab" data-i18n="caserne">Centre de secours · Papeete</div><div class="sm">Avenue du Chef Vairaatoa</div></div><a class="tel" href="tel:+68940420163">40 42 01 63</a></div>
+    <div class="note" data-i18n="sosNote">Si vous ne pouvez pas parler, envoyez un SMS au 114. Depuis un mobile, le 112 fonctionne aussi.</div>
   </section>
+
   <section class="card" id="services">
-    <h2>Services publics</h2>
+    <h2><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6M4 21h16"/></svg><span data-i18n="services">Services publics</span></h2>
     <div id="mairieBox"></div>
-    <div class="row"><div><div class="lab">Poste · OPT</div><div class="sm">26 rond-point de Fare Ute, Papeete · 7 h à 15 h 30</div></div><a class="tel" href="tel:+68940489004">40 48 90 04</a></div>
-    <div class="row"><div><div class="lab">Internet, téléphone, TV</div><div class="sm">Vini · OPT</div></div><a class="tel" href="tel:3950">3950</a></div>
-    <div class="row"><div><div class="lab">Électricité · EDT dépannage</div><div class="sm">Panne de courant, 24 h/24 et 7 j/7</div></div><a class="tel" href="tel:+68940543210">40 54 32 10</a></div>
+    <div class="row"><div><div class="lab" data-i18n="poste">Poste · OPT</div><div class="sm">26 rond-point de Fare Ute, Papeete</div></div><a class="tel" href="tel:+68940489004">40 48 90 04</a></div>
+    <div class="row"><div><div class="lab" data-i18n="vini">Internet, téléphone, TV</div><div class="sm">Vini · OPT</div></div><a class="tel" href="tel:3950">3950</a></div>
+    <div class="row"><div><div class="lab" data-i18n="edt">Électricité · EDT dépannage</div><div class="sm" data-i18n="edtNote">Panne de courant, 24 h/24 et 7 j/7</div></div><a class="tel" href="tel:+68940543210">40 54 32 10</a></div>
     <div class="row"><div><div class="lab">EDT · service client</div><div class="sm">Avenue de Puurai, Faa'a</div></div><a class="tel" href="tel:+68940867786">40 86 77 86</a></div>
-    <div class="row"><div><div class="lab">Pays · accueil général</div><div class="sm">59 avenue Pouvana'a A Oopa, Papeete · lundi au jeudi 7 h 30 à 16 h</div></div><a class="tel" href="tel:+68940468700">40 46 87 00</a></div>
-    <div class="row"><div><div class="lab">CPS · info conseil</div><div class="sm">11 avenue du Commandant Chessé, Papeete · lundi au jeudi 7 h à 15 h 30</div></div><a class="tel" href="tel:+68940416800">40 41 68 00</a></div>
+    <div class="row"><div><div class="lab" data-i18n="pays">Pays · accueil général</div><div class="sm">59 avenue Pouvana'a A Oopa, Papeete</div></div><a class="tel" href="tel:+68940468700">40 46 87 00</a></div>
+    <div class="row"><div><div class="lab">CPS · info conseil</div><div class="sm" data-i18n="cpsAdr">11 avenue du Commandant Chessé, Papeete</div></div><a class="tel" href="tel:+68940416800">40 41 68 00</a></div>
     <div class="row"><div><div class="lab">CPS · standard</div></div><a class="tel" href="tel:+68940416868">40 41 68 68</a></div>
-    <div class="row"><div><div class="lab">CPS · antenne de Faa'a</div><div class="sm">Dans l'enceinte de la mairie</div></div><a class="tel" href="tel:+68940548880">40 54 88 80</a></div>
-    <div class="row"><div><div class="lab">CPS · antenne de Punaauia</div><div class="sm">À la mairie, 1er étage</div></div><a class="tel" href="tel:+68940500455">40 50 04 55</a></div>
+    <div class="row"><div><div class="lab">CPS · Faa'a</div><div class="sm" data-i18n="cpsFaaa">Dans l'enceinte de la mairie</div></div><a class="tel" href="tel:+68940548880">40 54 88 80</a></div>
+    <div class="row"><div><div class="lab">CPS · Punaauia</div><div class="sm" data-i18n="cpsPuna">À la mairie, 1er étage</div></div><a class="tel" href="tel:+68940500455">40 50 04 55</a></div>
   </section>
+
   <section class="card" id="transport">
-    <h2>Bus · Tere Tahiti</h2>
-    <div class="row"><div><div class="lab">150 F le trajet</div><div class="sm">Tarif unique annoncé, réseau RTCT</div></div><div class="pill">21 lignes</div></div>
-    <div class="row"><div><div class="lab">De 5 h à 17 h environ</div><div class="sm">Aucun départ de terminus après 18 h 20</div></div></div>
-    <div class="row"><div><div class="lab">Dimanche très réduit</div><div class="sm">Ne pas compter sur un bus tard le soir</div></div></div>
-    <div class="row"><div><div class="lab">Depuis l'aéroport</div><div class="sm">Lignes 2, 12B, 20, 30, 30A, 30B sur la route de ceinture</div></div></div>
-    <div class="row"><div><div class="lab">Paea – Papeete express</div><div class="sm">Ligne 19E, expérimentale depuis août 2025</div></div></div>
-    <a class="btn" href="https://www.teretahiti.pf" target="_blank" rel="noopener">Horaires et itinéraires</a>
-    <a class="ghost" href="https://www.service-public.pf/dtt/particuliers/les-transports-en-commun/" target="_blank" rel="noopener">Direction des transports</a>
+    <h2><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M8 20v-3M16 20v-3"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></svg><span data-i18n="transport">Bus · Tere Tahiti</span></h2>
+    <div class="row"><div><div class="lab" data-i18n="fare">150 F le trajet</div><div class="sm" data-i18n="fareNote">Tarif unique annoncé, réseau RTCT</div></div><div class="pill">21</div></div>
+    <div class="row"><div><div class="lab" data-i18n="hours">De 5 h à 17 h environ</div><div class="sm" data-i18n="hoursNote">Aucun départ de terminus après 18 h 20</div></div></div>
+    <div class="row"><div><div class="lab" data-i18n="sunday">Dimanche très réduit</div><div class="sm" data-i18n="sundayNote">Ne pas compter sur un bus tard le soir</div></div></div>
+    <a class="btn" href="https://www.teretahiti.pf" target="_blank" rel="noopener" data-i18n="timetable">Horaires et itinéraires</a>
   </section>
+
   <section class="card" id="meteo">
-    <h2>Météo et cyclone</h2>
-    <div class="row"><div><div class="lab">Vigilance météo</div><div class="sm">Carte des 17 zones, mise à jour à 5 h et 15 h</div></div></div>
-    <a class="btn" href="https://meteo.pf/fr/vigilance" target="_blank" rel="noopener">Ouvrir la vigilance</a>
-    <a class="ghost" href="https://meteo.pf/fr/cyclone/alerte-cyclonique" target="_blank" rel="noopener">Alerte cyclonique</a>
-    <div class="note">Bulletin par téléphone : <a class="tel" href="tel:+68940442708">40 44 27 08</a></div>
+    <h2><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M7 16a4 4 0 010-8 5 5 0 019.6-1.2A3.5 3.5 0 1118 16z"/><path d="M8 19l-1 2M12 19l-1 2M16 19l-1 2"/></svg><span data-i18n="meteo">Météo et cyclone</span></h2>
+    <div class="row"><div><div class="lab" data-i18n="vigilance">Vigilance météo</div><div class="sm" data-i18n="vigilanceNote">Carte des 17 zones, mise à jour à 5 h et 15 h</div></div></div>
+    <a class="btn" href="https://meteo.pf/fr/vigilance" target="_blank" rel="noopener" data-i18n="openVigilance">Ouvrir la vigilance</a>
+    <a class="ghost" href="https://meteo.pf/fr/cyclone/alerte-cyclonique" target="_blank" rel="noopener" data-i18n="cyclone">Alerte cyclonique</a>
+    <div class="note"><span data-i18n="phoneBulletin">Bulletin par téléphone</span> : <a class="tel" href="tel:+68940442708" style="display:inline">40 44 27 08</a></div>
   </section>
 </main>
-<footer>Données relevées le 5 décembre 2026 sur les sites des communes, de Fenua Ma et de la Direction des transports terrestres. Les jours peuvent changer les semaines de fête ; en cas de doute, appeler la mairie.<br>Ajoutez la page à l'écran d'accueil pour l'ouvrir comme une application.</footer>
-<div class="tabbar">
-  <a href="#today">Aujourd'hui</a><a href="#dechets">Déchets</a><a href="#secours">Secours</a><a href="#services">Services</a><a href="#meteo">Météo</a>
-</div>
+
+<footer>
+  <div id="footNote">Données relevées le 5 décembre 2026 sur les sites des communes, de Fenua Ma et de la Direction des transports terrestres.</div>
+</footer>
+
+<nav class="tabbar">
+  <a href="#today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg><span data-i18n="today">Aujourd'hui</span></a>
+  <a href="#dechets"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg><span data-i18n="dechets">Déchets</span></a>
+  <a href="#secours"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v6M9 11h6"/></svg><span data-i18n="secours">Secours</span></a>
+  <a href="#services"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/></svg><span data-i18n="servicesShort">Services</span></a>
+  <a href="#meteo"><svg viewBox="0 0 24 24"><path d="M7 16a4 4 0 010-8 5 5 0 019.6-1.2A3.5 3.5 0 1118 16z"/></svg><span data-i18n="meteoShort">Météo</span></a>
+</nav>
+
 <script>
-var COMMUNES = [
- {nom:"Papeete", gris:[
-   {lab:"Secteur 2 (vert) · quartiers", jours:[1,4]},
-   {lab:"Secteur 3 (jaune) · quartiers", jours:[2,5]},
-   {lab:"Centre-ville 1-1 · collecte de nuit", jours:[1,3,5]},
-   {lab:"Centre-ville 1-2 · collecte de nuit", jours:[2,4,6]}],
-  vert:[{lab:"Bac vert · tous secteurs", jours:[3]}],
-  autres:[{t:"Végétaux et encombrants", d:"Semaines paires pour les végétaux, impaires pour les encombrants, chacun un jour fixe selon le quartier : lundi Taunoa-Patutoa, mardi Mamao-Titioro, mercredi Mission-Orovini, jeudi Paofai-Tipaerui. À sortir la veille à partir de 18 h."}],
-  tel:[{l:"Bureau de la propreté", n:"40 41 58 51"},{l:"Autre ligne BPU", n:"40 41 57 49"}]},
- {nom:"Punaauia", gris:[{lab:"Bac gris · toute la commune", jours:[1,5]}],
-  vert:[{lab:"Bac vert", jours:[3]}],
-  autres:[{t:"Déchets verts", d:"En sacs, mardi et jeudi ; en vrac par secteurs."},{t:"Encombrants", d:"Demande au guichet unique de la mairie, ou dépôt à la zone industrielle de la Punaruu."}],
-  tel:[], site:{l:"punaauia.pf", u:"https://www.punaauia.pf/pages-detail/collecte-des-dechets-2/"}},
- {nom:"Faa'a", gris:[{lab:"Secteur 1 · Teroma au RIMAP", jours:[1,4]},{lab:"Secteur 2 · Oremu à Pamatai Hills", jours:[2,5]}],
-  vert:[],
-  autres:[{t:"Déchets verts", d:"Ramassés deux fois par semaine."},{t:"Encombrants", d:"Une fois par semaine, sur demande auprès de la mairie."}],
-  tel:[{l:"Mairie de Faa'a", n:"40 80 09 60"}], site:{l:"faaa.pf", u:"https://www.faaa.pf/p/calendrier-de-collecte"}},
- {nom:"Arue", gris:[{lab:"Bac gris · lundi et jeudi", jours:[1,4]}],
-  vert:[{lab:"Bac vert", jours:[3]}],
-  autres:[{t:"Végétaux et encombrants", d:"Alternés chaque semaine : végétaux en semaine paire, encombrants en semaine impaire. Le jour dépend du secteur, du lundi au jeudi."}],
-  tel:[{l:"Service technique", n:"40 42 57 72"}], site:{l:"arue.pf", u:"https://www.arue.pf/collecte-dechets-verts-et-encombrant-le-calendrier-2026/"}},
- {nom:"Mahina", gris:[{lab:"Bac gris · mercredi matin", jours:[3], note:"Toutes les deux semaines selon le calendrier communal"}],
-  vert:[{lab:"Bac vert", jours:[3]}],
-  autres:[{t:"Végétaux et encombrants", d:"Une fois par mois et par secteur, du lundi au jeudi selon le quartier. À déposer le week-end précédent."}],
-  tel:[{l:"Centre technique", n:"40 48 14 28"}], site:{l:"commune-mahina.pf", u:"https://commune-mahina.pf/environnement-2/"}},
- {nom:"Pirae", gris:[],
-  vert:[{lab:"Bac vert · mercredi", jours:[3]}],
-  autres:[{t:"Déchets verts", d:"Une fois par semaine, lundi, mardi ou mercredi selon le secteur."},{t:"Encombrants", d:"Une fois par mois, le vendredi ou le jeudi selon le secteur."},{"t":"Jours du bac gris","d":"À confirmer auprès du service technique."}],
-  tel:[{l:"Service technique", n:"40 50 80 73"}]},
- {nom:"Paea", gris:[{lab:"Bac gris · lundi et vendredi", jours:[1,5]}],
-  vert:[{lab:"Bac vert · mercredi", jours:[3]}],
-  autres:[{t:"Déchets verts", d:"Ramassage communal suspendu depuis mars 2026 sur décision du conseil municipal. La commune organise des dépôts décentralisés, environ une fois par mois."}],
-  tel:[{l:"Guichet unique", n:"40 54 85 10"}]},
- {nom:"Papara", gris:[{lab:"Lundi et jeudi · PK 29 à 41 et quartiers", jours:[1,4]},{lab:"Mardi et vendredi · quartiers PK 36,2 à 41", jours:[2,5]}],
-  vert:[{lab:"Bac vert · mercredi, PK 29 à 41", jours:[3]}],
-  autres:[{t:"Encombrants", d:"Mini-déchèterie au service technique, ou enlèvement à domicile sur demande écrite au Tavana."}],
-  tel:[{l:"Mairie", n:"40 54 75 47"},{l:"Service technique", n:"40 57 38 15"}]},
- {nom:"Teva I Uta", gris:[{lab:"Zones 1 et 3 · Mataiea et Papeari", jours:[1,4]},{lab:"Zone 2 · Oututaihia au supermarché", jours:[2,5]}],
-  vert:[{lab:"Bac vert · mercredi, toutes zones", jours:[3]}],
-  autres:[{t:"Horaires", d:"Collecte de 6 h à 14 h. Suspendue les jours fériés."}],
-  tel:[{l:"Service technique", n:"40 57 42 58"}]},
- {nom:"Taiarapu-Est", gris:[], vert:[], autres:[{t:"Collecte", d:"Jours et secteurs non publiés en ligne. Appeler la mairie pour le calendrier de votre quartier."}], tel:[{l:"Mairie", n:"40 54 78 08"}]},
- {nom:"Taiarapu-Ouest", gris:[], vert:[], autres:[{t:"Collecte", d:"Jours et secteurs non publiés en ligne. Appeler la mairie de votre district."}], tel:[{l:"Mairie de Toahotu", n:"40 54 80 30"},{l:"Mairie de Vairao", n:"40 54 81 05"}]},
- {nom:"Hitia'a O Te Ra", gris:[], vert:[], autres:[{t:"Collecte", d:"Calendrier par secteur non publié en ligne. Appeler le service technique."}], tel:[{l:"Service technique", n:"40 52 16 16"}]},
- {nom:"Moorea-Maiao", gris:[], vert:[{lab:"Bac vert · mardi à Moorea", jours:[2]}], autres:[{t:"Collecte", d:"Jours du bac gris à confirmer auprès du service technique de la mairie."}], tel:[{l:"Service technique", n:"40 55 08 35"}]}
+var T={
+ fr:{tagline:"Le quotidien du fenua, en un coup d'œil",commune:"Ma commune",today:"Aujourd'hui",dechets:"Déchets",secours:"Secours",services:"Services publics",servicesShort:"Services",transport:"Bus · Tere Tahiti",meteo:"Météo et cyclone",meteoShort:"Météo",
+  police:"Police",pompiers:"Pompiers",hopital:"Hôpital · CHPF",hopitalAdr:"Avenue du Général de Gaulle, Pirae · urgences 24 h/24",commissariat:"Commissariat de Papeete",gendarmerie:"Gendarmerie",caserne:"Centre de secours · Papeete",
+  sosNote:"Si vous ne pouvez pas parler, envoyez un SMS au 114. Depuis un mobile, le 112 fonctionne aussi.",
+  poste:"Poste · OPT",vini:"Internet, téléphone, TV",edt:"Électricité · EDT dépannage",edtNote:"Panne de courant, 24 h/24 et 7 j/7",pays:"Pays · accueil général",cpsAdr:"11 avenue du Commandant Chessé, Papeete",cpsFaaa:"Dans l'enceinte de la mairie",cpsPuna:"À la mairie, 1er étage",
+  fare:"150 F le trajet",fareNote:"Tarif unique annoncé, réseau RTCT",hours:"De 5 h à 17 h environ",hoursNote:"Aucun départ de terminus après 18 h 20",sunday:"Dimanche très réduit",sundayNote:"Ne pas compter sur un bus tard le soir",timetable:"Horaires et itinéraires",
+  vigilance:"Vigilance météo",vigilanceNote:"Carte des 17 zones, mise à jour à 5 h et 15 h",openVigilance:"Ouvrir la vigilance",cyclone:"Alerte cyclonique",phoneBulletin:"Bulletin par téléphone",
+  tonight:"Ce soir",nothing:"Rien à sortir aujourd'hui",next:"Prochaine collecte",sector:"Selon votre secteur",seeMairie:"Calendrier à confirmer auprès de la mairie",bacGris:"Bac gris",bacVert:"Bac vert",
+  days:["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],inDays:"dans",note:"Données relevées le 5 décembre 2026 sur les sites des communes, de Fenua Ma et de la Direction des transports terrestres.",mairie:"Mairie de",open:"lundi au jeudi, 7 h 30 à 15 h 30"},
+ re:{tagline:"Te ora o te fenua, i te ho'e hi'opo'ara'a",commune:"Tō'u 'oire",today:"I tēnei rā",dechets:"'Ōpala",secours:"Tauturu",services:"Tāvini",servicesShort:"Tāvini",transport:"Pere'o'o",meteo:"Meteo",meteoShort:"Meteo",
+  police:"Mūtini",pompiers:"Pompiers",hopital:"Hopitala · CHPF",hopitalAdr:"Avenue du Général de Gaulle, Pirae",commissariat:"Commissariat · Papeete",gendarmerie:"Gendarmerie",caserne:"Fare tine'a · Papeete",
+  sosNote:"Aita e parau, fa'aune te SMS i te 114.",
+  poste:"Fare rata · OPT",vini:"Initaneti, niuniu, TV",edt:"Uira · EDT",edtNote:"Pau te uira, 24 h/24",pays:"Te Pays",cpsAdr:"Avenue du Commandant Chessé, Papeete",cpsFaaa:"I roto i te 'oire",cpsPuna:"I te 'oire, 1er étage",
+  fare:"150 F te tere",fareNote:"Te hō'ē te parau no te tere",hours:"Mai te 5 h i te 17 h",hoursNote:"Aita e tere i muri i te 18 h 20",sunday:"Vāhi iti i te tāpate",sundayNote:"Aita e pere'o'o po'ipo'i",timetable:"Te mau hora",
+  vigilance:"Meteo",vigilanceNote:"17 vāhi, 5 h e 15 h",openVigilance:"Iriti i te meteo",cyclone:"Alerte cyclone",phoneBulletin:"Niuniu meteo",
+  tonight:"I teie pō",nothing:"'Aita e 'ōpala i tēnei rā",next:"Te 'ōpala a muri a'e",sector:"Ia au i tō'u vāhi",seeMairie:"Ia fa'apapū i te 'oire",bacGris:"Bac gris",bacVert:"Bac vert",
+  days:["tāpate","mōnire","tūrure","ehuere","fārare","pāite","māmate"],inDays:"i roto i",note:"Reo mā'ohi: traduction partielle, à valider par un locuteur natif.",mairie:"'Oire o",open:"mōnire e tūrure, 7 h 30 i te 15 h 30"},
+ en:{tagline:"Everyday life in the fenua, at a glance",commune:"My commune",today:"Today",dechets:"Waste",secours:"Emergency",services:"Public services",servicesShort:"Services",transport:"Bus · Tere Tahiti",meteo:"Weather and cyclone",meteoShort:"Weather",
+  police:"Police",pompiers:"Fire",hopital:"Hospital · CHPF",hopitalAdr:"Avenue du Général de Gaulle, Pirae · 24/7 emergency",commissariat:"Papeete police station",gendarmerie:"Gendarmerie",caserne:"Fire station · Papeete",
+  sosNote:"If you cannot speak, text 114. From a mobile, 112 also works.",
+  poste:"Post office · OPT",vini:"Internet, phone, TV",edt:"Electricity · EDT breakdown",edtNote:"Power outage, 24/7",pays:"Government · main desk",cpsAdr:"11 avenue du Commandant Chessé, Papeete",cpsFaaa:"Inside the town hall",cpsPuna:"Town hall, first floor",
+  fare:"150 F per trip",fareNote:"Single fare announced, RTCT network",hours:"Roughly 5 am to 5 pm",hoursNote:"No departure from the terminus after 6:20 pm",sunday:"Very limited on Sunday",sundayNote:"Do not rely on a late bus",timetable:"Timetables and routes",
+  vigilance:"Weather warning",vigilanceNote:"17-zone map, updated at 5 am and 3 pm",openVigilance:"Open the warning map",cyclone:"Cyclone alert",phoneBulletin:"Bulletin by phone",
+  tonight:"Tonight",nothing:"Nothing to put out today",next:"Next collection",sector:"Depending on your area",seeMairie:"Check the calendar with the town hall",bacGris:"Grey bin",bacVert:"Green bin",
+  days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],inDays:"in",note:"Data collected on 5 December 2026 from commune websites, Fenua Ma and the land transport directorate.",mairie:"Town hall of",open:"Monday to Thursday, 7:30 am to 3:30 pm"}
+};
+var LANG="fr";
+function t(k){return (T[LANG]&&T[LANG][k])||T.fr[k]||k}
+var COMMUNES=[
+ {nom:"Papeete", gris:[{lab:"Secteur 2 (vert) · quartiers",jours:[1,4]},{lab:"Secteur 3 (jaune) · quartiers",jours:[2,5]},{lab:"Centre-ville 1-1 · collecte de nuit",jours:[1,3,5]},{lab:"Centre-ville 1-2 · collecte de nuit",jours:[2,4,6]}],
+  vert:[{lab:"Bac vert · tous secteurs",jours:[3]}],
+  autres:[{t:"Végétaux et encombrants",d:"Semaines paires pour les végétaux, impaires pour les encombrants, un jour fixe par quartier : lundi Taunoa-Patutoa, mardi Mamao-Titioro, mercredi Mission-Orovini, jeudi Paofai-Tipaerui."}],
+  tel:[{l:"Bureau de la propreté",n:"40 41 58 51"},{l:"Autre ligne BPU",n:"40 41 57 49"}]},
+ {nom:"Punaauia", gris:[{lab:"Bac gris · toute la commune",jours:[1,5]}],vert:[{lab:"Bac vert",jours:[3]}],
+  autres:[{t:"Déchets verts",d:"En sacs, mardi et jeudi ; en vrac par secteurs."},{t:"Encombrants",d:"Demande au guichet unique, ou dépôt à la zone industrielle de la Punaruu."}],
+  tel:[],site:{l:"punaauia.pf",u:"https://www.punaauia.pf/pages-detail/collecte-des-dechets-2/"}},
+ {nom:"Faa'a", gris:[{lab:"Secteur 1 · Teroma au RIMAP",jours:[1,4]},{lab:"Secteur 2 · Oremu à Pamatai Hills",jours:[2,5]}],vert:[],
+  autres:[{t:"Déchets verts",d:"Ramassés deux fois par semaine."},{t:"Encombrants",d:"Une fois par semaine, sur demande."}],
+  tel:[{l:"Mairie de Faa'a",n:"40 80 09 60"}],site:{l:"faaa.pf",u:"https://www.faaa.pf/p/calendrier-de-collecte"}},
+ {nom:"Arue", gris:[{lab:"Bac gris · lundi et jeudi",jours:[1,4]}],vert:[{lab:"Bac vert",jours:[3]}],
+  autres:[{t:"Végétaux et encombrants",d:"Alternés chaque semaine : végétaux en semaine paire, encombrants en semaine impaire, selon le secteur."}],
+  tel:[{l:"Service technique",n:"40 42 57 72"}],site:{l:"arue.pf",u:"https://www.arue.pf/collecte-dechets-verts-et-encombrant-le-calendrier-2026/"}},
+ {nom:"Mahina", gris:[{lab:"Bac gris · mercredi matin",jours:[3],note:"Toutes les deux semaines"}],vert:[{lab:"Bac vert",jours:[3]}],
+  autres:[{t:"Végétaux et encombrants",d:"Une fois par mois et par secteur, du lundi au jeudi."}],
+  tel:[{l:"Centre technique",n:"40 48 14 28"}],site:{l:"commune-mahina.pf",u:"https://commune-mahina.pf/environnement-2/"}},
+ {nom:"Pirae", gris:[],vert:[{lab:"Bac vert · mercredi",jours:[3]}],
+  autres:[{t:"Déchets verts",d:"Une fois par semaine, lundi, mardi ou mercredi selon le secteur."},{t:"Encombrants",d:"Une fois par mois, jeudi ou vendredi selon le secteur."},{t:"Bac gris","d":"À confirmer auprès du service technique."}],
+  tel:[{l:"Service technique",n:"40 50 80 73"}]},
+ {nom:"Paea", gris:[{lab:"Bac gris · lundi et vendredi",jours:[1,5]}],vert:[{lab:"Bac vert · mercredi",jours:[3]}],
+  autres:[{t:"Déchets verts",d:"Ramassage communal suspendu depuis mars 2026 ; dépôts décentralisés environ une fois par mois."}],
+  tel:[{l:"Guichet unique",n:"40 54 85 10"}]},
+ {nom:"Papara", gris:[{lab:"Lundi et jeudi · PK 29 à 41",jours:[1,4]},{lab:"Mardi et vendredi · quartiers PK 36,2 à 41",jours:[2,5]}],vert:[{lab:"Bac vert · mercredi",jours:[3]}],
+  autres:[{t:"Encombrants",d:"Mini-déchèterie au service technique, ou enlèvement sur demande écrite au Tavana."}],
+  tel:[{l:"Mairie",n:"40 54 75 47"},{l:"Service technique",n:"40 57 38 15"}]},
+ {nom:"Teva I Uta", gris:[{lab:"Zones 1 et 3 · Mataiea et Papeari",jours:[1,4]},{lab:"Zone 2 · Oututaihia au supermarché",jours:[2,5]}],vert:[{lab:"Bac vert · mercredi",jours:[3]}],
+  autres:[{t:"Horaires",d:"Collecte de 6 h à 14 h, suspendue les jours fériés."}],
+  tel:[{l:"Service technique",n:"40 57 42 58"}]},
+ {nom:"Taiarapu-Est", gris:[],vert:[],autres:[{t:"Collecte",d:"Jours non publiés en ligne. Appeler la mairie pour votre quartier."}],tel:[{l:"Mairie",n:"40 54 78 08"}]},
+ {nom:"Taiarapu-Ouest", gris:[],vert:[],autres:[{t:"Collecte",d:"Jours non publiés en ligne. Appeler la mairie de votre district."}],tel:[{l:"Toahotu",n:"40 54 80 30"},{l:"Vairao",n:"40 54 81 05"}]},
+ {nom:"Hitia'a O Te Ra", gris:[],vert:[],autres:[{t:"Collecte",d:"Calendrier par secteur non publié en ligne. Appeler le service technique."}],tel:[{l:"Service technique",n:"40 52 16 16"}]},
+ {nom:"Moorea-Maiao", gris:[],vert:[{lab:"Bac vert · mardi à Moorea",jours:[2]}],autres:[{t:"Collecte",d:"Jours du bac gris à confirmer auprès du service technique."}],tel:[{l:"Service technique",n:"40 55 08 35"}]}
 ];
-var JOURS = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+var MAIRIES={"Papeete":{n:"40 41 57 00",a:"Rue Paul Gauguin"},"Punaauia":{n:"40 86 56 56",a:""},"Faa'a":{n:"40 80 09 60",a:""},"Arue":{n:"40 42 57 72",a:"Service technique"},"Mahina":{n:"40 48 14 28",a:"Centre technique"},"Pirae":{n:"40 50 80 80",a:"Avenue Ariipaea Pomare"},"Paea":{n:"40 54 85 10",a:"Guichet unique"},"Papara":{n:"40 54 75 47",a:"PK 36"},"Teva I Uta":{n:"40 57 42 58",a:"Service technique"},"Taiarapu-Est":{n:"40 54 78 08",a:"Mairie"},"Taiarapu-Ouest":{n:"40 54 80 30",a:"Toahotu"},"Hitia'a O Te Ra":{n:"40 52 16 16",a:"Service technique"},"Moorea-Maiao":{n:"40 55 08 35",a:"Service technique"}};
 function idx(d){var j=d.getDay();return j===0?7:j}
-function nomJour(i){return JOURS[i%7]}
-function joursPlus(i){var today=idx(new Date());var n=(i-today+7)%7;return n}
-function statusPill(jours,note){
+function nomJour(i){return t("days")[i%7]}
+function plus(i){return (i-idx(new Date())+7)%7}
+function pill(jours){
   var best=99,jj=0;
-  for(var k=0;k<jours.length;k++){var n=joursPlus(jours[k]);if(n<best){best=n;jj=jours[k]}}
+  for(var k=0;k<jours.length;k++){var n=plus(jours[k]);if(n<best){best=n;jj=jours[k]}}
   var cls=best===0?"pill now":(best===1?"pill soon":"pill");
-  var txt=best===0?"aujourd'hui":(best===1?"demain":nomJour(jj));
-  if(best>1)txt=nomJour(jj)+" · dans "+best+" j";
+  var txt=best===0?t("tonight").toLowerCase():(best===1?nomJour(jj):nomJour(jj)+" · "+t("inDays")+" "+best+" j");
   return {cls:cls,txt:txt,best:best,jj:jj};
 }
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-var MAIRIES={"Papeete":{n:"40 41 57 00",a:"Rue Paul Gauguin"},"Punaauia":{n:"40 86 56 56",a:""},"Faa'a":{n:"40 80 09 60",a:""},"Arue":{n:"40 42 57 72",a:"Service technique"},"Mahina":{n:"40 48 14 28",a:"Centre technique"},"Pirae":{n:"40 50 80 80",a:"Avenue Ariipaea Pomare"},"Paea":{n:"40 54 85 10",a:"Guichet unique"},"Papara":{n:"40 54 75 47",a:"PK 36"},"Teva I Uta":{n:"40 57 42 58",a:"Service technique"},"Taiarapu-Est":{n:"40 54 78 08",a:"Mairie"},"Taiarapu-Ouest":{n:"40 54 80 30",a:"Mairie de Toahotu"},"Hitia'a O Te Ra":{n:"40 52 16 16",a:"Service technique"},"Moorea-Maiao":{n:"40 55 08 35",a:"Service technique"}};
 function renderMairie(c){
-  var m=MAIRIES[c.nom]||null;var box=document.getElementById("mairieBox");if(!box||!m)return;
-  box.innerHTML='<div class="row"><div><div class="lab">Mairie de '+esc(c.nom)+'</div><div class="sm">'+(m.a?esc(m.a)+" · ":"")+'lundi au jeudi 7 h 30 à 15 h 30</div></div><a class="tel" href="tel:+689'+m.n.replace(/ /g,"")+'">'+esc(m.n)+'</a></div>';
+  var m=MAIRIES[c.nom];var box=document.getElementById("mairieBox");if(!box)return;
+  if(!m){box.innerHTML="";return}
+  box.innerHTML='<div class="row"><div><div class="lab">'+esc(t("mairie"))+' '+esc(c.nom)+'</div><div class="sm">'+(m.a?esc(m.a)+" · ":"")+esc(t("open"))+'</div></div><a class="tel" href="tel:+689'+m.n.replace(/ /g,"")+'">'+esc(m.n)+'</a></div>';
 }
 function render(){
   var i=parseInt(document.getElementById("commune").value,10);
-  var c=COMMUNES[i];
-  var todayIdx=idx(new Date());
+  var c=COMMUNES[i]||COMMUNES[0];
   var items=[];
-  (c.gris||[]).forEach(function(f){items.push({type:"Bac gris",lab:f.lab,jours:f.jours,note:f.note})});
-  (c.vert||[]).forEach(function(f){items.push({type:"Bac vert",lab:f.lab,jours:f.jours,note:f.note})});
-  items.forEach(function(it){var st=statusPill(it.jours);it.s=st;it.sort=st.best});
+  (c.gris||[]).forEach(function(f){items.push({type:t("bacGris"),lab:f.lab,jours:f.jours,note:f.note})});
+  (c.vert||[]).forEach(function(f){items.push({type:t("bacVert"),lab:f.lab,jours:f.jours,note:f.note})});
+  items.forEach(function(it){var s=pill(it.jours);it.s=s;it.sort=s.best});
   items.sort(function(a,b){return a.sort-b.sort});
   var multi=((c.gris||[]).length>1)||((c.vert||[]).length>1);
   var todays=items.filter(function(x){return x.sort===0});
-  var t=document.getElementById("today");
   var h="";
   if(todays.length&&!multi){
-    h+='<div class="big">Ce soir : '+esc(todays[0].type.toLowerCase())+'</div>';
-    h+='<div class="sub">'+esc(todays[0].lab)+(todays[0].note?" · "+esc(todays[0].note):"")+'</div>';
+    h+='<div class="lead"><span class="accent">'+esc(t("tonight"))+'</span>'+(LANG==="en"?": ":" : ")+'+esc(todays[0].type.toLowerCase())+'</div><div class="sub">'+esc(todays[0].lab)+(todays[0].note?" · "+esc(todays[0].note):"")+'</div>';
   } else if(todays.length&&multi){
-    h+='<div class="big">Selon votre secteur</div>';
-    h+='<div class="sub">Ce soir : '+todays.map(function(o){return esc(o.type.toLowerCase())+" — "+esc(o.lab)}).join(" ; ")+'</div>';
+    h+='<div class="lead">'+esc(t("sector"))+'</div><div class="sub">'+todays.map(function(o){return esc(o.type.toLowerCase())+" — "+esc(o.lab)}).join(" · ")+'</div>';
   } else if(items.length){
-    h+='<div class="big">Rien à sortir aujourd\'hui</div>';
-    h+='<div class="sub">Prochaine collecte : '+esc(items[0].type.toLowerCase())+', '+esc(nomJour(items[0].s.jj))+(multi?" · selon votre secteur":"")+'</div>';
+    h+='<div class="lead">'+esc(t("nothing"))+'</div><div class="sub">'+esc(t("next"))+(LANG==="en"?": ":" : ")++esc(items[0].type.toLowerCase())+', '+esc(nomJour(items[0].s.jj))+(multi?" · "+esc(t("sector")):"")+'</div>';
   } else {
-    h+='<div class="big">'+esc(c.nom)+'</div>';
-    h+='<div class="sub">Calendrier à confirmer auprès de la mairie</div>';
+    h+='<div class="lead">'+esc(c.nom)+'</div><div class="sub">'+esc(t("seeMairie"))+'</div>';
   }
-  if(todayIdx===3){h+='<div class="note">Mercredi : jour habituel du bac vert sur le fenua.</div>'}
-  t.innerHTML=h;
-
-  var d=document.getElementById("dechets");
-  var h2="<h2>Déchets · "+esc(c.nom)+"</h2>";
-  if(items.length){
-    items.forEach(function(it){
-      h2+='<div class="row"><div><div class="lab">'+esc(it.type)+'</div><div class="sm">'+esc(it.lab)+(it.note?" · "+esc(it.note):"")+'</div></div><div class="'+it.s.cls+'">'+esc(it.s.txt)+'</div></div>';
-    });
-  }
-  (c.autres||[]).forEach(function(a){h2+='<div class="row"><div><div class="lab">'+esc(a.t)+'</div><div class="sm">'+esc(a.d)+'</div></div></div>'});
-  if(c.tel&&c.tel.length){
-    c.tel.forEach(function(t2){h2+='<div class="row"><div><div class="lab">'+esc(t2.l)+'</div></div><a class="tel" href="tel:+689'+t2.n.replace(/ /g,"")+'">'+esc(t2.n)+'</a></div>'});
-  }
-  if(c.site){h2+='<a class="ghost" href="'+c.site.u+'" target="_blank" rel="noopener">Calendrier officiel · '+esc(c.site.l)+'</a>'}
-  d.innerHTML=h2;
+  document.getElementById("todayBody").innerHTML=h;
+  document.getElementById("dechetsCommune").textContent=c.nom;
+  var b="";
+  items.forEach(function(it){b+='<div class="row"><div><div class="lab">'+esc(it.type)+'</div><div class="sm">'+esc(it.lab)+(it.note?" · "+esc(it.note):"")+'</div></div><div class="'+it.s.cls+'">'+esc(it.s.txt)+'</div></div>'});
+  (c.autres||[]).forEach(function(a){b+='<div class="row"><div><div class="lab">'+esc(a.t)+'</div><div class="sm">'+esc(a.d)+'</div></div></div>'});
+  (c.tel||[]).forEach(function(x){b+='<div class="row"><div><div class="lab">'+esc(x.l)+'</div></div><a class="tel" href="tel:+689'+x.n.replace(/ /g,"")+'">'+esc(x.n)+'</a></div>'});
+  if(c.site){b+='<a class="ghost" href="'+c.site.u+'" target="_blank" rel="noopener">'+esc(c.site.l)+'</a>'}
+  document.getElementById("dechetsBody").innerHTML=b;
   renderMairie(c);
-};
+}
+function setLang(l){
+  LANG=l;document.documentElement.lang=(l==="re"?"ty":l);
+  var els=document.querySelectorAll("[data-i18n]");
+  for(var i=0;i<els.length;i++){els[i].textContent=t(els[i].getAttribute("data-i18n"))}
+  document.getElementById("footNote").textContent=t("note");
+  var btns=document.querySelectorAll("#langs button");
+  for(var k=0;k<btns.length;k++){btns[k].className=(btns[k].getAttribute("data-lang")===l?"on":"")}
+  try{localStorage.setItem("fenua_lang",l)}catch(e){}
+  render();
+}
 var sel=document.getElementById("commune");
 COMMUNES.forEach(function(c,i){var o=document.createElement("option");o.value=i;o.textContent=c.nom;sel.appendChild(o)});
-var saved=null;
-try{saved=localStorage.getItem("fenua_commune")}catch(e){}
-if(saved!==null&&COMMUNES[parseInt(saved,10)]){sel.value=saved}
-var now=new Date();
-var opts={weekday:"long",day:"numeric",month:"long",year:"numeric"};
-document.getElementById("dateLine").textContent=now.toLocaleDateString("fr-FR",opts);
-sel.addEventListener("change",function(){
-  try{localStorage.setItem("fenua_commune",sel.value)}catch(e){}
-  render();
-});
-render();
-</script>
-<script>
-if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+var savedC=null,savedL=null;
+try{savedC=localStorage.getItem("fenua_commune");savedL=localStorage.getItem("fenua_lang")}catch(e){}
+if(savedC!==null&&COMMUNES[parseInt(savedC,10)]){sel.value=savedC}
+if(savedL&&T[savedL]){LANG=savedL}
+sel.addEventListener("change",function(){try{localStorage.setItem("fenua_commune",sel.value)}catch(e){}render()});
+var lb=document.querySelectorAll("#langs button");
+for(var z=0;z<lb.length;z++){lb[z].addEventListener("click",function(){setLang(this.getAttribute("data-lang"))})}
+setLang(LANG);
 </script>
 </body>
 </html>
