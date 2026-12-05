@@ -461,7 +461,7 @@ main,.bar,footer{position:relative;z-index:2}
 
 <footer>
   <div id="footNote">Données relevées le 5 décembre 2026 sur les sites des communes, de Fenua Ma et de la Direction des transports terrestres.</div>
-  <div class="verif" id="verif">Version 10 · 5 décembre 2026 · empreinte <span class="hash">e2efd792ebf8</span></div>
+  <div class="verif" id="verif">Version 10 · 5 décembre 2026 · empreinte <span class="hash">1031d47e757e</span></div>
 </footer>
 
 <nav class="tabbar">
@@ -809,7 +809,8 @@ setLang(LANG);
     el.className=el.className+" on";
     var tabs=document.querySelectorAll(".tabbar a");
     for(var j=0;j<tabs.length;j++){ tabs[j].className=(tabs[j].getAttribute("href")==="#"+id)?"on":""; }
-    try{ window.scrollTo(0,0); }catch(e){}
+    try{ history.scrollRestoration="manual"; }catch(e){}
+    try{ window.scrollTo(0,0); requestAnimationFrame(function(){window.scrollTo(0,0)}); setTimeout(function(){window.scrollTo(0,0)},80); }catch(e){}
     if(id==="accueil"){ document.title="Fenua Quotidien"; } else { var h=el.querySelector("h2"); document.title=(h?h.textContent:"Fenua")+" · Fenua Quotidien"; }
   }
   window.addEventListener("hashchange",go);
