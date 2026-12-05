@@ -24,9 +24,9 @@ body{background:var(--sand);color:var(--ink);font-family:-apple-system,BlinkMacS
 .brand{font-size:19px;letter-spacing:.16em;font-weight:800}
 .brand small{display:block;font-size:10px;letter-spacing:.3em;color:#9fd6d4;font-weight:600;margin-top:3px}
 .tagline{font-size:12.5px;color:#cfe9e6;margin-top:22px;max-width:230px;line-height:1.4}
-.bigbtn{border:1px solid rgba(255,255,255,.45);background:rgba(8,58,66,.55);color:#fff;font-weight:800;font-size:13px;padding:7px 9px;border-radius:9px;min-height:34px;line-height:1}
+.bigbtn{border:1px solid rgba(255,255,255,.45);background:#0b4f59;color:#fff;font-weight:800;font-size:13px;padding:7px 9px;border-radius:9px;min-height:34px;line-height:1}
 .langs{display:flex;gap:4px;background:rgba(255,255,255,.12);border-radius:10px;padding:3px}
-.langs{display:flex;gap:4px;background:rgba(8,58,66,.55);padding:4px;border-radius:10px;backdrop-filter:blur(2px)}
+.langs{display:flex;gap:4px;background:#0b4f59;padding:4px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .langs button{border:0;background:transparent;color:#dff1ef;font-size:11.5px;font-weight:800;padding:7px 9px;border-radius:7px;letter-spacing:.04em;min-height:34px}
 .langs button.on{background:#fffdf8;color:#0d5560}
 .langs button.on{background:#fffdf8;color:#0b4f57}
@@ -188,7 +188,7 @@ footer{padding:6px 18px 0;color:#8a9a9c;font-size:11.5px;max-width:620px;margin:
 
 <script>
 var T={
- fr:{position:"Ma position",locate:"Me localiser",geoNote:"La position reste sur votre téléphone : elle n'est ni enregistrée ni envoyée. Elle sert à calculer l'itinéraire vers le lieu choisi.",map:"Carte",route:"Itinéraire",locating:"Localisation en cours…",denied:"Position refusée. Autorisez-la dans le navigateur, ou utilisez la carte ci-dessous.",tagline:"Le quotidien du fenua, en un coup d'œil",commune:"Ma commune",today:"Aujourd'hui",dechets:"Déchets",secours:"Secours",services:"Services publics",servicesShort:"Services",transport:"Bus · Tere Tahiti",meteo:"Météo et cyclone",meteoShort:"Météo",
+ fr:{position:"Ma position",locate:"Me localiser",geoNote:"Reste sur votre téléphone : rien n'est envoyé.",map:"Carte",route:"Itinéraire",locating:"Localisation en cours…",denied:"Position refusée. Autorisez-la dans le navigateur, ou utilisez la carte ci-dessous.",tagline:"Le quotidien du fenua, en un coup d'œil",commune:"Ma commune",today:"Aujourd'hui",dechets:"Déchets",secours:"Secours",services:"Services publics",servicesShort:"Services",transport:"Bus · Tere Tahiti",meteo:"Météo et cyclone",meteoShort:"Météo",
   police:"Police",pompiers:"Pompiers",hopital:"Hôpital · CHPF",hopitalAdr:"Avenue du Général de Gaulle, Pirae · urgences 24 h/24",commissariat:"Commissariat de Papeete",gendarmerie:"Gendarmerie",caserne:"Centre de secours · Papeete",
   sosNote:"Si vous ne pouvez pas parler, envoyez un SMS au 114. Depuis un mobile, le 112 fonctionne aussi.",
   poste:"Poste · OPT",vini:"Internet, téléphone, TV",edt:"Électricité · EDT dépannage",edtNote:"Panne de courant, 24 h/24 et 7 j/7",pays:"Pays · accueil général",cpsAdr:"11 avenue du Commandant Chessé, Papeete",cpsFaaa:"Dans l'enceinte de la mairie",cpsPuna:"À la mairie, 1er étage",
@@ -196,7 +196,7 @@ var T={
   vigilance:"Vigilance météo",vigilanceNote:"Carte des 17 zones, mise à jour à 5 h et 15 h",openVigilance:"Ouvrir la vigilance",cyclone:"Alerte cyclonique",phoneBulletin:"Bulletin par téléphone",
   tonight:"Ce soir",nothing:"Rien à sortir aujourd'hui",next:"Prochaine collecte",sector:"Selon votre secteur",seeMairie:"Calendrier à confirmer auprès de la mairie",bacGris:"Bac gris",bacVert:"Bac vert",
   days:["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],inDays:"dans",note:"Données relevées le 5 décembre 2026 sur les sites des communes, de Fenua Ma et de la Direction des transports terrestres.",mairie:"Mairie de",open:"lundi au jeudi, 7 h 30 à 15 h 30"},
- re:{position:"Tō'u vāhi",locate:"Imiti i tō'u vāhi",geoNote:"Te vāhi e vai noa i roto i tō telefoni.",map:"Mapa",route:"Te tere",locating:"Te imi nei…",denied:"Aita i fariihia te vāhi.",tagline:"Te ora o te fenua, i te ho'e hi'opo'ara'a",commune:"Tō'u 'oire",today:"I tēnei rā",dechets:"'Ōpala",secours:"Tauturu",services:"Tāvini",servicesShort:"Tāvini",transport:"Pere'o'o",meteo:"Meteo",meteoShort:"Meteo",
+ re:{position:"Tō'u vāhi",locate:"Imiti i tō'u vāhi",geoNote:"Tei roto noa i tō telefoni.",map:"Mapa",route:"Te tere",locating:"Te imi nei…",denied:"Aita i fariihia te vāhi.",tagline:"Te ora o te fenua, i te ho'e hi'opo'ara'a",commune:"Tō'u 'oire",today:"I tēnei rā",dechets:"'Ōpala",secours:"Tauturu",services:"Tāvini",servicesShort:"Tāvini",transport:"Pere'o'o",meteo:"Meteo",meteoShort:"Meteo",
   police:"Mūtini",pompiers:"Pompiers",hopital:"Hopitala · CHPF",hopitalAdr:"Avenue du Général de Gaulle, Pirae",commissariat:"Commissariat · Papeete",gendarmerie:"Gendarmerie",caserne:"Fare tine'a · Papeete",
   sosNote:"Aita e parau, fa'aune te SMS i te 114.",
   poste:"Fare rata · OPT",vini:"Initaneti, niuniu, TV",edt:"Uira · EDT",edtNote:"Pau te uira, 24 h/24",pays:"Te Pays",cpsAdr:"Avenue du Commandant Chessé, Papeete",cpsFaaa:"I roto i te 'oire",cpsPuna:"I te 'oire, 1er étage",
@@ -204,7 +204,7 @@ var T={
   vigilance:"Meteo",vigilanceNote:"17 vāhi, 5 h e 15 h",openVigilance:"Iriti i te meteo",cyclone:"Alerte cyclone",phoneBulletin:"Niuniu meteo",
   tonight:"I teie pō",nothing:"'Aita e 'ōpala i tēnei rā",next:"Te 'ōpala a muri a'e",sector:"Ia au i tō'u vāhi",seeMairie:"Ia fa'apapū i te 'oire",bacGris:"Bac gris",bacVert:"Bac vert",
   days:["tāpate","mōnire","tūrure","ehuere","fārare","pāite","māmate"],inDays:"i roto i",note:"Reo mā'ohi: traduction partielle, à valider par un locuteur natif.",mairie:"'Oire o",open:"mōnire e tūrure, 7 h 30 i te 15 h 30"},
- en:{position:"My location",locate:"Locate me",geoNote:"Your position stays on your phone: it is neither stored nor sent. It only builds the route to the place you pick.",map:"Map",route:"Directions",locating:"Locating…",denied:"Location refused. Allow it in the browser, or use the map links below.",tagline:"Everyday life in the fenua, at a glance",commune:"My commune",today:"Today",dechets:"Waste",secours:"Emergency",services:"Public services",servicesShort:"Services",transport:"Bus · Tere Tahiti",meteo:"Weather and cyclone",meteoShort:"Weather",
+ en:{position:"My location",locate:"Locate me",geoNote:"Stays on your phone: nothing is sent.",map:"Map",route:"Directions",locating:"Locating…",denied:"Location refused. Allow it in the browser, or use the map links below.",tagline:"Everyday life in the fenua, at a glance",commune:"My commune",today:"Today",dechets:"Waste",secours:"Emergency",services:"Public services",servicesShort:"Services",transport:"Bus · Tere Tahiti",meteo:"Weather and cyclone",meteoShort:"Weather",
   police:"Police",pompiers:"Fire",hopital:"Hospital · CHPF",hopitalAdr:"Avenue du Général de Gaulle, Pirae · 24/7 emergency",commissariat:"Papeete police station",gendarmerie:"Gendarmerie",caserne:"Fire station · Papeete",
   sosNote:"If you cannot speak, text 114. From a mobile, 112 also works.",
   poste:"Post office · OPT",vini:"Internet, phone, TV",edt:"Electricity · EDT breakdown",edtNote:"Power outage, 24/7",pays:"Government · main desk",cpsAdr:"11 avenue du Commandant Chessé, Papeete",cpsFaaa:"Inside the town hall",cpsPuna:"Town hall, first floor",
