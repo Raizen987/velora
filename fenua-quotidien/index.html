@@ -186,6 +186,7 @@ footer{padding:8px 18px 0;color:#7A8C8F;font-size:11.5px;max-width:640px;margin:
 @keyframes kbD{from{background-size:122%;background-position:60% 54%}to{background-size:112%;background-position:46% 48%}}
 
 .view h4{font-size:.9rem;margin:14px 0 6px;color:#0e6b68;letter-spacing:.02em}
+.tile.noimg .thumb{background:linear-gradient(135deg,#12B3C7,#0A6473)}
 /* ---------- PAGES ---------- */
 /* ---------- SEMAINE, NUMÉROS, OUTILS ---------- */
 .quick{display:flex;gap:10px;margin:0 auto 16px;padding:0 14px;max-width:640px}
@@ -394,6 +395,7 @@ main,.bar,footer{position:relative;z-index:2}
   <a class="tile" href="#/services"><span class="thumb" aria-hidden="true"></span><span data-i18n="services2">Services</span></a>
   <a class="tile" href="#/transports"><span class="thumb" aria-hidden="true"></span><span data-i18n="transport2">Transports</span></a>
   <a class="tile" href="#/meteo"><span class="thumb" aria-hidden="true"></span><span data-i18n="meteo2">Météo</span></a>
+  <a class="tile noimg" href="#/public"><span class="thumb" aria-hidden="true"></span><span>Services publics</span></a>
   <a class="tile" href="#/position"><span class="thumb" aria-hidden="true"></span><span data-i18n="position">Position</span></a>
   <a class="tile" href="#/iles"><span class="thumb" aria-hidden="true"></span><span>Les îles</span></a>
   <a class="tile" href="#/securite"><span class="thumb" aria-hidden="true"></span><span data-i18n="securite">Sécurité</span></a>
@@ -519,7 +521,140 @@ main,.bar,footer{position:relative;z-index:2}
 </section>
 
 
-  <section class="card view" id="meteo">
+  
+<section class="card view" id="public">
+<div class="phead"><a class="back" href="#/accueil">← Retour</a><span class="ptitle">FENUA QUOTIDIEN</span></div>
+<div class="banner b_tuo" aria-hidden="true"><span class="glint"></span><span class="f p1"></span><span class="f p2"></span><span class="f p3"></span></div>
+<h2>Services publics</h2>
+<div class="sub">Six organismes, chacun sa page et ses rubriques, relevés le 5 décembre 2026.</div>
+<a class="callrow" href="#/p/edt"><b>EDT · Électricité</b><span>Pannes, factures</span></a>
+<a class="callrow" href="#/p/opt"><b>OPT · Postes et télécoms</b><span>Courrier, internet</span></a>
+<a class="callrow" href="#/p/port"><b>Port autonome de Papeete</b><span>Capitainerie, fret</span></a>
+<a class="callrow" href="#/p/aeroport"><b>Aéroport de Tahiti-Faa’a</b><span>Vols, bagages</span></a>
+<a class="callrow" href="#/p/cps"><b>CPS · Prévoyance sociale</b><span>Prestations, antennes</span></a>
+<a class="callrow" href="#/p/impots"><b>Impôts · DICP</b><span>Particuliers, entreprises</span></a>
+<div class="warnbox">Chaque page ne contient que ce qui est publié par l’organisme. Une information absente renvoie à son site ou à son standard.</div>
+</section>
+<section class="card view" id="p_edt">
+<div class="phead"><a class="back" href="#/public">← Retour</a><span class="ptitle">FENUA QUOTIDIEN</span></div>
+<div class="banner b_soc" aria-hidden="true"><span class="glint"></span><span class="f p1"></span><span class="f p2"></span><span class="f p3"></span></div>
+<h2>EDT · Électricité de Tahiti</h2>
+<div class="sub">Coordonnées relevées le 5 décembre 2026 sur edt.pf.</div>
+
+<h3>Dépannage et pannes</h3>
+<a class="callrow" href="tel:40867786"><b>Service clients et dépannage</b><span>40 86 77 86</span></a>
+<p>Du lundi au jeudi de 7 h à 15 h, le vendredi de 7 h à 14 h. En cas de coupure, signalez-la sur edt.pf ou par téléphone ; aucune plage de coupure programmée n'est publiée dans l'application.</p>
+<h3>Facture et paiement</h3>
+<a class="callrow" href="tel:444222"><b>Auto-relève et serveur vocal</b><span>44 42 22</span></a>
+<p>Facture et paiement en ligne dans l'espace client sur edt.pf. Relevé du compteur tous les quatre mois à Tahiti.</p>
+<h3>Agence et courrier</h3>
+<p>EDT, BP 8021, route de Puurai, 98 702 Faa'a, Tahiti.</p>
+<a class="callrow" href="tel:40831297"><b>Deuxième ligne</b><span>40 83 12 97</span></a>
+<p>Courriel : clientele@edt.engie.com. Les agences et leurs horaires sont listés sur edt.pf.</p>
+<div class="warnbox">Les horaires de coupure ne sont pas publiés de façon fiable : renseignez-vous sur edt.pf ou au 40 86 77 86.</div>
+
+</section>
+<section class="card view" id="p_opt">
+<div class="phead"><a class="back" href="#/public">← Retour</a><span class="ptitle">FENUA QUOTIDIEN</span></div>
+<div class="banner b_tuo" aria-hidden="true"><span class="glint"></span><span class="f p1"></span><span class="f p2"></span><span class="f p3"></span></div>
+<h2>OPT · Postes et télécommunications</h2>
+<div class="sub">Coordonnées relevées le 5 décembre 2026 sur opt.pf.</div>
+
+<h3>Courrier et colis</h3>
+<a class="callrow" href="tel:40489004"><b>Services postaux</b><span>40 48 90 04</span></a>
+<p>Suivi et tarifs sur vini.pf. Retrait des colis en bureau de poste, sur présentation d'une pièce d'identité.</p>
+<h3>Internet, téléphone et télévision</h3>
+<a class="callrow" href="tel:3950"><b>Service clients télécom</b><span>3950</span></a>
+<p>Offres et paiement sur mararapaiement.pf. Pour un déménagement ou une panne de ligne, passez par le 3950.</p>
+<h3>Services financiers</h3>
+<a class="callrow" href="tel:40489002"><b>Services financiers</b><span>40 48 90 02</span></a>
+<p>Comptes postaux et opérations financières de l'Office.</p>
+<h3>Siège et horaires</h3>
+<p>26 rond-point de la Base Marine, Fare Ute, BP 605, 98713 Papeete. Ouvert du lundi au vendredi de 7 h à 15 h 30.</p>
+<a class="callrow" href="tel:40487703"><b>Secrétariat général</b><span>40 48 77 03</span></a>
+
+</section>
+<section class="card view" id="p_port">
+<div class="phead"><a class="back" href="#/public">← Retour</a><span class="ptitle">FENUA QUOTIDIEN</span></div>
+<div class="banner b_soc" aria-hidden="true"><span class="glint"></span><span class="f p1"></span><span class="f p2"></span><span class="f p3"></span></div>
+<h2>Port autonome de Papeete</h2>
+<div class="sub">Coordonnées relevées le 5 décembre 2026 sur portdepapeete.pf.</div>
+
+<h3>Capitainerie et urgences</h3>
+<a class="callrow" href="tel:40474850"><b>Vigie du port, 24 h sur 24</b><span>40 47 48 50</span></a>
+<a class="callrow" href="tel:40421212"><b>Ligne d’urgence</b><span>40 42 12 12</span></a>
+<p>Canal VHF 12. Commandant de port : 40 47 48 81. Police 17, pompiers 18, SAMU 15.</p>
+<h3>Fret et escales</h3>
+<a class="callrow" href="tel:40474890"><b>Subdivision commerciale</b><span>40 47 48 90</span></a>
+<p>Renseignements sur les escales de paquebots et l'activité des quais : commercial@portppt.pf. Les dates d'escale se confirment auprès de l'armateur.</p>
+<h3>Cale de halage et atelier</h3>
+<a class="callrow" href="tel:40474808"><b>Cale de halage</b><span>40 47 48 08</span></a>
+<a class="callrow" href="tel:40474856"><b>Subdivision cale et atelier</b><span>40 47 48 56</span></a>
+<h3>Marina de Vaiare, Moorea</h3>
+<a class="callrow" href="tel:40474840"><b>Responsable de la marina</b><span>40 47 48 40</span></a>
+<p>Siège : Motu Uta, BP 9164, 98716 Pirae. Ouvert du lundi au jeudi de 7 h à 15 h, le vendredi de 7 h à 14 h.</p>
+
+</section>
+<section class="card view" id="p_aeroport">
+<div class="phead"><a class="back" href="#/public">← Retour</a><span class="ptitle">FENUA QUOTIDIEN</span></div>
+<div class="banner b_aus" aria-hidden="true"><span class="glint"></span><span class="f p1"></span><span class="f p2"></span><span class="f p3"></span></div>
+<h2>Aéroport de Tahiti-Faa’a</h2>
+<div class="sub">Coordonnées relevées le 5 décembre 2026 sur tahiti-aeroports.com.</div>
+
+<h3>Vols et information</h3>
+<a class="callrow" href="tel:40866060"><b>Standard et comptoir d’information</b><span>40 86 60 60</span></a>
+<p>Comptoir au terminal 1, près de l'enregistrement 21 et suivants, ouvert pendant les départs internationaux. Courriel : adt@tahiti-aeroport.pf.</p>
+<h3>Bagages</h3>
+<a class="callrow" href="tel:40864221"><b>Litiges bagages</b><span>40 86 42 21</span></a>
+<p>Déclaration au service bagages de la compagnie, avant de quitter la zone de livraison.</p>
+<h3>Fret</h3>
+<a class="callrow" href="tel:40864226"><b>Fret international Air Tahiti</b><span>40 86 42 26</span></a>
+<a class="callrow" href="tel:40864168"><b>Fret domestique</b><span>40 86 41 68</span></a>
+<p>Douane Faa'a fret : 40 86 60 28, du lundi au vendredi de 7 h à 15 h.</p>
+<h3>Douane et biosécurité</h3>
+<a class="callrow" href="tel:40428144"><b>Direction de la biosécurité</b><span>40 42 81 44</span></a>
+<p>Contrôle des végétaux et animaux à l'arrivée : 40 42 35 18.</p>
+<div class="warnbox">Parkings, accès et navettes ne sont pas détaillés ici faute de tarifs publiés : consultez tahiti-aeroports.com.</div>
+
+</section>
+<section class="card view" id="p_cps">
+<div class="phead"><a class="back" href="#/public">← Retour</a><span class="ptitle">FENUA QUOTIDIEN</span></div>
+<div class="banner b_mar" aria-hidden="true"><span class="glint"></span><span class="f p1"></span><span class="f p2"></span><span class="f p3"></span></div>
+<h2>CPS · Caisse de prévoyance sociale</h2>
+<div class="sub">Coordonnées relevées le 5 décembre 2026 sur cps.pf.</div>
+
+<h3>Prestations et remboursements</h3>
+<a class="callrow" href="tel:40416800"><b>Centre info conseil</b><span>40 41 68 00</span></a>
+<p>Du lundi au jeudi de 7 h à 15 h 30, le vendredi de 7 h à 14 h 30. Courriel : infoconseil@cps.pf.</p>
+<h3>Démarches en ligne</h3>
+<a class="callrow" href="tel:40416868"><b>Standard</b><span>40 41 68 68</span></a>
+<p>Déclaration de revenus, documents et demandes se font sur cps.pf, rubrique Tatou, votre guichet en ligne.</p>
+<h3>Antennes</h3>
+<p>La liste des agences et antennes, avec leurs horaires, figure sur cps.pf. Siège : 11 avenue du Commandant Chessé, BP 1, 98713 Papeete.</p>
+<h3>Professionnels de santé</h3>
+<p>Annuaire des médecins, pharmacies et laboratoires conventionnés sur cps.pf.</p>
+
+</section>
+<section class="card view" id="p_impots">
+<div class="phead"><a class="back" href="#/public">← Retour</a><span class="ptitle">FENUA QUOTIDIEN</span></div>
+<div class="banner b_gam" aria-hidden="true"><span class="glint"></span><span class="f p1"></span><span class="f p2"></span><span class="f p3"></span></div>
+<h2>Impôts · DICP</h2>
+<div class="sub">Coordonnées relevées le 5 décembre 2026 sur service-public.pf/dicp.</div>
+
+<h3>Particuliers</h3>
+<a class="callrow" href="tel:40461313"><b>Standard DICP Papeete</b><span>40 46 13 13</span></a>
+<p>11 rue du Commandant Destremau, bâtiments A1-A2 et site de Vaiami, BP 80, 98713 Papeete. Accueil sans rendez-vous du lundi au vendredi de 7 h 30 à 12 h 30.</p>
+<h3>Entreprises</h3>
+<a class="callrow" href="tel:40461414"><b>Recette des impôts</b><span>40 46 14 14</span></a>
+<p>Déclarations et patentes : les démarches se font sur mesimpots.gov.pf, ou sur rendez-vous l'après-midi.</p>
+<h3>Paiement et échéances</h3>
+<p>Paiement en ligne et consultation de la situation sur mesimpots.gov.pf. Les échéances ne sont pas recopiées ici : elles dépendent de votre dossier.</p>
+<h3>Antenne des îles Sous-le-Vent</h3>
+<a class="callrow" href="tel:40602200"><b>Antenne de Uturoa, Raiatea</b><span>40 60 22 00</span></a>
+<p>Centre administratif de Uturoa, BP 877, 98735 Uturoa. Accueil sans rendez-vous du lundi au vendredi de 7 h 30 à 12 h.</p>
+
+</section>
+<section class="card view" id="meteo">
 <div class="phead"><a class="back" href="#/accueil">← Retour</a><span class="ptitle">FENUA QUOTIDIEN</span></div>
 <div class="banner b_meteo" aria-hidden="true"><span class="glint"></span><span class="f p1"></span><span class="f p2"></span><span class="f p3"></span></div>
     <h2><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M7 16a4 4 0 010-8 5 5 0 019.6-1.2A3.5 3.5 0 1118 16z"/><path d="M8 19l-1 2M12 19l-1 2M16 19l-1 2"/></svg><span data-i18n="meteo">Météo et cyclone</span></h2>
@@ -565,7 +700,7 @@ main,.bar,footer{position:relative;z-index:2}
 
 <footer>
   <div id="footNote">Données relevées le 5 décembre 2026 sur les sites des communes, de Fenua Ma et de la Direction des transports terrestres.</div>
-  <div class="verif" id="verif">Version 19 · 5 décembre 2026 · empreinte <span class="hash">adb95ea111aa</span></div>
+  <div class="verif" id="verif">Version 20 · 5 décembre 2026 · empreinte <span class="hash">8dc51d134370</span></div>
 </footer>
 
 <nav class="tabbar">
@@ -970,7 +1105,7 @@ setLang(LANG);
   function go(){
     var id=(location.hash||"#/accueil").replace(/^#\/?/,"");
     var dyn=id.indexOf("ile/")===0; if(dyn&&window.FQ_ile){window.FQ_ile(id.slice(4));}
-    var el=document.getElementById(dyn?"ile":id);
+    if(id.indexOf("p/")===0){id="p_"+id.slice(2);} var el=document.getElementById(dyn?"ile":id);
     if(!el||!(" "+el.className+" ").indexOf(" view ")===-1){ id="accueil"; el=document.getElementById("accueil"); }
     for(var i=0;i<views.length;i++){ views[i].className=(" "+views[i].className+" ").replace(/\s+/g," ").replace(/ on /," ").trim(); }
     el.className=el.className+" on";
