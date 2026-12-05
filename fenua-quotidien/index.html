@@ -153,6 +153,31 @@ footer{padding:8px 18px 0;color:#7A8C8F;font-size:11.5px;max-width:640px;margin:
 
 /* ---------- VIE ---------- */
 /* ---------- PAGES ---------- */
+/* ---------- SEMAINE, NUMÉROS, OUTILS ---------- */
+.quick{display:flex;gap:10px;margin:0 auto 16px;padding:0 14px;max-width:640px}
+.quick a{flex:1;text-align:center;color:#fff;border-radius:16px;padding:13px 8px;font-weight:900;font-size:14px;text-decoration:none;background:linear-gradient(135deg,#0A6473,#12B3C7);box-shadow:0 8px 18px rgba(10,100,115,.22)}
+.quick a:last-child{background:linear-gradient(135deg,#E4517D,#FF7A4E);box-shadow:0 8px 18px rgba(228,81,125,.22)}
+.phead .tools{margin-left:auto;display:flex;gap:6px}
+.toolbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 11px;font-weight:800;font-size:12px;color:#0A6473}
+.toolbtn:active{transform:scale(.97)}
+.day{border-top:1px dashed rgba(16,60,70,.18);padding:10px 0}
+.day:first-child{border-top:0;padding-top:0}
+.dname{font-weight:900;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#7D9093;margin-bottom:5px}
+.day.today .dname{color:#E4517D}
+.day.tomorrow .dname{color:#0A6473}
+.nrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;font-size:15px}
+.nrow b{font-weight:800}
+.numrow{display:flex;align-items:center;gap:10px;border-top:1px dashed rgba(16,60,70,.15);padding:9px 0}
+.numrow:first-child{border-top:0}
+.numrow .nm{flex:1;font-weight:800;font-size:14.5px}
+.star{border:0;background:transparent;font-size:19px;line-height:1;color:#C9D6D8;padding:4px}
+.star.on{color:#FFB020}
+html.hc{background:#fff}
+html.hc body{background:#fff;color:#0B2229}
+html.hc .card,html.hc .tile,html.hc .back,html.hc .toolbtn{background:#fff;border-color:#0A6473}
+html.hc .sm,html.hc .sub,html.hc .tagline{color:#25414A}
+html.hc .lead,html.hc .lab{color:#0B2229}
+
 .tile{padding:9px 12px 9px 9px}
 .tile .thumb{display:block;flex:0 0 auto;width:46px;height:46px;border-radius:14px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 3px 8px rgba(16,60,70,.14)}
 .tile svg{display:none}
@@ -340,7 +365,9 @@ main,.bar,footer{position:relative;z-index:2}
 </nav>
 
 
-</div><main>
+</div>
+<div class="quick"><a href="#semaine">Ma semaine</a><a href="#mesnumeros">Mes numéros</a></div>
+<main>
   
   <section class="card view" id="today">
 <div class="phead"><a class="back" href="#accueil">← Retour</a><span class="ptitle">FENUA QUOTIDIEN</span></div>
@@ -434,7 +461,7 @@ main,.bar,footer{position:relative;z-index:2}
 
 <footer>
   <div id="footNote">Données relevées le 5 décembre 2026 sur les sites des communes, de Fenua Ma et de la Direction des transports terrestres.</div>
-  <div class="verif" id="verif">Version 9 · 5 décembre 2026 · empreinte <span class="hash">c0ec86ce2be2</span></div>
+  <div class="verif" id="verif">Version 10 · 5 décembre 2026 · empreinte <span class="hash">e2efd792ebf8</span></div>
 </footer>
 
 <nav class="tabbar">
@@ -639,6 +666,136 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
   try{ el.textContent=new Date().toLocaleDateString(loc,{weekday:"long",day:"numeric",month:"long"}); }catch(e){}
 })();
 setLang(LANG);
+</script>
+
+
+<section class="card view" id="semaine">
+<div class="phead"><a class="back" href="#accueil">← Retour</a><span class="ptitle">FENUA QUOTIDIEN</span><span class="tools"><button class="toolbtn" id="listen2">Écouter</button><button class="toolbtn" id="share2">Partager</button></span></div>
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Ma semaine</h2>
+<div id="semaineBody"><div class="sub">Chargement…</div></div>
+<button class="ghost" id="icsBtn">Ajouter les rappels au calendrier</button>
+<div class="sub" style="margin-top:8px">Le rappel se déclenche la veille à 18 h, dans votre calendrier, sans compte ni connexion.</div>
+</section>
+<section class="card view" id="mesnumeros">
+<div class="phead"><a class="back" href="#accueil">← Retour</a><span class="ptitle">FENUA QUOTIDIEN</span><span class="tools"><button class="toolbtn" id="listen3">Écouter</button><button class="toolbtn" id="share3">Partager</button></span></div>
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6.5 3.5h4l2 5-2.5 1.8a13 13 0 006.7 6.7l1.8-2.5 5 2v4a2 2 0 01-2.2 2A18.5 18.5 0 014.5 5.7 2 2 0 016.5 3.5z"/></svg>Mes numéros</h2>
+<div class="sub">Touchez l'étoile pour garder un numéro en haut de la liste.</div>
+<div id="numerosBody"></div>
+</section>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function L(){return (typeof LANG!=="undefined")?LANG:"fr"}
+  function txt(fr,re,en){var l=L();return l==="re"?re:(l==="en"?en:fr)}
+  function idx(d){var j=d.getDay();return j===0?7:j}
+  function pad(n){return (n<10?"0":"")+n}
+  function dname(d){try{return d.toLocaleDateString(L()==="en"?"en-GB":"fr-FR",{weekday:"long",day:"numeric",month:"short"})}catch(e){return ""}}
+  function commune(){var sel=$("commune");var i=sel?parseInt(sel.value,10):0;return COMMUNES[i]||COMMUNES[0]}
+  function coll(c){var a=[];(c.gris||[]).forEach(function(f){a.push({t:txt("Bac gris","Bac gris","Grey bin"),lab:f.lab,j:f.jours})});(c.vert||[]).forEach(function(f){a.push({t:txt("Bac vert","Bac vert","Green bin"),lab:f.lab,j:f.jours})});return a}
+  function renderSemaine(){
+    var el=$("semaineBody");if(!el)return;var c=commune();var it=coll(c);
+    if(!it.length){el.innerHTML='<div class="lead">'+c.nom+'</div><div class="sub">'+txt("Aucun calendrier publié en ligne. Appelez la mairie pour votre quartier.","Aita te tarena i faaitehia. A niuniu i te piha o te oire no to outou tuhaa fenua.","No calendar published online. Call the town hall for your area.")+'</div>';return}
+    var h="",now=new Date();
+    for(var d=0;d<7;d++){
+      var day=new Date(now.getFullYear(),now.getMonth(),now.getDate()+d),w=idx(day);
+      var list=it.filter(function(x){return x.j.indexOf(w)>=0});
+      h+='<div class="day'+(d===0?' today':(d===1?' tomorrow':''))+'"><div class="dname">'+dname(day)+'</div>';
+      if(!list.length){h+='<div class="sub">'+txt("Rien ce jour-là","Aita e mea i teie mahana","Nothing that day")+'</div>'}
+      else{list.forEach(function(x){h+='<div class="nrow"><b>'+x.t+'</b><span class="sm">'+x.lab+'</span></div>'})}
+      h+='</div>';
+    }
+    el.innerHTML=h;
+  }
+  function renderNumeros(){
+    var el=$("numerosBody");if(!el)return;
+    var seen={},rows=[];
+    ["secours","services","dechets"].forEach(function(id){
+      var sec=$(id);if(!sec)return;var as=sec.querySelectorAll('a[href^="tel:"]');
+      for(var i=0;i<as.length;i++){
+        var tel=as[i].getAttribute("href").replace("tel:","");if(seen[tel])continue;seen[tel]=1;
+        var box=as[i].closest(".row"),lab=box?box.querySelector(".lab"):null;
+        rows.push({tel:tel,lab:lab?lab.textContent.trim():tel});
+      }
+    });
+    var pins={};try{pins=JSON.parse(localStorage.getItem("fenua_pins")||"{}")}catch(e){}
+    rows.sort(function(a,b){return (pins[b.tel]?1:0)-(pins[a.tel]?1:0)});
+    var h="";
+    rows.forEach(function(r){h+='<div class="numrow"><button class="star'+(pins[r.tel]?' on':'')+'" data-tel="'+r.tel+'" aria-label="Épingler">★</button><span class="nm">'+r.lab+'</span><a class="tel" href="tel:'+r.tel+'">'+r.tel.replace("+689","")+'</a></div>'});
+    el.innerHTML=h||'<div class="sub">—</div>';
+    var st=el.querySelectorAll(".star");
+    for(var k=0;k<st.length;k++){st[k].addEventListener("click",function(){var t=this.getAttribute("data-tel");var pp={};try{pp=JSON.parse(localStorage.getItem("fenua_pins")||"{}")}catch(e){};if(pp[t])delete pp[t];else pp[t]=1;localStorage.setItem("fenua_pins",JSON.stringify(pp));renderNumeros()})}
+  }
+  function escq(v){return String(v).replace(/[\\;,]/g,function(m){return "\\"+m}).replace(/\n/g,"\\n")}
+  function utc(d){return d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+"T"+pad(d.getUTCHours())+pad(d.getUTCMinutes())+"00Z"}
+  function buildICS(){
+    var c=commune(),it=coll(c),now=new Date(),lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Fenua Quotidien//FR","CALSCALE:GREGORIAN"];
+    it.forEach(function(x,i){
+      var best=99;x.j.forEach(function(w){var n=(w-idx(now)+7)%7;if(n<best)best=n});
+      var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+best);
+      var ymd=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+      lines.push("BEGIN:VEVENT","UID:fenua-"+ymd+"-"+i+"@fenua.local","DTSTAMP:"+utc(now),"DTSTART;VALUE=DATE:"+ymd,"SUMMARY:"+escq(x.t+" · "+c.nom),"DESCRIPTION:"+escq(x.lab),"BEGIN:VALARM","TRIGGER:-PT6H","ACTION:DISPLAY","DESCRIPTION:"+escq("Sortir "+x.t),"END:VALARM","END:VEVENT");
+    });
+    lines.push("END:VCALENDAR");
+    return "data:text/calendar;charset=utf-8,"+encodeURIComponent(lines.join("\r\n"));
+  }
+  function downloadICS(){
+    var a=document.createElement("a");a.href=buildICS();a.download="fenua-collectes.ics";document.body.appendChild(a);a.click();a.remove();
+  }
+  function pageText(view){
+    var t=view.innerText||"";t=t.replace(/\n{2,}/g,"\n").trim();return t.slice(0,900);
+  }
+  function share(view){
+    var h=view.querySelector("h2"),title=h?h.textContent:"Fenua Quotidien";
+    var text=title+" — Fenua Quotidien\n"+pageText(view)+"\nhttps://raizen987.github.io/velora/fenua-quotidien/";
+    if(navigator.share){navigator.share({title:title,text:text}).catch(function(){});}
+    else{window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");}
+  }
+  function listen(view){
+    try{
+      if(!("speechSynthesis" in window))return;
+      window.speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(pageText(view).slice(0,600));
+      u.lang=(L()==="en")?"en-GB":"fr-FR";u.rate=0.95;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  function addTools(){
+    var vs=document.querySelectorAll("section.view");
+    for(var i=0;i<vs.length;i++){
+      (function(v){
+        var head=v.querySelector(".phead");if(!head)return;
+        if(!head.querySelector(".tools")){
+          var d=document.createElement("span");d.className="tools";
+          var b1=document.createElement("button");b1.className="toolbtn";b1.textContent=txt("Écouter","A faaroo","Listen");
+          var b2=document.createElement("button");b2.className="toolbtn";b2.textContent=txt("Partager","A faaite","Share");
+          b1.onclick=function(){listen(v)};b2.onclick=function(){share(v)};
+          d.appendChild(b1);d.appendChild(b2);head.appendChild(d);
+        }
+      })(vs[i]);
+    }
+    var dc=document.getElementById("dechets");
+    if(dc&&!document.getElementById("icsQuick")){
+      var head=dc.querySelector(".phead");var tools=head&&head.querySelector(".tools");
+      if(tools){var b=document.createElement("button");b.id="icsQuick";b.className="toolbtn";b.textContent=txt("Rappel","Haamanaoraa","Remind");b.onclick=downloadICS;tools.insertBefore(b,tools.firstChild);}
+    }
+    // contraste
+    var ctl=document.querySelector(".heroCtl");
+    if(ctl&&!document.getElementById("hcBtn")){
+      var hc=document.createElement("button");hc.id="hcBtn";hc.className="bigbtn";hc.setAttribute("aria-label","Contraste");hc.textContent="◐";
+      if(localStorage.getItem("fenua_hc")==="1"){document.documentElement.classList.add("hc")}
+      hc.onclick=function(){var on=document.documentElement.classList.toggle("hc");try{localStorage.setItem("fenua_hc",on?"1":"0")}catch(e){}};
+      ctl.insertBefore(hc,ctl.firstChild);
+    }
+  }
+  function refresh(){renderSemaine();renderNumeros()}
+  var sel=document.getElementById("commune");
+  if(sel){sel.addEventListener("change",refresh)}
+  var b=$("icsBtn");if(b)b.onclick=downloadICS;
+  addTools();refresh();
+  window.addEventListener("hashchange",refresh);
+  setTimeout(refresh,300);
+})();
 </script>
 
 <script>
