@@ -46,6 +46,11 @@ main{padding:14px 14px 0;max-width:620px;margin:0 auto}
 .tel{display:block;color:var(--teal);text-decoration:none;font-weight:800;font-size:16.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
 a.btn{display:block;text-align:center;text-decoration:none;color:#fff;background:var(--deep);font-weight:700;padding:13px;border-radius:12px;margin:6px 0 10px}
 a.ghost{display:block;text-align:center;text-decoration:none;color:var(--deep);background:#eef4f3;border:1px solid #d8e6e4;font-weight:650;padding:12px;border-radius:12px;margin:0 0 10px}
+.mini{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;color:var(--coral);text-decoration:none;border-bottom:1px solid rgba(217,105,79,.35)}
+.posBox{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.posBtn{border:0;background:var(--deep);color:#fff;font-size:15px;font-weight:700;padding:12px 16px;border-radius:12px}
+.posOut{font-size:13.5px;color:var(--muted);line-height:1.4}
+.coord{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:var(--ink);font-weight:700}
 .note{font-size:12.5px;color:var(--muted);margin:8px 0 10px;line-height:1.45}
 .urg{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:2px 0 8px}
 .urg a{display:block;text-align:center;text-decoration:none;background:linear-gradient(180deg,#e2694f,#c9503a);border-radius:14px;padding:12px 6px;color:#fff;box-shadow:0 3px 8px rgba(180,60,40,.25)}
@@ -88,6 +93,14 @@ footer{padding:6px 18px 0;color:#8a9a9c;font-size:11.5px;max-width:620px;margin:
 </div>
 
 <main>
+  <section class="card" id="position">
+    <h2><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-i18n="position">Ma position</span></h2>
+    <div class="posBox">
+      <button class="posBtn" id="geoBtn" data-i18n="locate">Me localiser</button>
+      <div class="posOut" id="geoOut">—</div>
+    </div>
+    <div class="note" data-i18n="geoNote">La position reste sur votre téléphone : elle n'est ni enregistrée ni envoyée. Elle sert à calculer l'itinéraire vers le lieu choisi.</div>
+  </section>
   <section class="card" id="today">
     <h2><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg><span data-i18n="today">Aujourd'hui</span></h2>
     <div id="todayBody"></div>
@@ -159,7 +172,7 @@ footer{padding:6px 18px 0;color:#8a9a9c;font-size:11.5px;max-width:620px;margin:
 
 <script>
 var T={
- fr:{tagline:"Le quotidien du fenua, en un coup d'œil",commune:"Ma commune",today:"Aujourd'hui",dechets:"Déchets",secours:"Secours",services:"Services publics",servicesShort:"Services",transport:"Bus · Tere Tahiti",meteo:"Météo et cyclone",meteoShort:"Météo",
+ fr:{position:"Ma position",locate:"Me localiser",geoNote:"La position reste sur votre téléphone : elle n'est ni enregistrée ni envoyée. Elle sert à calculer l'itinéraire vers le lieu choisi.",map:"Carte",route:"Itinéraire",locating:"Localisation en cours…",denied:"Position refusée. Autorisez-la dans le navigateur, ou utilisez la carte ci-dessous.",tagline:"Le quotidien du fenua, en un coup d'œil",commune:"Ma commune",today:"Aujourd'hui",dechets:"Déchets",secours:"Secours",services:"Services publics",servicesShort:"Services",transport:"Bus · Tere Tahiti",meteo:"Météo et cyclone",meteoShort:"Météo",
   police:"Police",pompiers:"Pompiers",hopital:"Hôpital · CHPF",hopitalAdr:"Avenue du Général de Gaulle, Pirae · urgences 24 h/24",commissariat:"Commissariat de Papeete",gendarmerie:"Gendarmerie",caserne:"Centre de secours · Papeete",
   sosNote:"Si vous ne pouvez pas parler, envoyez un SMS au 114. Depuis un mobile, le 112 fonctionne aussi.",
   poste:"Poste · OPT",vini:"Internet, téléphone, TV",edt:"Électricité · EDT dépannage",edtNote:"Panne de courant, 24 h/24 et 7 j/7",pays:"Pays · accueil général",cpsAdr:"11 avenue du Commandant Chessé, Papeete",cpsFaaa:"Dans l'enceinte de la mairie",cpsPuna:"À la mairie, 1er étage",
@@ -167,7 +180,7 @@ var T={
   vigilance:"Vigilance météo",vigilanceNote:"Carte des 17 zones, mise à jour à 5 h et 15 h",openVigilance:"Ouvrir la vigilance",cyclone:"Alerte cyclonique",phoneBulletin:"Bulletin par téléphone",
   tonight:"Ce soir",nothing:"Rien à sortir aujourd'hui",next:"Prochaine collecte",sector:"Selon votre secteur",seeMairie:"Calendrier à confirmer auprès de la mairie",bacGris:"Bac gris",bacVert:"Bac vert",
   days:["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],inDays:"dans",note:"Données relevées le 5 décembre 2026 sur les sites des communes, de Fenua Ma et de la Direction des transports terrestres.",mairie:"Mairie de",open:"lundi au jeudi, 7 h 30 à 15 h 30"},
- re:{tagline:"Te ora o te fenua, i te ho'e hi'opo'ara'a",commune:"Tō'u 'oire",today:"I tēnei rā",dechets:"'Ōpala",secours:"Tauturu",services:"Tāvini",servicesShort:"Tāvini",transport:"Pere'o'o",meteo:"Meteo",meteoShort:"Meteo",
+ re:{position:"Tō'u vāhi",locate:"Imiti i tō'u vāhi",geoNote:"Te vāhi e vai noa i roto i tō telefoni.",map:"Mapa",route:"Te tere",locating:"Te imi nei…",denied:"Aita i fariihia te vāhi.",tagline:"Te ora o te fenua, i te ho'e hi'opo'ara'a",commune:"Tō'u 'oire",today:"I tēnei rā",dechets:"'Ōpala",secours:"Tauturu",services:"Tāvini",servicesShort:"Tāvini",transport:"Pere'o'o",meteo:"Meteo",meteoShort:"Meteo",
   police:"Mūtini",pompiers:"Pompiers",hopital:"Hopitala · CHPF",hopitalAdr:"Avenue du Général de Gaulle, Pirae",commissariat:"Commissariat · Papeete",gendarmerie:"Gendarmerie",caserne:"Fare tine'a · Papeete",
   sosNote:"Aita e parau, fa'aune te SMS i te 114.",
   poste:"Fare rata · OPT",vini:"Initaneti, niuniu, TV",edt:"Uira · EDT",edtNote:"Pau te uira, 24 h/24",pays:"Te Pays",cpsAdr:"Avenue du Commandant Chessé, Papeete",cpsFaaa:"I roto i te 'oire",cpsPuna:"I te 'oire, 1er étage",
@@ -175,7 +188,7 @@ var T={
   vigilance:"Meteo",vigilanceNote:"17 vāhi, 5 h e 15 h",openVigilance:"Iriti i te meteo",cyclone:"Alerte cyclone",phoneBulletin:"Niuniu meteo",
   tonight:"I teie pō",nothing:"'Aita e 'ōpala i tēnei rā",next:"Te 'ōpala a muri a'e",sector:"Ia au i tō'u vāhi",seeMairie:"Ia fa'apapū i te 'oire",bacGris:"Bac gris",bacVert:"Bac vert",
   days:["tāpate","mōnire","tūrure","ehuere","fārare","pāite","māmate"],inDays:"i roto i",note:"Reo mā'ohi: traduction partielle, à valider par un locuteur natif.",mairie:"'Oire o",open:"mōnire e tūrure, 7 h 30 i te 15 h 30"},
- en:{tagline:"Everyday life in the fenua, at a glance",commune:"My commune",today:"Today",dechets:"Waste",secours:"Emergency",services:"Public services",servicesShort:"Services",transport:"Bus · Tere Tahiti",meteo:"Weather and cyclone",meteoShort:"Weather",
+ en:{position:"My location",locate:"Locate me",geoNote:"Your position stays on your phone: it is neither stored nor sent. It only builds the route to the place you pick.",map:"Map",route:"Directions",locating:"Locating…",denied:"Location refused. Allow it in the browser, or use the map links below.",tagline:"Everyday life in the fenua, at a glance",commune:"My commune",today:"Today",dechets:"Waste",secours:"Emergency",services:"Public services",servicesShort:"Services",transport:"Bus · Tere Tahiti",meteo:"Weather and cyclone",meteoShort:"Weather",
   police:"Police",pompiers:"Fire",hopital:"Hospital · CHPF",hopitalAdr:"Avenue du Général de Gaulle, Pirae · 24/7 emergency",commissariat:"Papeete police station",gendarmerie:"Gendarmerie",caserne:"Fire station · Papeete",
   sosNote:"If you cannot speak, text 114. From a mobile, 112 also works.",
   poste:"Post office · OPT",vini:"Internet, phone, TV",edt:"Electricity · EDT breakdown",edtNote:"Power outage, 24/7",pays:"Government · main desk",cpsAdr:"11 avenue du Commandant Chessé, Papeete",cpsFaaa:"Inside the town hall",cpsPuna:"Town hall, first floor",
@@ -249,11 +262,11 @@ function render(){
   var todays=items.filter(function(x){return x.sort===0});
   var h="";
   if(todays.length&&!multi){
-    h+='<div class="lead"><span class="accent">'+esc(t("tonight"))+'</span>'+(LANG==="en"?": ":" : ")+'+esc(todays[0].type.toLowerCase())+'</div><div class="sub">'+esc(todays[0].lab)+(todays[0].note?" · "+esc(todays[0].note):"")+'</div>';
+    h+='<div class="lead"><span class="accent">'+esc(t("tonight"))+'</span>'+(LANG==="en"?": ":" : ")+esc(todays[0].type.toLowerCase())+'</div><div class="sub">'+esc(todays[0].lab)+(todays[0].note?" · "+esc(todays[0].note):"")+'</div>';
   } else if(todays.length&&multi){
     h+='<div class="lead">'+esc(t("sector"))+'</div><div class="sub">'+todays.map(function(o){return esc(o.type.toLowerCase())+" — "+esc(o.lab)}).join(" · ")+'</div>';
   } else if(items.length){
-    h+='<div class="lead">'+esc(t("nothing"))+'</div><div class="sub">'+esc(t("next"))+(LANG==="en"?": ":" : ")++esc(items[0].type.toLowerCase())+', '+esc(nomJour(items[0].s.jj))+(multi?" · "+esc(t("sector")):"")+'</div>';
+    h+='<div class="lead">'+esc(t("nothing"))+'</div><div class="sub">'+esc(t("next"))+(LANG==="en"?": ":" : ")+esc(items[0].type.toLowerCase())+', '+esc(nomJour(items[0].s.jj))+(multi?" · "+esc(t("sector")):"")+'</div>';
   } else {
     h+='<div class="lead">'+esc(c.nom)+'</div><div class="sub">'+esc(t("seeMairie"))+'</div>';
   }
@@ -266,6 +279,7 @@ function render(){
   if(c.site){b+='<a class="ghost" href="'+c.site.u+'" target="_blank" rel="noopener">'+esc(c.site.l)+'</a>'}
   document.getElementById("dechetsBody").innerHTML=b;
   renderMairie(c);
+  mapLinks();
 }
 function setLang(l){
   LANG=l;document.documentElement.lang=(l==="re"?"ty":l);
@@ -286,6 +300,49 @@ if(savedL&&T[savedL]){LANG=savedL}
 sel.addEventListener("change",function(){try{localStorage.setItem("fenua_commune",sel.value)}catch(e){}render()});
 var lb=document.querySelectorAll("#langs button");
 for(var z=0;z<lb.length;z++){lb[z].addEventListener("click",function(){setLang(this.getAttribute("data-lang"))})}
+function dms(v,pos,neg){
+  var a=Math.abs(v),d=Math.floor(a),m=Math.floor((a-d)*60),s=Math.round(((a-d)*60-m)*60);
+  return d+"°"+m+"'"+s+'"'+(v>=0?pos:neg);
+}
+var POS=null;
+function mapLinks(){
+  var rows=document.querySelectorAll(".row");
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i];
+    if(r.querySelector(".mini"))continue;
+    var tel=r.querySelector(".tel");
+    if(!tel)continue;
+    var lab=r.querySelector(".lab"),sm=r.querySelector(".sm");
+    var q=(lab?lab.textContent:"")+", "+(sm?sm.textContent:"")+", Tahiti, Polynésie française";
+    q=q.replace(/\s+/g," ").trim();
+    var a=document.createElement("a");
+    a.className="mini";a.target="_blank";a.rel="noopener";
+    if(POS){
+      a.href="https://www.google.com/maps/dir/?api=1&origin="+POS.lat+","+POS.lng+"&destination="+encodeURIComponent(q);
+      a.textContent=t("route");
+    }else{
+      a.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+      a.textContent=t("map");
+    }
+    var box=r.firstElementChild||r;
+    box.appendChild(a);
+  }
+}
+function initGeo(){
+  var btn=document.getElementById("geoBtn"),out=document.getElementById("geoOut");
+  if(!btn)return;
+  btn.onclick=function(){
+    if(!navigator.geolocation){out.textContent=t("denied");return}
+    out.textContent=t("locating");
+    navigator.geolocation.getCurrentPosition(function(p){
+      POS={lat:p.coords.latitude.toFixed(5),lng:p.coords.longitude.toFixed(5)};
+      var acc=Math.round(p.coords.accuracy);
+      out.innerHTML='<span class="coord">'+dms(p.coords.latitude,"N","S")+"  "+dms(p.coords.longitude,"E","O")+'</span><br>'+POS.lat+", "+POS.lng+" · ±"+acc+" m · <a class=\"mini\" target=\"_blank\" rel=\"noopener\" href=\"https://www.google.com/maps/search/?api=1&query="+POS.lat+","+POS.lng+'">'+t("map")+'</a>';
+      mapLinks();
+    },function(){out.textContent=t("denied")},{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
+  };
+}
+initGeo();
 setLang(LANG);
 </script>
 </body>
