@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#120d10">
+<title>SAMSARA</title>
+<style>
+  :root{
+    --ink:#0d0a0c; --ink2:#171114; --ink3:#211719;
+    --gold:#d7a84a; --gold2:#f0cd84; --blood:#a8322f; --blood2:#d8554a;
+    --jade:#4f9d8b; --text:#efe4d4; --muted:#9b8b7c; --line:#3a2b2c;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #2a1c1e 0%, transparent 60%),
+      radial-gradient(800px 500px at 90% 110%, #1d2b28 0%, transparent 55%),
+      var(--ink);
+    color:var(--text);
+    font-family: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    line-height:1.45; overflow:hidden;
+  }
+  #app{height:100%; display:flex; flex-direction:column; max-width:560px; margin:0 auto; position:relative}
+  /* ---------- top bar ---------- */
+  header{
+    padding:max(10px, env(safe-area-inset-top)) 14px 8px;
+    display:flex; align-items:center; gap:10px; flex:0 0 auto;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(13,10,12,.95), rgba(13,10,12,.5));
+    backdrop-filter:blur(6px);
+  }
+  .brand{font-size:15px; letter-spacing:.34em; color:var(--gold2); font-weight:600; text-transform:uppercase}
+  .who{margin-left:auto; text-align:right; font-size:11px; color:var(--muted); max-width:45%}
+  .who b{display:block; color:var(--text); font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .wallet{display:flex; gap:10px; margin-left:10px; font-size:12px; color:var(--gold2); font-variant-numeric:tabular-nums}
+  .wallet span{white-space:nowrap}
+  /* ---------- screens ---------- */
+  main{flex:1 1 auto; overflow-y:auto; overflow-x:hidden; padding:14px 14px 96px; scroll-behavior:smooth; -webkit-overflow-scrolling:touch}
+  .screen{display:none; animation:fade .28s ease both}
+  .screen.on{display:block}
+  @keyframes fade{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+  h2{margin:0 0 4px; font-size:19px; letter-spacing:.04em; color:var(--gold2); font-weight:600}
+  .sub{color:var(--muted); font-size:12.5px; margin:0 0 14px}
+  p{margin:0 0 12px}
+  .card{background:linear-gradient(180deg,var(--ink2),var(--ink3)); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:12px; box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .card h3{margin:0 0 6px; font-size:15px; color:var(--gold2); font-weight:600; letter-spacing:.03em}
+  .btn{
+    display:block; width:100%; padding:13px 14px; border-radius:12px; border:1px solid var(--gold);
+    background:linear-gradient(180deg, rgba(215,168,74,.22), rgba(215,168,74,.08));
+    color:var(--gold2); font:inherit; font-size:14.5px; letter-spacing:.05em; cursor:pointer;
+    transition:transform .12s ease, filter .2s ease; text-align:center;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn.ghost{border-color:var(--line); color:var(--text); background:rgba(255,255,255,.03)}
+  .btn.blood{border-color:var(--blood2); color:#ffd9d4; background:linear-gradient(180deg, rgba(168,50,47,.3), rgba(168,50,47,.1))}
+  .btn[disabled]{opacity:.42; pointer-events:none}
+  .row{display:flex; gap:8px}
+  .row>*{flex:1}
+  /* ---------- nav ---------- */
+  nav{
+    position:absolute; left:0; right:0; bottom:0; display:flex; gap:2px;
+    padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line);
+    background:linear-gradient(0deg, rgba(13,10,12,.98), rgba(13,10,12,.85));
+    backdrop-filter:blur(8px);
+  }
+  nav button{
+    flex:1; background:none; border:0; color:var(--muted); font:inherit; font-size:10.5px;
+    letter-spacing:.08em; padding:6px 2px; border-radius:10px; text-transform:uppercase; cursor:pointer;
+  }
+  nav button i{display:block; font-size:17px; font-style:normal; margin-bottom:2px; filter:grayscale(.5); opacity:.75}
+  nav button.on{color:var(--gold2); background:rgba(215,168,74,.09)}
+  nav button.on i{filter:none; opacity:1}
+  /* ---------- hp bars ---------- */
+  .bar{height:9px; border-radius:99px; background:#0009; overflow:hidden; border:1px solid var(--line); margin:6px 0 2px}
+  .bar>i{display:block; height:100%; width:100%; background:linear-gradient(90deg,var(--blood),var(--blood2)); transition:width .45s cubic-bezier(.3,.9,.4,1)}
+  .bar.jade>i{background:linear-gradient(90deg,#2f6b5e,var(--jade))}
+  .bar.gold>i{background:linear-gradient(90deg,#8a6a2a,var(--gold2))}
+  .bar span{position:absolute}
+  /* ---------- roster / cards ---------- */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:9px}
+  .unit{
+    position:relative; border:1px solid var(--line); border-radius:12px; padding:9px 8px 8px;
+    background:linear-gradient(180deg,#1e1518,#150f12); cursor:pointer; transition:border-color .2s, transform .12s;
+    min-height:104px; display:flex; flex-direction:column; gap:3px;
+  }
+  .unit:active{transform:scale(.97)}
+  .unit.sel{border-color:var(--gold); box-shadow:0 0 0 1px var(--gold) inset, 0 0 22px rgba(215,168,74,.18)}
+  .unit .av{font-size:22px; line-height:1}
+  .unit .nm{font-size:11.5px; color:var(--text); line-height:1.2}
+  .unit .at{font-size:11px; color:var(--muted); margin-top:auto; font-variant-numeric:tabular-nums}
+  .rar-common{color:#b9b2a8} .rar-rare{color:#6fa8dc} .rar-epic{color:#b48ce0} .rar-legend{color:var(--gold2)}
+  .tag{position:absolute; top:6px; right:7px; font-size:9px; letter-spacing:.08em; text-transform:uppercase}
+  .locked{opacity:.5}
+  /* ---------- log ---------- */
+  .log{font-size:12.5px; color:var(--muted); height:102px; overflow:hidden; display:flex; flex-direction:column-reverse; gap:3px; margin-top:8px}
+  .log div{animation:fade .2s ease both}
+  .log b{color:var(--text); font-weight:600}
+  .hit{color:var(--blood2)} .heal{color:var(--jade)} .gold{color:var(--gold2)}
+  /* ---------- event ---------- */
+  .boss{text-align:center; padding:6px 0 2px}
+  .boss .icon{font-size:52px; line-height:1; filter:drop-shadow(0 0 22px rgba(168,50,47,.55)); animation:breathe 3.4s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.04)}}
+  .boss .hpn{font-size:12px; color:var(--muted); margin-top:8px; font-variant-numeric:tabular-nums}
+  .board{font-size:12.5px}
+  .board .li{display:flex; gap:8px; padding:6px 0; border-bottom:1px solid rgba(255,255,255,.05)}
+  .board .li:last-child{border:0}
+  .board .rk{width:22px; color:var(--muted); font-variant-numeric:tabular-nums}
+  .board .nm{flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .board .dm{color:var(--gold2); font-variant-numeric:tabular-nums}
+  .board .li.me{color:var(--gold2)}
+  .pill{display:inline-block; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; padding:3px 8px; border-radius:99px; border:1px solid var(--line); color:var(--muted)}
+  .pill.ok{border-color:var(--jade); color:var(--jade)}
+  .pill.no{border-color:var(--line); color:var(--muted)}
+  /* ---------- toast / overlay ---------- */
+  #toast{
+    position:fixed; left:50%; bottom:96px; transform:translate(-50%,14px); opacity:0; pointer-events:none;
+    background:#241a1c; border:1px solid var(--gold); color:var(--gold2); padding:10px 16px; border-radius:99px;
+    font-size:13px; max-width:86vw; text-align:center; transition:.28s ease; z-index:60;
+  }
+  #toast.on{opacity:1; transform:translate(-50%,0)}
+  .veil{position:fixed; inset:0; background:rgba(6,4,5,.86); display:none; align-items:center; justify-content:center; z-index:70; padding:20px}
+  .veil.on{display:flex}
+  .veil .box{max-width:420px; width:100%; background:linear-gradient(180deg,#1d1417,#140e11); border:1px solid var(--gold); border-radius:16px; padding:20px; text-align:center; animation:pop .3s ease both}
+  @keyframes pop{from{transform:scale(.94); opacity:0}to{transform:scale(1); opacity:1}}
+  .veil h3{color:var(--gold2); margin:0 0 8px; font-size:17px}
+  .flash{position:fixed; inset:0; background:radial-gradient(circle at 50% 55%, rgba(255,220,150,.55), transparent 55%); opacity:0; pointer-events:none; z-index:50; transition:opacity .18s}
+  .flash.on{opacity:1}
+  .fine{font-size:11px; color:var(--muted); text-align:center; margin-top:10px}
+  .sep{height:1px; background:var(--line); margin:14px 0}
+  .kv{display:flex; justify-content:space-between; font-size:13px; padding:4px 0; color:var(--muted)}
+  .kv b{color:var(--text); font-weight:600}
+  .choice{border:1px solid var(--line); background:rgba(255,255,255,.02); border-radius:12px; padding:12px; margin-bottom:9px; font-size:13.5px; cursor:pointer}
+  .choice:active{border-color:var(--gold)}
+  .choice .ef{display:block; font-size:11px; color:var(--muted); margin-top:5px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">Samsara</div>
+    <div class="who"><b id="pname">Voyageur</b><span id="pmeta">—</span></div>
+    <div class="wallet"><span id="wgems">◆ 300</span><span id="wgold">◇ 50</span></div>
+  </header>
+
+  <main>
+    <!-- ======================= STORY ======================= -->
+    <section class="screen on" id="s-story">
+      <h2 id="chTitle">Le Cycle commence</h2>
+      <p class="sub" id="chSub">Chapitre I</p>
+      <div class="card" id="chBody"></div>
+      <div id="chActions"></div>
+    </section>
+
+    <!-- ======================= SUMMON ======================= -->
+    <section class="screen" id="s-summon">
+      <h2>L'Invocation</h2>
+      <p class="sub">Le tirage est calculé côté serveur. Ici, la graine est locale — même table de probabilités.</p>
+      <div class="card">
+        <div class="kv"><span>Commun</span><b>60 %</b></div>
+        <div class="kv"><span>Rare</span><b>27 %</b></div>
+        <div class="kv"><span>Épique</span><b>10 %</b></div>
+        <div class="kv"><span>Légendaire</span><b>3 %</b></div>
+      </div>
+      <button class="btn" id="pull1">Invoquer ×1 — 100 ◆</button>
+      <div style="height:8px"></div>
+      <button class="btn" id="pull10">Invoquer ×10 — 900 ◆</button>
+      <div id="pullResult" style="margin-top:14px"></div>
+    </section>
+
+    <!-- ======================= EVENT ======================= -->
+    <section class="screen" id="s-event">
+      <h2 id="evTitle">L'Éclipse Écarlate</h2>
+      <p class="sub" id="evSub">Événement communautaire — boss à PV partagés</p>
+      <div class="card">
+        <div class="boss">
+          <div class="icon" id="evIcon">🌑</div>
+          <div id="evBoss" style="font-size:14px; color:var(--gold2); letter-spacing:.05em">Le Dévoreur d'Éclipse</div>
+          <div class="bar"><i id="evBar" style="width:100%"></i></div>
+          <div class="hpn" id="evHp">100 % — 120 000 PV</div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn blood" id="evAttack">Frapper</button>
+          <button class="btn ghost" id="evRewards">Paliers</button>
+        </div>
+        <div class="log" id="evLog"></div>
+      </div>
+      <div class="card">
+        <h3>Classement</h3>
+        <div class="board" id="evBoard"></div>
+      </div>
+      <p class="fine">Démonstration hors ligne : la foule est simulée, le protocole jeton → résolution est le même que sur le serveur.</p>
+    </section>
+
+    <!-- ======================= ROSTER ======================= -->
+    <section class="screen" id="s-roster">
+      <h2>Ton roster</h2>
+      <p class="sub" id="rosterSub">Sélectionne jusqu'à 3 unités pour combattre.</p>
+      <div class="grid" id="rosterGrid"></div>
+      <div class="sep"></div>
+      <div class="kv"><span>Puissance d'équipe</span><b id="teamPower">28</b></div>
+      <div class="kv"><span>Voie</span><b id="teamPath">—</b></div>
+      <button class="btn ghost" id="resetBtn" style="margin-top:18px">Réinitialiser la partie</button>
+    </section>
+  </main>
+
+  <nav>
+    <button data-tab="story" class="on"><i>📖</i>Histoire</button>
+    <button data-tab="summon"><i>✦</i>Invoquer</button>
+    <button data-tab="event"><i>🌑</i>Événement</button>
+    <button data-tab="roster"><i>⚔</i>Roster</button>
+  </nav>
+</div>
+
+<div id="toast"></div>
+<div class="flash" id="flash"></div>
+<div class="veil" id="veil"><div class="box" id="veilBox"></div></div>
+
+<script>
+/* =====================================================================
+   CORE — logique pure, sans accès au DOM (reprise de src/combat.js et
+   src/characters.js du backend validé)
+   ===================================================================== */
+const CHARACTERS = [
+  { id:'recrue',    name:'Recrue anonyme',    rarity:'common', atk:8,  icon:'🗡' },
+  { id:'eclaireur', name:'Éclaireuse',        rarity:'common', atk:9,  icon:'🏹' },
+  { id:'apprenti',  name:'Apprenti mage',     rarity:'common', atk:7,  icon:'📜' },
+  { id:'forgeron',  name:'Forgeron vétéran',  rarity:'common', atk:10, icon:'🔨' },
+  { id:'vinci',     name:'Léonard de Vinci',  rarity:'rare',   atk:22, icon:'⚙️' },
+  { id:'suntzu',    name:'Sun Tzu',           rarity:'rare',   atk:24, icon:'🎋' },
+  { id:'anubis',    name:'Anubis',            rarity:'rare',   atk:25, icon:'🐺' },
+  { id:'boudica',   name:'Boudicca',          rarity:'rare',   atk:23, icon:'🛡' },
+  { id:'cesar',     name:'Jules César',       rarity:'epic',   atk:44, icon:'🦅' },
+  { id:'cleopatre', name:'Cléopâtre',         rarity:'epic',   atk:42, icon:'🐍' },
+  { id:'napoleon',  name:'Napoléon',          rarity:'epic',   atk:46, icon:'🎩' },
+  { id:'athena',    name:'Athéna',            rarity:'epic',   atk:47, icon:'🦉' },
+  { id:'thor',      name:'Thor',              rarity:'epic',   atk:48, icon:'⚡' },
+  { id:'jeanne',    name:"Jeanne d'Arc",      rarity:'legend', atk:80, icon:'⚜️' },
+  { id:'odin',      name:'Odin',              rarity:'legend', atk:85, icon:'👁' },
+  { id:'amaterasu', name:'Amaterasu',         rarity:'legend', atk:82, icon:'🌞' }
+];
+const RARITY_WEIGHTS = { common:60, rare:27, epic:10, legend:3 };
+const RARITY_LABEL = { common:'Commun', rare:'Rare', epic:'Épique', legend:'Légendaire' };
+
+function byId(id){ return CHARACTERS.find(c => c.id === id); }
+
+function computePlayerPower(roster){
+  const sum = roster.reduce((s,c) => s + c.atk, 0);
+  return Math.round(20 + sum * (sum > 150 ? 0.7 : 1));
+}
+
+// 16 % du pool à puissance égale, ±20 %, critique 12 % ×1,5, borné 4–38.
+function rollRoundDamage(attackerPower, defenderPower, rand){
+  const r = rand || Math.random;
+  const ratio = attackerPower / (defenderPower || 1);
+  let dmg = 16 * ratio * (0.8 + r() * 0.4);
+  const crit = r() < 0.12;
+  if (crit) dmg *= 1.5;
+  dmg = Math.max(4, Math.min(38, dmg));
+  return { dmg: Math.round(dmg), crit };
+}
+
+// Dégâts d'une tentative d'événement : ratio borné 0,1–3, 8 rounds internes.
+const BASE_DAMAGE_UNIT = 480, MAX_ROUNDS = 8;
+function eventDamage(playerPower, bossPower, rand){
+  const r = rand || Math.random;
+  const ratio = Math.min(3, Math.max(0.1, playerPower / (bossPower || 1)));
+  let total = 0, anyCrit = false;
+  for (let i = 0; i < MAX_ROUNDS; i++){
+    let d = BASE_DAMAGE_UNIT * ratio * (0.8 + r() * 0.4);
+    if (r() < 0.12){ d *= 1.5; anyCrit = true; }
+    total += d;
+  }
+  return { damage: Math.max(1, Math.round(total)), crit: anyCrit };
+}
+
+function drawOne(rand){
+  const r = rand || Math.random;
+  const roll = r() * 100;
+  let acc = 0, rarity = 'common';
+  for (const [k,w] of Object.entries(RARITY_WEIGHTS)){
+    acc += w;
+    if (roll <= acc){ rarity = k; break; }
+  }
+  const pool = CHARACTERS.filter(c => c.rarity === rarity);
+  return pool[Math.floor(r() * pool.length)];
+}
+function drawMany(n, rand){ return Array.from({length:n}, () => drawOne(rand)); }
+
+/* ------------------------- événement ------------------------- */
+const EV = {
+  id:'eclipse', name:"Le Dévoreur d'Éclipse", icon:'🌑',
+  max:120000, power:200,
+  tiers:[
+    { id:'community_50', type:'community', threshold:50, grant:{gems:200}, label:'50 % des PV entamés' },
+    { id:'community_0',  type:'community', threshold:0,  grant:{gems:500, char:'amaterasu'}, label:'Boss vaincu' },
+    { id:'top_damage',   type:'individual', min:5000, grant:{gold:300}, label:'5 000 dégâts infligés' }
+  ]
+};
+const CROWD_NAMES = ['Vaitea','Manukura','Hina','Tane','Maui','Rurutu','Teva','Vaihere','Poerava','Kainalu',
+  'Hiro','Mareva','Tavita','Rei','Anapa','Turo','Vaea','Moana','Here','Paoa'];
+
+function crowdInit(){
+  return CROWD_NAMES.map((n,i) => ({ id:'c'+i, name:n, damage:0 }));
+}
+
+/* ------------------------- chapitres ------------------------- */
+const CHAPTERS = [
+  { r:'I', title:'Le réveil au bord du fleuve',
+    text:"L'eau est tiède et rouge. Tu ne sais plus ton nom, seulement que le sabre à côté de toi t'appartient. Un homme gémit dans la vase, une besace serrée contre lui. Le jour se lève sur un monde qui recommence.",
+    choices:[
+      { t:'Panser le blessé et partager ton eau.', m:3, f:{blesse:'A'} },
+      { t:'Prendre sa besace et marcher vers la lumière.', m:-3, f:{blesse:'B'} }
+    ],
+    enemy:{ name:'Chacal des berges', power:18, icon:'🐺' } },
+
+  { r:'II', title:'La Porte de Cendre',
+    text:"La ville est bâtie sur une porte de pierre noire, plus ancienne que la ville. Deux gardes demandent un nom pour te laisser passer. Tu n'en as pas.",
+    choices:[
+      { t:'Dire la vérité : « Je ne sais plus. »', m:2, f:{valCendre:'A'} },
+      { t:'Inventer un nom et payer le passage.', m:-2, f:{valCendre:'B'}, cost:50 }
+    ],
+    enemy:{ name:'Gardien de cendre', power:28, icon:'🗿' } },
+
+  { r:'III', title:'Le marché des noms',
+    text:"Sous les lanternes, on vend des noms comme on vend du poisson. Une vieille femme t'offre le tien contre une promesse que tu ne comprends pas encore.",
+    choices:[
+      { t:'Accepter la promesse.', m:1, f:{nom:'A'} },
+      { t:'Refuser et voler le nom.', m:-4, f:{nom:'B'} }
+    ] },
+
+  { r:'IV', title:'Mira',
+    text:"Une enfant bloque le passage, bras en croix. Derrière elle, le feu monte dans le quartier des tanneurs. Elle dit qu'elle s'appelle Mira et qu'elle n'ira pas sans sa sœur.",
+    choices:[
+      { t:'Entrer dans le feu avec elle.', m:5, f:{mira:'A'} },
+      { t:'La porter loin des flammes, de force.', m:-1, f:{mira:'B'} }
+    ],
+    enemy:{ name:'Les trois sœurs de fumée', power:45, icon:'🔥' } },
+
+  { r:'V', title:'Le puits des serments',
+    text:"Au fond du puits, trois visages sculptés attendent une offrande. Ce que tu jettes dedans devient vrai. Tu n'as que deux pièces d'or.",
+    choices:[
+      { t:'Jeter les pièces pour les autres.', m:4, f:{puits:'A'} },
+      { t:"Garder l'or et jeter une pierre.", m:-4, f:{puits:'B'} }
+    ] },
+
+  { r:'VI', title:'La lame du maître',
+    text:"Il t'attend sur la terrasse, immobile depuis vingt ans. Il dit que tu es le centième à monter, et que le sabre ne choisit pas les bons, seulement les vivants.",
+    choices:[
+      { t:'Saluer avant de frapper.', m:2, f:{maitre:'A'} },
+      { t:'Frapper sans prévenir.', m:-2, f:{maitre:'B'} }
+    ],
+    enemy:{ name:'Le Maître immobile', power:290, icon:'👤' } },
+
+  { r:'VII', title:'Les deux routes',
+    text:"Le maître est tombé. Deux chemins s'ouvrent dans la montagne : celui des vivants, en bas, et celui des morts, qui monte. Ton ombre prend une forme que tu n'avais jamais vue.",
+    choices:[
+      { t:'Descendre, retrouver Mira.', m:3, f:{route:'A'} },
+      { t:'Monter, suivre ton ombre.', m:-3, f:{route:'B'} }
+    ],
+    enemy:{ name:'Ton propre reflet', power:420, icon:'🪞' } },
+
+  { r:'VIII', title:'Le Cycle',
+    text:"Le sabre se retourne dans ta main. Ce que tu as fait depuis le fleuve est écrit sur la lame, dans l'ordre exact. Il ne reste qu'un geste à décider : refermer le cycle, ou le rouvrir.",
+    choices:[
+      { t:'Briser la lame.', m:4, f:{fin:'A'} },
+      { t:'La garder et recommencer.', m:-4, f:{fin:'B'} }
+    ] }
+];
+
+function endingFor(s){
+  const miracle = s.flags.mira === 'A' && s.morality >= 0;
+  if (s.morality >= 12 && miracle) return { key:'pardon', title:'Le Pardon', text:"Tu brises la lame au-dessus du fleuve. Mira rentre chez elle, et le cycle s'arrête assez longtemps pour qu'un enfant grandisse. On t'appellera le Passeur, jamais le Maître." };
+  if (s.morality <= -12) return { key:'lame_rouge', title:'La Lame rouge', text:"Le sabre boit le fleuve entier. Tu règnes sur une ville de cendre, et chaque nuit un centième visiteur monte la terrasse pour te tuer. Tu ne meurs pas : tu attends." };
+  return { key:'cycle', title:'Le Cycle continue', text:"Tu descends avec la lame et un nom qui n'est pas tout à fait le tien. Le fleuve continue de monter, rouge et tiède, et quelque part un autre se réveille dans la vase." };
+}
+
+function newState(name){
+  return {
+    v:1, name: name || 'Voyageur du Cycle', path:null, morality:0, gems:300, gold:50,
+    chapter:0, flags:{}, ending:null, team:[],
+    roster:[{ uid:'u0', id:'recrue', rarity:'common', atk:8 }],
+    event:{ hp:EV.max, damage:0, attempts:0, claimed:[], crowd:crowdInit(), started:Date.now() }
+  };
+}
+/* ==== UI ==== */
+/* =====================================================================
+   UI
+   ===================================================================== */
+const SAVE = 'samsara.save.v1';
+const $ = (id) => document.getElementById(id);
+
+let S = null;
+let tab = 'story';
+
+function load(){
+  try {
+    const raw = localStorage.getItem(SAVE);
+    if (raw){ const s = JSON.parse(raw); if (s && s.v === 1) return s; }
+  } catch(e){}
+  return null;
+}
+function save(){
+  try { localStorage.setItem(SAVE, JSON.stringify(S)); } catch(e){}
+}
+
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('on'), 2200);
+}
+function flash(){
+  const f = $('flash');
+  f.classList.add('on');
+  setTimeout(() => f.classList.remove('on'), 140);
+}
+function openVeil(html){ $('veilBox').innerHTML = html; $('veil').classList.add('on'); }
+function closeVeil(){ $('veil').classList.remove('on'); }
+
+/* --------------------------- header --------------------------- */
+function renderHeader(){
+  $('pname').textContent = S.name;
+  $('pmeta').textContent = S.path === 'hero' ? 'Voie du héros' : S.path === 'demon' ? 'Voie du démon' : 'Sans voie';
+  $('wgems').textContent = '◆ ' + S.gems;
+  $('wgold').textContent = '◇ ' + S.gold;
+}
+
+/* --------------------------- tabs --------------------------- */
+function go(t){
+  tab = t;
+  document.querySelectorAll('.screen').forEach(el => el.classList.toggle('on', el.id === 's-' + t));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  document.querySelector('main').scrollTop = 0;
+  if (t === 'story') renderStory();
+  if (t === 'summon') renderSummon();
+  if (t === 'event') renderEvent();
+  if (t === 'roster') renderRoster();
+}
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => go(b.dataset.tab)));
+
+/* --------------------------- équipe --------------------------- */
+function teamUnits(){
+  const chosen = (S.team || []).map(uid => S.roster.find(u => u.uid === uid)).filter(Boolean);
+  if (chosen.length) return chosen;
+  const best = [...S.roster].sort((a,b) => b.atk - a.atk).slice(0,3);
+  return best;
+}
+
+/* --------------------------- histoire --------------------------- */
+function renderStory(){
+  const box = $('chBody'), acts = $('chActions');
+  acts.innerHTML = '';
+
+  if (!S.path){
+    $('chTitle').textContent = 'Le Cycle commence';
+    $('chSub').textContent = 'Avant le premier chapitre';
+    box.innerHTML = '<p>Deux voies s\'ouvrent devant toi, et une seule sera écrite sur la lame. Elle décidera de la fin, pas de tes pouvoirs.</p>';
+    acts.innerHTML =
+      '<button class="btn" id="pickHero">La voie du héros</button><div style="height:8px"></div>' +
+      '<button class="btn blood" id="pickDemon">La voie du démon</button>';
+    $('pickHero').onclick = () => { S.path='hero'; S.morality+=6; save(); renderHeader(); renderStory(); toast('Voie du héros'); };
+    $('pickDemon').onclick = () => { S.path='demon'; S.morality-=6; save(); renderHeader(); renderStory(); toast('Voie du démon'); };
+    return;
+  }
+
+  if (S.ending){ renderEnding(); return; }
+
+  const ch = CHAPTERS[S.chapter];
+  if (!ch){ S.ending = endingFor(S); save(); renderEnding(); return; }
+
+  $('chTitle').textContent = ch.title;
+  $('chSub').textContent = 'Chapitre ' + ch.r + ' sur VIII';
+  box.innerHTML = '<p>' + ch.text + '</p>';
+
+  ch.choices.forEach((c, i) => {
+    const b = document.createElement('div');
+    b.className = 'choice';
+    b.innerHTML = '<span>' + c.t + '</span><span class="ef">' +
+      (c.m > 0 ? 'moralité +' + c.m : 'moralité ' + c.m) + (c.cost ? ' · ' + c.cost + ' or' : '') + '</span>';
+    b.onclick = () => chooseOption(i);
+    acts.appendChild(b);
+  });
+  acts.style.marginTop = '2px';
+}
+
+function chooseOption(i){
+  const ch = CHAPTERS[S.chapter];
+  const c = ch.choices[i];
+  if (c.cost && S.gold < c.cost){ toast('Pas assez d\'or'); return; }
+  if (c.cost) S.gold -= c.cost;
+  S.morality += c.m;
+  Object.assign(S.flags, c.f || {});
+  save(); renderHeader();
+
+  if (ch.enemy){
+    $('chActions').innerHTML = '';
+    startBattle(ch.enemy, () => advance());
+  } else {
+    advance();
+  }
+}
+
+function advance(){
+  const idx = S.chapter;
+  const reward = idx === 0 ? { gems:600, gold:100 } : { gems:150, gold:50 };
+  S.gems += reward.gems; S.gold += reward.gold;
+  S.chapter += 1;
+  if (S.chapter >= CHAPTERS.length){
+    S.ending = endingFor(S);
+  }
+  save(); renderHeader();
+  renderStory();
+  toast('+' + reward.gems + ' ◆  +' + reward.gold + ' ◇');
+}
+
+function renderEnding(){
+  const e = S.ending;
+  $('chTitle').textContent = e.title;
+  $('chSub').textContent = 'Fin — clé : ' + e.key;
+  $('chBody').innerHTML = '<p>' + e.text + '</p><div class="sep"></div>' +
+    '<div class="kv"><span>Moralité finale</span><b>' + S.morality + '</b></div>' +
+    '<div class="kv"><span>Mira</span><b>' + (S.flags.mira === 'A' ? 'sauvée' : 'arrachée au feu') + '</b></div>' +
+    '<div class="kv"><span>Lame</span><b>' + (S.flags.fin === 'A' ? 'brisée' : 'gardée') + '</b></div>';
+  $('chActions').innerHTML = '<button class="btn ghost" id="again">Recommencer le cycle</button>';
+  $('again').onclick = () => {
+    if (!confirm('Effacer la partie en cours ?')) return;
+    S = newState(S.name); save(); renderHeader(); go('story');
+  };
+}
+
+/* --------------------------- combat --------------------------- */
+function startBattle(enemy, onWin){
+  const team = teamUnits();
+  const pp = computePlayerPower(team);
+  const names = team.map(u => (byId(u.id) || {}).name || 'Unité').join(', ');
+  let php = 100, ehp = 100, busy = false, ended = false;
+
+  openVeil(
+    '<h3>' + enemy.icon + ' ' + enemy.name + '</h3>' +
+    '<div style="font-size:11.5px;color:var(--muted);margin-bottom:10px">' + names + '</div>' +
+    '<div class="kv"><span>Toi</span><b id="bPhp">100</b></div>' +
+    '<div class="bar jade"><i id="bPbar" style="width:100%"></i></div>' +
+    '<div class="kv" style="margin-top:8px"><span>Adversaire</span><b id="bEhp">100</b></div>' +
+    '<div class="bar"><i id="bEbar" style="width:100%"></i></div>' +
+    '<div class="log" id="bLog" style="height:96px"></div>' +
+    '<div style="height:12px"></div>' +
+    '<button class="btn blood" id="bHit">Frapper</button>'
+  );
+
+  const logEl = $('bLog');
+  const addLog = (html) => {
+    const d = document.createElement('div');
+    d.innerHTML = html;
+    logEl.prepend(d);
+    while (logEl.children.length > 6) logEl.lastChild.remove();
+  };
+
+  function paint(){
+    $('bPhp').textContent = Math.max(0, Math.round(php));
+    $('bEhp').textContent = Math.max(0, Math.round(ehp));
+    $('bPbar').style.width = Math.max(0, php) + '%';
+    $('bEbar').style.width = Math.max(0, ehp) + '%';
+  }
+
+  function finish(win){
+    ended = true;
+    $('bHit').disabled = true;
+    if (win){
+      openVeil('<h3>Victoire</h3><p style="font-size:13.5px;color:var(--muted)">' + enemy.name + ' tombe. Le sabre ne fait pas de bruit en touchant le sol.</p><button class="btn" id="bNext">Continuer</button>');
+      $('bNext').onclick = () => { closeVeil(); onWin(); };
+      flash();
+    } else {
+      S.gems += 80; save(); renderHeader();
+      openVeil('<h3>Tu tombes</h3><p style="font-size:13.5px;color:var(--muted)">Le cycle ne te laisse pas mourir : il te renvoie au bord du fleuve avec le même combat à refaire, et te rend 80 gemmes.</p>' +
+        '<button class="btn" id="bRetry">Réessayer</button><div style="height:8px"></div><button class="btn ghost" id="bFlee">Plus tard</button>');
+      $('bRetry').onclick = () => { closeVeil(); startBattle(enemy, onWin); };
+      $('bFlee').onclick = closeVeil;
+    }
+  }
+
+  $('bHit').onclick = () => {
+    if (busy || ended) return;
+    busy = true;
+    // Les deux coups partent ensemble : sans cela, celui qui frappe en
+    // premier gagnait presque toujours à puissance égale.
+    const a = rollRoundDamage(pp, enemy.power);
+    const b = rollRoundDamage(enemy.power, pp);
+    ehp -= a.dmg;
+    php -= b.dmg;
+    addLog('<b>Toi</b> — <span class="hit">' + a.dmg + '</span>' + (a.crit ? ' critique' : ''));
+    addLog('<b>' + enemy.name + '</b> — <span class="hit">' + b.dmg + '</span>' + (b.crit ? ' critique' : ''));
+    paint(); flash();
+    setTimeout(() => {
+      busy = false;
+      if (ehp <= 0 && php <= 0) return finish(false);
+      if (ehp <= 0) return finish(true);
+      if (php <= 0) return finish(false);
+    }, 420);
+  };
+  paint();
+}
+
+/* --------------------------- invocation --------------------------- */
+function renderSummon(){
+  $('pull1').onclick = () => pull(1);
+  $('pull10').onclick = () => pull(10);
+}
+
+function pull(n){
+  const cost = n === 1 ? 100 : 900;
+  if (S.gems < cost){ toast('Gemmes insuffisantes'); return; }
+  S.gems -= cost;
+  const drawn = drawMany(n);
+  let converted = 0;
+  drawn.forEach((c, i) => {
+    if (S.roster.length >= 60){ S.gold += 40; converted++; return; }
+    S.roster.push({ uid:'u' + Date.now() + '_' + i + '_' + Math.floor(Math.random()*1e4), id:c.id, rarity:c.rarity, atk:c.atk });
+  });
+  save(); renderHeader();
+
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+  drawn.forEach((c, i) => {
+    const el = document.createElement('div');
+    el.className = 'unit';
+    el.style.animation = 'pop .3s ease both';
+    el.style.animationDelay = (i * 55) + 'ms';
+    el.innerHTML = '<span class="tag rar-' + c.rarity + '">' + RARITY_LABEL[c.rarity] + '</span>' +
+      '<div class="av">' + c.icon + '</div><div class="nm">' + c.name + '</div><div class="at">ATQ ' + c.atk + '</div>';
+    grid.appendChild(el);
+  });
+  $('pullResult').innerHTML = '<p class="sub" style="margin-bottom:8px">' + drawn.length + ' unité(s) invoquée(s)' +
+    (converted ? ' · ' + converted + ' doublon(s) converti(s) en or' : '') + '</p>';
+  $('pullResult').appendChild(grid);
+  flash();
+}
+
+/* --------------------------- événement --------------------------- */
+let crowdTimer = null, lastAttack = 0, tickCount = 0;
+
+function evPct(){ return Math.max(0, Math.min(100, Math.round(S.event.hp / EV.max * 100))); }
+
+function evUpdate(){
+  const pct = evPct();
+  $('evBar').style.width = pct + '%';
+  $('evHp').textContent = (S.event.hp <= 0 ? 'Vaincu' : pct + ' %') + ' — ' + Math.max(0, S.event.hp).toLocaleString('fr-FR') + ' PV';
+  $('evIcon').textContent = S.event.hp <= 0 ? '💀' : EV.icon;
+}
+
+function evLog(html){
+  const el = $('evLog');
+  const d = document.createElement('div');
+  d.innerHTML = html;
+  el.prepend(d);
+  while (el.children.length > 5) el.lastChild.remove();
+}
+
+function renderEvent(){
+  $('evTitle').textContent = "L'Éclipse Écarlate";
+  $('evSub').textContent = 'Boss à PV partagés — ' + S.event.attempts + ' tentative(s) de ta part';
+  $('evBoss').textContent = EV.name;
+  evUpdate();
+  renderBoard();
+
+  $('evAttack').onclick = doAttack;
+  $('evRewards').onclick = showTiers;
+
+  if (crowdTimer) clearInterval(crowdTimer);
+  crowdTimer = setInterval(crowdTick, 1500);
+}
+
+function crowdTick(){
+  if (!S.event || S.event.hp <= 0) return;
+  for (let i = 0; i < 3; i++){
+    const m = S.event.crowd[Math.floor(Math.random() * S.event.crowd.length)];
+    const d = 120 + Math.floor(Math.random() * 300);
+    m.damage += d;
+    S.event.hp = Math.max(0, S.event.hp - d);
+  }
+  tickCount++;
+  if (tickCount % 4 === 0) save();
+  if (tab === 'event'){ evUpdate(); renderBoard(); }
+}
+
+function doAttack(){
+  const now = Date.now();
+  if (S.event.hp <= 0){ toast('Le boss est déjà tombé'); return; }
+  if (now - lastAttack < 3000){ toast('L\'animation du combat précédent se termine'); return; }
+  lastAttack = now;
+
+  // Même protocole que le serveur : jeton émis, puis résolution.
+  const token = { id:'a' + now, expires: now + 30000, pp: computePlayerPower(teamUnits()), bp: EV.power };
+  const btn = $('evAttack');
+  btn.disabled = true; btn.textContent = 'Frappe…';
+
+  setTimeout(() => {
+    const r = eventDamage(token.pp, token.bp);
+    S.event.hp = Math.max(0, S.event.hp - r.damage);
+    S.event.damage += r.damage;
+    S.event.attempts += 1;
+    evLog('<b>Toi</b> — <span class="hit">' + r.damage.toLocaleString('fr-FR') + '</span>' + (r.crit ? ' critique' : ''));
+    evUpdate(); renderBoard(); save(); flash();
+    btn.disabled = false; btn.textContent = 'Frapper';
+    if (S.event.hp <= 0) toast('Le boss tombe — réclame tes paliers');
+  }, 1200);
+}
+
+function renderBoard(){
+  const rows = S.event.crowd.map(c => ({ name:c.name, damage:c.damage, me:false }));
+  rows.push({ name:S.name + ' (toi)', damage:S.event.damage, me:true });
+  rows.sort((a,b) => b.damage - a.damage);
+  const myRank = rows.findIndex(r => r.me) + 1;
+  const top = rows.slice(0, 7);
+  if (myRank > 7) top.push(rows[myRank - 1]);
+
+  $('evBoard').innerHTML = top.map(r => {
+    const rank = rows.indexOf(r) + 1;
+    return '<div class="li' + (r.me ? ' me' : '') + '"><span class="rk">' + rank + '</span>' +
+      '<span class="nm">' + r.name + '</span><span class="dm">' + r.damage.toLocaleString('fr-FR') + '</span></div>';
+  }).join('') + '<div class="fine" style="text-align:left;margin-top:8px">Ton rang : ' + myRank + ' / ' + rows.length + '</div>';
+}
+
+function tierEligible(t){
+  const pct = evPct();
+  return t.type === 'community' ? pct <= t.threshold : S.event.damage >= t.min;
+}
+
+function showTiers(){
+  const html = EV.tiers.map(t => {
+    const claimed = S.event.claimed.includes(t.id);
+    const ok = tierEligible(t);
+    const grant = [t.grant.gems ? t.grant.gems + ' ◆' : '', t.grant.gold ? t.grant.gold + ' ◇' : '',
+      t.grant.char ? (byId(t.grant.char) || {}).name : ''].filter(Boolean).join(' + ');
+    return '<div class="kv"><span>' + t.label + '<br><span style="font-size:11px">' + grant + '</span></span>' +
+      (claimed ? '<span class="pill ok">reçu</span>' :
+        ok ? '<button class="btn" style="width:auto;padding:7px 12px;font-size:12px" data-claim="' + t.id + '">Réclamer</button>' :
+          '<span class="pill no">verrouillé</span>') + '</div>';
+  }).join('');
+  openVeil('<h3>Paliers de l\'événement</h3>' + html +
+    '<div style="height:12px"></div><button class="btn ghost" id="tClose">Fermer</button>');
+  $('tClose').onclick = closeVeil;
+  document.querySelectorAll('[data-claim]').forEach(b => {
+    b.onclick = () => claimTier(b.dataset.claim);
+  });
+}
+
+function claimTier(id){
+  const t = EV.tiers.find(x => x.id === id);
+  if (!t || S.event.claimed.includes(id)) return;
+  if (!tierEligible(t)){ toast('Palier non débloqué'); return; }
+  S.event.claimed.push(id);
+  if (t.grant.gems) S.gems += t.grant.gems;
+  if (t.grant.gold) S.gold += t.grant.gold;
+  if (t.grant.char){
+    const c = byId(t.grant.char);
+    if (c && S.roster.length < 60) S.roster.push({ uid:'u' + Date.now(), id:c.id, rarity:c.rarity, atk:c.atk });
+  }
+  save(); renderHeader(); showTiers(); toast('Palier reçu');
+}
+
+/* --------------------------- roster --------------------------- */
+function renderRoster(){
+  if (!S.team) S.team = [];
+  const grid = $('rosterGrid');
+  grid.innerHTML = '';
+  const sorted = [...S.roster].sort((a,b) => b.atk - a.atk);
+  sorted.forEach(u => {
+    const c = byId(u.id) || { name:u.id, icon:'❔', rarity:u.rarity };
+    const el = document.createElement('div');
+    el.className = 'unit' + (S.team.includes(u.uid) ? ' sel' : '');
+    el.innerHTML = '<span class="tag rar-' + u.rarity + '">' + RARITY_LABEL[u.rarity] + '</span>' +
+      '<div class="av">' + c.icon + '</div><div class="nm">' + c.name + '</div><div class="at">ATQ ' + u.atk + '</div>';
+    el.onclick = () => {
+      if (S.team.includes(u.uid)) S.team = S.team.filter(x => x !== u.uid);
+      else {
+        if (S.team.length >= 3){ toast('Trois unités au maximum'); return; }
+        S.team.push(u.uid);
+      }
+      save(); renderRoster();
+    };
+    grid.appendChild(el);
+  });
+
+  $('rosterSub').textContent = S.roster.length + ' unité(s) — sélectionne jusqu\'à 3 unités.';
+  $('teamPower').textContent = computePlayerPower(teamUnits());
+  $('teamPath').textContent = S.path === 'hero' ? 'Héros' : S.path === 'demon' ? 'Démon' : '—';
+}
+
+/* --------------------------- démarrage --------------------------- */
+$('resetBtn').onclick = () => {
+  if (!confirm('Effacer la progression et tout recommencer ?')) return;
+  S = newState(S ? S.name : 'Voyageur du Cycle');
+  save(); renderHeader(); go('story');
+};
+
+(function init(){
+  S = load();
+  if (!S) S = newState();
+  if (!S.event) S.event = { hp:EV.max, damage:0, attempts:0, claimed:[], crowd:crowdInit(), started:Date.now() };
+  if (!S.event.crowd || !S.event.crowd.length) S.event.crowd = crowdInit();
+  if (!Array.isArray(S.event.claimed)) S.event.claimed = [];
+  if (!Array.isArray(S.team)) S.team = [];
+  if (typeof S.event.hp !== 'number') S.event.hp = EV.max;
+
+  renderHeader();
+  go('story');
+  document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+  window.addEventListener('pagehide', save);
+})();
+</script>
+</body>
+</html>
