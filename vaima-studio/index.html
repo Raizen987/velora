@@ -101,7 +101,7 @@ $("debut").value=new Date().toISOString().slice(0,10);
 function plan(){const b=NICHES[$("niche").value],d0=$("debut").value,n=parseInt($("duree").value,10),off=$("offre").value.trim();
 const tone=($("ton")?.value)||"Chaleureux";const HB=tone==="Chaleureux"?WARM:(tone==="Pédagogue"?PEDA:HOOKS);const CB=tone==="Chaleureux"?CTAS_WARM:(tone==="Pédagogue"?CTAS_PEDA:CTAS);
 return Array.from({length:n},(_,i)=>{const topic=b.topics[i%b.topics.length]+(off?" — "+off:"");const d=new Date(d0+"T12:00:00");d.setDate(d.getDate()+i);
-return{jour:i+1,date:d.toLocaleDateString("fr-FR",{weekday:"short",day:"2-digit",month:"short"}),heure:TIMES[i%TIMES.length],hook:HB[(i*5)%HB.length].replace("{s}",topic),structure:STRUCTS[i%STRUCTS.length],tags:b.tags.join(" "),cta:CB[i%CB.length]}})}
+return{jour:i+1,date:d.toLocaleDateString("fr-FR",{weekday:"short",day:"2-digit",month:"short"}),heure:TIMES[i%TIMES.length],hook:HB[(i*5)%HB.length].replace("{s}",topic).replace(/\bde ([aeiouyâàéèêîôûh])/gi,"d'$1"),structure:STRUCTS[i%STRUCTS.length],tags:b.tags.join(" "),cta:CB[i%CB.length]}})}
 function card(p,i){const locked=!unlocked&&p.jour>3;const el=document.createElement("article");el.className="card"+(locked?" locked":"");el.style.animationDelay=Math.min(i*45,520)+"ms";
 const inner=document.createElement("div");inner.className="inner";
 inner.innerHTML='<div class="when"><span>Jour '+p.jour+'</span><span>'+p.date+' · '+p.heure+'</span></div><h3 class="hook">'+p.hook+'</h3><ol>'+p.structure.map(s=>'<li>'+s+'</li>').join('')+'</ol><p class="tags">'+p.tags+'</p><p class="cta">'+p.cta+'</p>';
