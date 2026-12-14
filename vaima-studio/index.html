@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vaima Studio — 30 jours de contenu en un clic</title>
+<style>
+:root{--navy:#141B2D;--cream:#F6F1E7;--coral:#C4553F;--gold:#C9A227;--ink:#22283A;--muted:#6B7280}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:34px 20px}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font-size:30px;margin:0 0 6px;letter-spacing:-.5px}h1 span{color:var(--gold)}
+.sub{color:#C9CEDB;margin:0;font-size:15px}
+main{padding:24px 20px 60px}
+.panel{background:#fff;border-radius:16px;padding:22px;box-shadow:0 10px 30px rgba(20,27,45,.08);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px}
+select,input{width:100%;padding:11px 12px;border:1px solid #DAD3C6;border-radius:10px;font-size:15px;background:#FDFCF9;color:var(--ink)}
+button{cursor:pointer;border:0;border-radius:11px;padding:13px 20px;font-size:15px;font-weight:700}
+.primary{background:var(--coral);color:#fff}.ghost{background:#EFE9DC;color:var(--ink)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.stats{color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(20,27,45,.07);border-left:4px solid var(--coral)}
+.card h3{margin:0 0 4px;font-size:16px}.card .when{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.hook{font-weight:700;font-size:16px;margin:0 0 10px;color:var(--navy)}
+ol{margin:0 0 10px;padding-left:18px;font-size:14px;line-height:1.55}
+.tags{font-size:12.5px;color:var(--coral);margin:0 0 6px}.cta{font-size:12.5px;color:var(--muted);font-style:italic;margin:0}
+.locked{position:relative;overflow:hidden;min-height:150px}
+.locked .inner{filter:blur(5px);opacity:.55;pointer-events:none}
+.lockmsg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;background:linear-gradient(180deg,rgba(246,241,231,.35),rgba(246,241,231,.9))}
+.lockmsg b{font-size:15px;margin-bottom:4px}.lockmsg small{color:var(--muted);max-width:230px;font-size:12.5px}
+.notice{background:#FBF3E2;border:1px solid #EADFC3;border-radius:12px;padding:14px;font-size:14px;margin-bottom:16px}
+.unlock{display:flex;gap:8px;flex-wrap:wrap}.unlock input{max-width:260px}
+footer{color:var(--muted);font-size:12.5px;text-align:center;padding:0 20px 40px}
+@media print{header,.panel,.bar,footer,.lockmsg{display:none}.card{break-inside:avoid;box-shadow:none;border:1px solid #ddd}}
+</style></head><body>
+<header><div class="wrap"><h1>Vaima <span>Studio</span></h1><p class="sub">Trente jours de titres, d'accroches, de plans et de calendrier, en un clic.</p></div></header>
+<main class="wrap">
+<div class="panel">
+<div class="grid">
+<div><label for="niche">Niche</label><select id="niche"></select></div>
+<div><label for="debut">Premier jour</label><input type="date" id="debut"></div>
+<div><label for="duree">Durée</label><select id="duree"><option>30</option><option>14</option><option>7</option></select></div>
+<div><label for="offre">Produit ou offre (optionnel)</label><input id="offre" placeholder="ex. mon guide, ma formation"></div>
+</div>
+<div class="bar"><button class="primary" id="go">Générer le plan</button><button class="ghost" id="csv">Exporter en CSV</button><button class="ghost" id="print">Imprimer</button><span class="stats" id="stats"></span></div>
+</div>
+<div class="panel unlock"><label for="cle">Clé de déblocage</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="cle" placeholder="VAIMA-..."><button class="ghost" id="unlockBtn">Débloquer les 30 jours</button></div><p class="stats" id="unlockMsg">La démo affiche les trois premiers jours en entier.</p></div>
+<div class="notice" id="notice" style="display:none"></div>
+<div class="cards" id="out"></div>
+</main>
+<footer>Vaima Studio — outil de préparation de contenu. Les textes proposés sont des points de départ à réécrire avec vos faits.</footer>
+<script>
+const NICHES = {"Histoire et légendes":{"topics":["un naufrage oublié du Pacifique","la reine qui a refusé un empire","un manuscrit qu'on croyait perdu","la vraie fin d'une cité disparue","un explorateur qui a menti","le trésor jamais retrouvé","une révolte de trois jours","le dernier roi d'une île","une épidémie qui a changé une carte","le fortin que personne ne visite","une trahison signée d'un trait","l'objet qu'un musée cache"],"tags":["#histoire","#legendes","#pacifique","#culture","#recit"]},"Cuisine":{"topics":["le plat qu'on rate toujours","trois ingrédients et un repas","la cuisson qui change tout","le dessert sans four","le marché du matin","une sauce en cinq minutes","le plat des jours de pluie","ce qu'on jette et qui se mange","le vrai goût du poisson frais","le pain qui ne durcit pas","le repas à moins de 500 F","la recette de famille jamais écrite"],"tags":["#cuisine","#recette","#tahiti","#faitmaison","#food"]},"Fitness":{"topics":["l'exercice inutile","trois minutes par jour","la posture qui soulage le dos","marcher mieux, pas plus","le programme d'une semaine","ce que le sport ne répare pas","s'étirer sans se blesser","le sommeil avant la salle","trois erreurs au poids du corps","progresser sans matériel","le genou qui craque","récupérer en vingt minutes"],"tags":["#sport","#fitness","#sante","#entrainement","#bienetre"]},"Business et argent":{"topics":["le prix qu'on n'ose pas annoncer","une offre en trois lignes","le client qui n'achète jamais","le coût caché d'un abonnement","vendre sans publicité","la marge qu'on ne calcule pas","un produit qui se répète","le devis qui fait peur","encaisser depuis la Polynésie","la trésorerie du premier mois","une erreur de facture qui coûte cher","le fichier client oublié"],"tags":["#business","#argent","#entrepreneur","#vente","#polynesie"]},"Beauté":{"topics":["le geste qui abîme la peau","trois produits suffisent","la routine du soir","le cheveu sous le soleil","ce que l'eau de mer laisse","le maquillage qui tient","la peau après 40 ans","l'erreur au démaquillage","le parfum qui tourne","le soin le moins cher","le rasage sans irritation","le teint sans fond de teint"],"tags":["#beaute","#soin","#peau","#maquillage","#tahiti"]},"Voyage et Polynésie":{"topics":["l'île qu'on visite mal","trois jours à Tahiti","le budget réel d'un séjour","le ferry contre l'avion","l'hébergement que personne ne cherche","la saison qu'on évite","le sac pour une semaine","le lagon sans foule","une panne qui gâche un voyage","le marché de Papeete","les Marquises en dix jours","ce qu'on ne ramène pas"],"tags":["#voyage","#tahiti","#polynesie","#iles","#budget"]},"Jeux vidéo":{"topics":["le boss mal équilibré","ce jeu qu'on finit mal","la mécanique oubliée","trois heures pour tout comprendre","le jeu gratuit qui tient","la difficulté mal dosée","le patch qui casse tout","l'open world trop vide","rejouer sans s'ennuyer","le jeu qu'on abandonne trop tôt","une classe sous-estimée","le mode photo"],"tags":["#jeuvideo","#gaming","#test","#retrogaming","#mobile"]},"Éducation":{"topics":["la méthode qui marche vraiment","réviser en trente minutes","la faute qu'on répète","lire plus vite sans perdre","la mémoire et le sommeil","un exercice par jour","ce que l'école ne dit pas","apprendre une langue seul","le brouillon qui sauve","la note qui ne veut rien dire","expliquer sans jargon","le piège des fiches"],"tags":["#education","#apprendre","#methode","#ecole","#revision"]},"Motivation":{"topics":["se lever sans motivation","trois jours pour tenir","l'objectif trop grand","la discipline n'est pas la force","arrêter de recommencer","le progrès invisible","une habitude à la fois","le doute avant d'agir","travailler le soir","la comparaison qui use","reprendre après un échec","le silence qui repose"],"tags":["#motivation","#discipline","#habitudes","#mental","#progresser"]},"Artisanat":{"topics":["l'outil qu'on n'utilise pas","trois gestes pour débuter","le bois qui travaille","la couture sans machine","le tapa et ses motifs","réparer au lieu de jeter","la finition qui change tout","le matériau le moins cher","une pièce en une soirée","l'erreur au ponçage","teindre sans rater","vendre ce qu'on fabrique"],"tags":["#artisanat","#diy","#faitmain","#tutoriel","#creation"]}};
+const HOOKS = ["Personne ne t'a dit ça sur {s}.","Si tu crois tout savoir sur {s}, regarde ça.","J'ai testé {s} pendant un mois.","La vérité sur {s} en 30 secondes.","Arrête de faire ça avec {s}.","Ce détail change tout dans {s}.","Le pire conseil qu'on donne sur {s}.","Trois choses fausses sur {s}.","Ce que {s} m'a coûté.","Voilà pourquoi {s} échoue.","On m'a menti sur {s}.","Le geste que neuf personnes sur dix ratent avec {s}.","J'aurais voulu savoir ça avant {s}.","Regarde ce que {s} donne vraiment.","Ce n'est pas une question de talent avec {s}.","La méthode la plus simple pour {s}.","Une erreur de débutant sur {s}.","Ce que personne ne montre de {s}.","Le test que j'ai fait sur {s}.","Ça prend deux minutes, {s}.","Ne commence pas {s} avant ça.","La question à se poser sur {s}.","Ce chiffre sur {s} m'a surpris.","Deux versions de {s}, une seule tient."];
+const STRUCTS = [["Accroche : le problème en une phrase (0-3 s)","Le décor ou le contexte en une image (3-8 s)","La démonstration, geste par geste (8-20 s)","Le résultat, montré et non raconté (20-30 s)","La phrase qui reste (30-36 s)"],["Accroche : une affirmation contre-intuitive (0-3 s)","Pourquoi on se trompe (3-10 s)","La correction en trois points (10-24 s)","La preuve, un chiffre ou un avant-après (24-32 s)","Appel à l'action (32-36 s)"],["Accroche : une question directe (0-3 s)","Le cas concret, nommé (3-10 s)","Ce qui coince (10-18 s)","La solution, une seule (18-30 s)","Ce qu'il faut retenir (30-36 s)"],["Accroche : le résultat d'abord (0-3 s)","Le chemin inverse, étape par étape (3-18 s)","L'obstacle rencontré (18-25 s)","Comment il a été contourné (25-33 s)","Invitation à essayer (33-36 s)"],["Accroche : une scène précise (0-3 s)","Le détail qu'on remarque (3-9 s)","Ce qu'il révèle (9-18 s)","La leçon pratique (18-30 s)","Question ouverte au spectateur (30-36 s)"],["Accroche : un chiffre (0-3 s)","D'où il vient (3-11 s)","Ce qu'il implique (11-22 s)","Ce qu'on en fait concrètement (22-32 s)","La phrase de fin (32-36 s)"],["Accroche : l'erreur la plus fréquente (0-3 s)","Sa conséquence visible (3-10 s)","La bonne manière, montrée (10-24 s)","Le gain, mesuré (24-32 s)","Appel à l'action (32-36 s)"],["Accroche : une promesse tenue en fin de vidéo (0-3 s)","Le contexte minimal (3-8 s)","Les étapes, sans coupure (8-26 s)","Le résultat final (26-33 s)","Rappel de la promesse tenue (33-36 s)"]];
+const CTAS = ["Dis-moi en commentaire ce que tu en penses.","Enregistre la vidéo, tu en auras besoin.","Partage-la à quelqu'un qui en a besoin.","Le lien est en bio.","Écris « oui » si tu veux la suite.","Abonne-toi, la suite sort demain.","Quelle version tu choisis ?","Regarde la vidéo suivante, c'est la preuve."];
+const TIMES = ["06:30","12:15","18:45","20:30","07:15","17:00","21:00"];
+const KEYS = ["VAIMA-2027-OUVRE","VAIMA-ACHETEUR-2027"];
+let unlocked = localStorage.getItem("vaima_unlocked")==="1";
+const $ = id => document.getElementById(id);
+const sel = $("niche"); Object.keys(NICHES).forEach(n=>{const o=document.createElement("option");o.textContent=n;sel.appendChild(o)});
+$("debut").value = new Date().toISOString().slice(0,10);
+function plan(){const niche=$("niche").value, b=NICHES[niche], d0=$("debut").value||new Date().toISOString().slice(0,10), n=parseInt($("duree").value,10), off=$("offre").value.trim();
+ return Array.from({length:n},(_,i)=>{const topic=b.topics[i%b.topics.length]+(off?" — "+off:"");const d=new Date(d0+"T12:00:00");d.setDate(d.getDate()+i);
+ return{jour:i+1,date:d.toLocaleDateString("fr-FR",{weekday:"short",day:"2-digit",month:"short"}),heure:TIMES[i%TIMES.length],hook:HOOKS[(i*5)%HOOKS.length].replace("{s}",topic),structure:STRUCTS[i%STRUCTS.length],tags:b.tags.join(" "),cta:CTAS[i%CTAS.length]}})}
+function card(p,locked){const el=document.createElement("article");el.className="card"+(locked?" locked":"");
+ const inner=document.createElement("div");inner.className="inner";
+ inner.innerHTML='<div class="when">Jour '+p.jour+' · '+p.date+' · '+p.heure+'</div><h3>'+p.hook+'</h3><ol>'+p.structure.map(s=>'<li>'+s+'</li>').join('')+'</ol><p class="tags">'+p.tags+'</p><p class="cta">'+p.cta+'</p>';
+ el.appendChild(inner);
+ if(locked){const m=document.createElement("div");m.className="lockmsg";m.innerHTML='<b>Jour '+p.jour+' verrouillé</b><small>Débloquez les trente jours avec votre clé pour lire et exporter ce jour.</small>';el.appendChild(m)}
+ return el}
+function render(){const data=plan(),out=$("out");out.innerHTML="";
+ data.forEach(p=>out.appendChild(card(p,!unlocked&&p.jour>3)));
+ $("stats").textContent=data.length+" jours générés"+(unlocked?" · version complète":" · démo 3 jours");}
+function exportCSV(){const data=plan();const rows=[["jour","date","heure","accroche","plan","hashtags","appel"]];
+ data.forEach(p=>{if(!unlocked&&p.jour>3)return;rows.push([p.jour,p.date,p.heure,p.hook,p.structure.join(" | "),p.tags,p.cta])});
+ const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(";")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download="vaima-plan.csv";a.click();}
+$("go").onclick=render;$("csv").onclick=exportCSV;$("print").onclick=()=>window.print();
+$("unlockBtn").onclick=()=>{const k=$("cle").value.trim().toUpperCase();if(KEYS.includes(k)){unlocked=true;localStorage.setItem("vaima_unlocked","1");$("unlockMsg").textContent="Version complète débloquée sur cet appareil.";$("notice").style.display="none";render()}else{$("unlockMsg").textContent="Clé refusée. Vérifiez la clé reçue avec votre achat."}};
+if(unlocked){$("unlockMsg").textContent="Version complète active."}
+render();
+</script></body></html>
